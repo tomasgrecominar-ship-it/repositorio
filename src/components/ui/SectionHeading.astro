@@ -1,0 +1,22 @@
+---
+interface Props {
+  num?: string;
+  eyebrow: string;
+  title: string;
+  intro?: string;
+  align?: 'left' | 'center';
+  as?: 'h1' | 'h2';
+}
+const { num, eyebrow, title, intro, align = 'left', as: Tag = 'h2' } = Astro.props;
+---
+
+<div class:list={['max-w-3xl', align === 'center' && 'mx-auto text-center']} data-reveal>
+  <p class:list={['flex items-center gap-4', align === 'center' && 'justify-center']}>
+    {num && <span class="index-num">{num}</span>}
+    {num && <span class="h-px w-8 bg-accent/50" aria-hidden="true" />}
+    <span class="eyebrow">{eyebrow}</span>
+  </p>
+  <Tag class:list={['mt-5', Tag === 'h1' ? 'text-h1' : 'text-h2']}>{title}</Tag>
+  {intro && <p class="mt-5 text-lead text-soft">{intro}</p>}
+  <slot />
+</div>

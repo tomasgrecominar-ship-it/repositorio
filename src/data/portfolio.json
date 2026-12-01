@@ -1,0 +1,60 @@
+{
+  "trabajos": [
+    {
+      "slug": "syemed",
+      "nombre": "Syemed",
+      "conceptual": false,
+      "rubro": "TODO",
+      "anio": "TODO",
+      "plan": "TODO",
+      "desafio": "TODO",
+      "solucion": "TODO",
+      "resultados": [],
+      "stack": [],
+      "url": "TODO",
+      "imagenes": { "desktop": "", "mobile": "" }
+    },
+    {
+      "slug": "neumaticos-ader",
+      "nombre": "Neumáticos Ader",
+      "conceptual": false,
+      "rubro": "TODO",
+      "anio": "TODO",
+      "plan": "TODO",
+      "desafio": "TODO",
+      "solucion": "TODO",
+      "resultados": [],
+      "stack": [],
+      "url": "TODO",
+      "imagenes": { "desktop": "", "mobile": "" }
+    },
+    {
+      "slug": "mce",
+      "nombre": "MCE",
+      "conceptual": false,
+      "rubro": "TODO",
+      "anio": "TODO",
+      "plan": "TODO",
+      "desafio": "TODO",
+      "solucion": "TODO",
+      "resultados": [],
+      "stack": [],
+      "url": "TODO",
+      "imagenes": { "desktop": "", "mobile": "" }
+    },
+    {
+      "slug": "casa-alba",
+      "nombre": "Casa Alba",
+      "conceptual": true,
+      "rubro": "Inmobiliaria boutique",
+      "anio": "2026",
+      "plan": "Profesional",
+      "desafio": "Mostrar que una inmobiliaria chica puede transmitir el mismo nivel de confianza y cuidado que una marca grande, con una estética propia y muy distinta a la de Kila.",
+      "solucion": "Sitio demo con paleta clara de piedra y verde oliva, propiedades destacadas con filtro, servicios, nosotros y contacto.",
+      "resultados": [],
+      "stack": ["Astro", "Tailwind CSS"],
+      "url": "/demos/casa-alba",
+      "imagenes": { "desktop": "", "mobile": "" }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "preguntas": [
+    {
+      "pregunta": "¿El dominio es mío?",
+      "respuesta": "Sí. El dominio se registra a tu nombre (en nic.ar para los .com.ar) y el contenido del sitio también es tuyo. Nosotros solo lo conectamos y lo configuramos."
+    },
+    {
+      "pregunta": "¿Puedo editar el sitio?",
+      "respuesta": "En los planes Profesional y Empresa / E-commerce tenés un blog o panel autogestionable para editar contenido sin tocar código. En el plan Presencia los cambios los hacemos nosotros, o podés sumar el mantenimiento mensual."
+    },
+    {
+      "pregunta": "¿Cuánto tarda?",
+      "respuesta": "Presencia: 7 días hábiles. Profesional: 15 días hábiles. Empresa / E-commerce: 25 a 30 días hábiles. Los plazos corren desde que tenemos el brief y los contenidos."
+    },
+    {
+      "pregunta": "¿Cómo se paga?",
+      "respuesta": "50% al inicio y 50% contra entrega. Podés pagar por transferencia o con Mercado Pago, hasta en 3 cuotas."
+    },
+    {
+      "pregunta": "¿Facturan?",
+      "respuesta": "TODO"
+    },
+    {
+      "pregunta": "¿Qué pasa si quiero cambios después?",
+      "respuesta": "Cada plan incluye rondas de cambios durante el desarrollo. Después de la entrega podés contratar el mantenimiento mensual o pedir cambios puntuales con un presupuesto aparte."
+    }
+  ]
+}

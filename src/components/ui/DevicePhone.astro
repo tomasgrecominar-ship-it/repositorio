@@ -1,0 +1,18 @@
+---
+/** Mockup de celular en negro mate. El contenido (captura) va en el slot, en proporción 9:19.5. */
+interface Props {
+  class?: string;
+  label?: string;
+}
+const { class: className = '', label } = Astro.props;
+---
+
+<figure class={className || 'relative'}>
+  <div class="rounded-[18%/8.5%] border border-[#2a2a2a] bg-[#131313] p-[4.5%] shadow-[0_40px_80px_-30px_rgb(0_0_0/0.95),inset_0_1px_0_rgb(255_255_255/0.05)]">
+    <div class="relative aspect-[9/19.5] overflow-hidden rounded-[14%/6.5%] bg-bg-2 ring-1 ring-black">
+      <slot />
+      <div class="absolute top-[1.8%] left-1/2 h-[3.2%] w-[30%] -translate-x-1/2 rounded-full bg-black"></div>
+    </div>
+  </div>
+  {label && <figcaption class="sr-only">{label}</figcaption>}
+</figure>

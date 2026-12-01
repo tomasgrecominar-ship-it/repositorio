@@ -1,0 +1,41 @@
+---
+/**
+ * Logo de Kila Estudio como SVG inline (sin pedido HTTP extra, nítido en cualquier tamaño).
+ * Los archivos se generan con `npm run logo` (scripts/generar-logo.mjs).
+ */
+import stackedGold from '../../../public/brand/kila-logo-gold.svg?raw';
+import stackedWhite from '../../../public/brand/kila-logo-white.svg?raw';
+import horizontalGold from '../../../public/brand/kila-logo-horizontal-gold.svg?raw';
+import horizontalWhite from '../../../public/brand/kila-logo-horizontal-white.svg?raw';
+import animated from '../../../public/brand/kila-logo-animado.svg?raw';
+import monogram from '../../../public/brand/kila-monograma.svg?raw';
+
+interface Props {
+  variant?: 'stacked' | 'horizontal' | 'animated' | 'monogram';
+  color?: 'gold' | 'white';
+  class?: string;
+  /** true cuando el logo está dentro de un link que ya tiene su propio texto accesible. */
+  decorative?: boolean;
+}
+
+const { variant = 'stacked', color = 'gold', class: className = '', decorative = false } = Astro.props;
+
+const sources = {
+  stacked: { gold: stackedGold, white: stackedWhite },
+  horizontal: { gold: horizontalGold, white: horizontalWhite },
+  animated: { gold: animated, white: animated },
+  monogram: { gold: monogram, white: monogram },
+} as const;
+
+// Prefijo único para que los ids (degradés, clipPath) no choquen si hay varios logos en la página.
+const uid = `lg${Math.random().toString(36).slice(2, 8)}`;
+let svg: string = sources[variant][color]
+  .replace(/id="([\w-]+)"/g, `id="${uid}-$1"`)
+  .replace(/url\(#([\w-]+)\)/g, `url(#${uid}-$1)`)
+  .replace('<svg ', `<svg class="${className}" focusable="false" `);
+if (decorative) {
+  svg = svg.replace(/<title>.*?<\/title>/, '').replace('role="img" aria-label="Kila Estudio"', 'aria-hidden="true"');
+}
+---
+
+<Fragment set:html={svg} />

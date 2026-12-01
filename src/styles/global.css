@@ -1,0 +1,313 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/bricolage-grotesque/wght.css';
+@import '@fontsource-variable/inter/wght.css';
+
+/* ───────────────────────────── Tokens ───────────────────────────── */
+@theme {
+  --color-bg: #0a0a0a;
+  --color-bg-2: #111111;
+  --color-bg-3: #161616;
+  --color-line: #1f1f1f;
+  --color-line-2: #2c2c2c;
+  --color-text: #f5f5f2;
+  --color-soft: #c9c9c4;
+  --color-muted: #8a8a85;
+  --color-accent: #c8a96a;
+  --color-accent-2: #e8d9b5;
+  --color-accent-dark: #a3854a;
+
+  --font-display: 'Bricolage Grotesque Variable', 'Arial Black', system-ui, sans-serif;
+  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Escala tipográfica fluida (375px → 1440px) */
+  --text-hero: clamp(2.75rem, 1.6rem + 5.2vw, 6rem);
+  --text-hero--line-height: 1;
+  --text-hero--letter-spacing: -0.035em;
+  --text-h1: clamp(2.25rem, 1.5rem + 3.4vw, 4.5rem);
+  --text-h1--line-height: 1.02;
+  --text-h1--letter-spacing: -0.03em;
+  --text-h2: clamp(1.875rem, 1.35rem + 2.3vw, 3.25rem);
+  --text-h2--line-height: 1.08;
+  --text-h2--letter-spacing: -0.025em;
+  --text-h3: clamp(1.375rem, 1.2rem + 0.75vw, 1.75rem);
+  --text-h3--line-height: 1.2;
+  --text-h3--letter-spacing: -0.015em;
+  --text-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --text-lead--line-height: 1.6;
+
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --container-site: 76rem;
+}
+
+/* ───────────────────────────── Base ───────────────────────────── */
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-bg);
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    min-height: 100dvh;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 750;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-bg);
+  }
+  /* Foco visible dorado en todo el sitio */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+  img,
+  svg,
+  video {
+    max-width: 100%;
+  }
+}
+
+/* ───────────────────────────── Componentes ───────────────────────────── */
+@layer components {
+  .container-site {
+    width: 100%;
+    max-width: var(--container-site);
+    margin-inline: auto;
+    padding-inline: 1rem;
+    @media (width >= 48rem) {
+      padding-inline: 2rem;
+    }
+  }
+
+  /* Etiqueta en mayúsculas pequeñas con tracking amplio */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  /* Numeración 01 / 02 / 03 */
+  .index-num {
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--color-accent);
+  }
+
+  /* Botones */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    transition:
+      background-color 0.25s var(--ease-out-soft),
+      color 0.25s var(--ease-out-soft),
+      border-color 0.25s var(--ease-out-soft),
+      transform 0.25s var(--ease-out-soft);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn-primary {
+    background: var(--color-accent);
+    color: var(--color-bg);
+  }
+  .btn-primary:hover {
+    background: var(--color-accent-2);
+  }
+  .btn-secondary {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+  .btn-secondary:hover {
+    background: var(--color-accent);
+    color: var(--color-bg);
+  }
+  .btn-ghost {
+    color: var(--color-text);
+    border-color: var(--color-line-2);
+  }
+  .btn-ghost:hover {
+    border-color: var(--color-text);
+  }
+  .btn-sm {
+    min-height: 2.5rem;
+    padding: 0.5rem 1.125rem;
+    font-size: 0.875rem;
+  }
+  .btn .arrow {
+    transition: transform 0.25s var(--ease-out-soft);
+  }
+  .btn:hover .arrow {
+    transform: translateX(3px);
+  }
+
+  /* Link subrayado dorado animado */
+  .link {
+    color: var(--color-text);
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+    transition:
+      color 0.2s,
+      text-decoration-color 0.2s;
+  }
+  .link:hover {
+    color: var(--color-accent-2);
+  }
+
+  /* Card */
+  .card {
+    background: var(--color-bg-2);
+    border: 1px solid var(--color-line);
+  }
+
+  /* Separador de 1px */
+  .rule {
+    height: 1px;
+    border: 0;
+    background: var(--color-line);
+  }
+
+  /* Formularios */
+  .field-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .field {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.75rem 1rem;
+    background: var(--color-bg-2);
+    color: var(--color-text);
+    border: 1px solid var(--color-line-2);
+    border-radius: 0.375rem;
+    font: inherit;
+    transition: border-color 0.2s;
+  }
+  .field::placeholder {
+    color: #6f6f6b;
+  }
+  .field:hover {
+    border-color: #3a3a3a;
+  }
+  .field:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 1px;
+    border-color: var(--color-accent);
+  }
+  .field[aria-invalid='true'] {
+    border-color: #e0806b;
+  }
+}
+
+/* ───────────────────────────── Efectos premium ───────────────────────────── */
+@layer utilities {
+  /* Grano sutil sobre el negro */
+  .grain {
+    position: relative;
+    isolation: isolate;
+  }
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.055;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  /* Degradado radial dorado casi invisible */
+  .glow-gold {
+    background-image: radial-gradient(55% 60% at 50% 35%, rgb(200 169 106 / 0.09), transparent 70%);
+  }
+  /* Texto dorado metálico */
+  .text-gold-gradient {
+    background: linear-gradient(180deg, #ebddb8 0%, #c8a96a 55%, #a3854a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+/* ───────────────────────────── Animación al hacer scroll ─────────────────────────────
+   Los elementos con [data-reveal] aparecen suavemente al entrar en pantalla.
+   CSS puro (scroll-driven animations): sin JavaScript, compatible con una CSP estricta.
+   En navegadores sin soporte o con "reducir movimiento" se ven directamente. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-reveal] {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 55%;
+    }
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}

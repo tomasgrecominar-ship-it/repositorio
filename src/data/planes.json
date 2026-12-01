@@ -1,0 +1,91 @@
+{
+  "moneda": "ARS",
+  "leyendaPrecios": "Precios finales en ARS.",
+  "leyendaIva": "TODO",
+  "usd": {
+    "tipoCambio": null,
+    "fecha": null,
+    "nota": "Valor en USD referencial, calculado al tipo de cambio indicado. Se cobra en ARS."
+  },
+  "planes": [
+    {
+      "id": "presencia",
+      "nombre": "Presencia",
+      "etiqueta": "Plan Base",
+      "precio": 490000,
+      "desde": false,
+      "modalidad": "pago único",
+      "destacado": false,
+      "para": "Para profesionales y emprendimientos.",
+      "incluye": [
+        "Landing one-page de hasta 6 secciones, diseño a medida, 100% responsive",
+        "WhatsApp + formulario de contacto",
+        "SEO básico + alta en Google Search Console",
+        "SSL y hosting del primer año incluidos",
+        "Conexión de dominio .com.ar a nombre del cliente",
+        "1 ronda de cambios",
+        "Entrega en 7 días hábiles"
+      ],
+      "rondasCambios": 1,
+      "entrega": "7 días hábiles",
+      "mantenimiento": 35000
+    },
+    {
+      "id": "profesional",
+      "nombre": "Profesional",
+      "etiqueta": "Plan Intermedio",
+      "precio": 990000,
+      "desde": false,
+      "modalidad": "pago único",
+      "destacado": true,
+      "badge": "Más elegido",
+      "para": "Para PyMEs que quieren vender confianza.",
+      "incluyeAnterior": "Todo lo del plan Presencia, más:",
+      "incluye": [
+        "Hasta 8 páginas + blog autogestionable",
+        "Google Business Profile, Analytics y píxel de Meta",
+        "SEO on-page completo, Lighthouse 90+",
+        "Email corporativo (hasta 3 casillas)",
+        "Redacción de los textos principales",
+        "2 rondas de cambios",
+        "Entrega en 15 días hábiles"
+      ],
+      "rondasCambios": 2,
+      "entrega": "15 días hábiles",
+      "mantenimiento": 60000
+    },
+    {
+      "id": "empresa",
+      "nombre": "Empresa / E-commerce",
+      "etiqueta": "Plan Full",
+      "precio": 1890000,
+      "desde": true,
+      "modalidad": "pago único",
+      "destacado": false,
+      "para": "Para negocios que venden online o necesitan sistemas.",
+      "incluyeAnterior": "Todo lo del plan Profesional, más:",
+      "incluye": [
+        "Tienda online con Mercado Pago y envíos, o sistema de turnos/reservas",
+        "Panel autogestionable",
+        "Integraciones (WhatsApp Business, CRM, Google Sheets, facturación)",
+        "SEO avanzado + estrategia de contenido inicial",
+        "Capacitación por videollamada + soporte prioritario 30 días",
+        "3 rondas de cambios",
+        "Entrega en 25–30 días hábiles"
+      ],
+      "rondasCambios": 3,
+      "entrega": "25–30 días hábiles",
+      "mantenimiento": 95000
+    }
+  ],
+  "extras": [
+    { "nombre": "Página adicional", "precio": 60000 },
+    { "nombre": "Idioma extra", "precio": 150000 },
+    { "nombre": "Logo e identidad", "precio": 180000 }
+  ],
+  "pagos": [
+    "50% al inicio y 50% contra entrega",
+    "Transferencia bancaria",
+    "Mercado Pago (hasta 3 cuotas)"
+  ]
+}

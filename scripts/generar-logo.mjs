@@ -78,22 +78,22 @@ for (const [name, fill, stroke, defs] of [
   const pad = 4, W = S.W + pad * 2, H = S.H + pad * 2;
   const t = `translate(${pad} ${pad})`;
   const css = `
-.l{fill:url(#g);fill-opacity:0;stroke:${C.gold};stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1;
- animation:draw 1.5s cubic-bezier(.65,0,.35,1) calc(var(--i)*.14s) forwards,fill .7s ease calc(1.05s + var(--i)*.14s) forwards}
-.sh{transform:translateX(0) skewX(-18deg);animation:sh 1.4s cubic-bezier(.4,0,.2,1) 2.2s both}
-.ln{stroke:${C.gold};stroke-width:1.5;transform-box:fill-box;transform:scaleX(0);animation:grow .9s cubic-bezier(.2,.7,.2,1) 1.7s forwards}
-.ln-l{transform-origin:right}.ln-r{transform-origin:left}
-.e{fill:${C.gold};opacity:0;animation:rise .8s ease 1.85s forwards}
-@keyframes draw{to{stroke-dashoffset:0}}@keyframes fill{to{fill-opacity:1;stroke-opacity:0}}
-@keyframes sh{to{transform:translateX(${r(W + 440)}px) skewX(-18deg)}}@keyframes grow{to{transform:scaleX(1)}}
-@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){*{animation-duration:1ms!important;animation-delay:0s!important}.sh{display:none}}`;
+.kl-l{fill:url(#kl-g);fill-opacity:0;stroke:${C.gold};stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1;
+ animation:kl-draw 1.5s cubic-bezier(.65,0,.35,1) calc(var(--i)*.14s) forwards,kl-fill .7s ease calc(1.05s + var(--i)*.14s) forwards}
+.kl-sh{transform:translateX(0) skewX(-18deg);animation:kl-sh 1.4s cubic-bezier(.4,0,.2,1) 2.2s both}
+.kl-ln{stroke:${C.gold};stroke-width:1.5;transform-box:fill-box;transform:scaleX(0);animation:kl-grow .9s cubic-bezier(.2,.7,.2,1) 1.7s forwards}
+.kl-ln-l{transform-origin:right}.kl-ln-r{transform-origin:left}
+.kl-e{fill:${C.gold};opacity:0;animation:kl-rise .8s ease 1.85s forwards}
+@keyframes kl-draw{to{stroke-dashoffset:0}}@keyframes kl-fill{to{fill-opacity:1;stroke-opacity:0}}
+@keyframes kl-sh{to{transform:translateX(${r(W + 440)}px) skewX(-18deg)}}@keyframes kl-grow{to{transform:scaleX(1)}}
+@keyframes kl-rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.kl-l,.kl-ln,.kl-e{animation-duration:1ms!important;animation-delay:0s!important}.kl-sh{display:none}}`;
   const body =
-    `<defs>${goldGrad('g')}<linearGradient id="s" x1="0" x2="1"><stop offset="0" stop-color="${C.sheen}" stop-opacity="0"/><stop offset=".5" stop-color="${C.sheen}" stop-opacity=".9"/><stop offset="1" stop-color="${C.sheen}" stop-opacity="0"/></linearGradient>` +
-    `<clipPath id="c"><path transform="${t}" d="${S.kila.d}"/></clipPath></defs><style>${css}</style>` +
-    `<g transform="${t}">${S.kila.arr.map((a, i) => `<path class="l" style="--i:${i}" pathLength="1" d="${a.d}"/>`).join('')}</g>` +
-    `<g clip-path="url(#c)"><rect class="sh" x="-220" y="0" width="200" height="${r(H)}" fill="url(#s)"/></g>` +
-    `<g transform="${t}"><path class="ln ln-l" d="${S.lines[0]}"/><path class="ln ln-r" d="${S.lines[1]}"/><path class="e" d="${S.est.d}"/></g>`;
+    `<defs>${goldGrad('kl-g')}<linearGradient id="kl-s" x1="0" x2="1"><stop offset="0" stop-color="${C.sheen}" stop-opacity="0"/><stop offset=".5" stop-color="${C.sheen}" stop-opacity=".9"/><stop offset="1" stop-color="${C.sheen}" stop-opacity="0"/></linearGradient>` +
+    `<clipPath id="kl-c"><path transform="${t}" d="${S.kila.d}"/></clipPath></defs><style>${css}</style>` +
+    `<g transform="${t}">${S.kila.arr.map((a, i) => `<path class="kl-l" style="--i:${i}" pathLength="1" d="${a.d}"/>`).join('')}</g>` +
+    `<g clip-path="url(#kl-c)"><rect class="kl-sh" x="-220" y="0" width="200" height="${r(H)}" fill="url(#kl-s)"/></g>` +
+    `<g transform="${t}"><path class="kl-ln kl-ln-l" d="${S.lines[0]}"/><path class="kl-ln kl-ln-r" d="${S.lines[1]}"/><path class="kl-e" d="${S.est.d}"/></g>`;
   write('kila-logo-animado.svg', svg(W, H, body));
 }
 

@@ -1,0 +1,17 @@
+---
+// Home provisoria: se reemplaza por la home completa en la Etapa 2.
+import Base from '@/layouts/Base.astro';
+import Logo from '@/components/brand/Logo.astro';
+import { site } from '@/lib/data';
+---
+
+<Base title={site.nombre}>
+  <main id="contenido" class="glow-gold grid min-h-dvh place-items-center px-4 text-center">
+    <div>
+      <h1 class="sr-only">{site.nombre}</h1>
+      <Logo variant="animated" class="mx-auto h-auto w-[min(440px,80vw)]" />
+      <p class="mt-10 text-lead text-soft">Sitio en construcción.</p>
+      <a href={`mailto:${site.email.hola}`} class="link mt-4 inline-block">{site.email.hola}</a>
+    </div>
+  </main>
+</Base>

@@ -1,0 +1,44 @@
+{
+  "nombre": "Kila Estudio",
+  "descripcion": "Diseño y desarrollo de sitios web a medida para PyMEs y profesionales de Argentina.",
+  "url": "https://kilaestudio.com.ar",
+  "ciudad": "Buenos Aires",
+  "pais": "Argentina",
+  "email": {
+    "hola": "hola@kilaestudio.com.ar",
+    "proyectos": "proyectos@kilaestudio.com.ar",
+    "soporte": "soporte@kilaestudio.com.ar"
+  },
+  "whatsapp": {
+    "numero": "TODO",
+    "mensajeGeneral": "Hola Kila, quiero hacer una consulta sobre un sitio web para mi negocio."
+  },
+  "fiscal": {
+    "razonSocial": "TODO",
+    "cuit": "TODO",
+    "condicionIva": "TODO",
+    "dataFiscalUrl": "TODO"
+  },
+  "redes": [
+    { "nombre": "Instagram", "url": "TODO" },
+    { "nombre": "LinkedIn", "url": "TODO" }
+  ],
+  "analytics": {
+    "plausibleDomain": ""
+  },
+  "nav": [
+    { "label": "Trabajos", "href": "/trabajos" },
+    { "label": "Planes", "href": "/planes" },
+    { "label": "Proceso", "href": "/proceso" },
+    { "label": "Contacto", "href": "/contacto" }
+  ],
+  "garantias": [
+    "Hosting y SSL incluidos",
+    "Dominio a nombre del cliente",
+    "Soporte local en Argentina"
+  ],
+  "testimonios": {
+    "enabled": false,
+    "items": []
+  }
+}

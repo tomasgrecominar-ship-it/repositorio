@@ -1,0 +1,20 @@
+---
+/** Mockup de laptop en negro mate. El contenido (captura) va en el slot, en proporción 16:10. */
+interface Props {
+  class?: string;
+  label?: string;
+}
+const { class: className = '', label } = Astro.props;
+---
+
+<figure class={className || 'relative'}>
+  <div class="rounded-t-[14px] rounded-b-[4px] border border-[#2a2a2a] bg-[#141414] p-[2.2%] shadow-[0_40px_80px_-30px_rgb(0_0_0/0.9),inset_0_1px_0_rgb(255_255_255/0.04)]">
+    <div class="relative aspect-[16/10] overflow-hidden rounded-[4px] bg-bg-2 ring-1 ring-black">
+      <slot />
+    </div>
+  </div>
+  <div class="relative mx-[-6%] h-[clamp(10px,1.6vw,18px)] rounded-b-[18px] bg-gradient-to-b from-[#262626] to-[#0f0f0f] shadow-[0_18px_30px_-12px_rgb(0_0_0/0.9)]">
+    <div class="absolute top-0 left-1/2 h-[40%] w-[14%] -translate-x-1/2 rounded-b-md bg-[#0c0c0c]"></div>
+  </div>
+  {label && <figcaption class="sr-only">{label}</figcaption>}
+</figure>
