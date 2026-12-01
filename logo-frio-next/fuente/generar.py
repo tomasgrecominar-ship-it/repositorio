@@ -24,6 +24,7 @@ SALIDA = os.path.dirname(AQUI)
 AZUL = "#1C3F73"
 NARANJA = "#E87A2E"
 TINTA = "#14263D"
+CELESTE = "#2B95D6"
 BLANCO = "#FFFFFF"
 
 TITULO = "FRÍO NEXT — Refrigeración &amp; Climatización"
@@ -88,7 +89,7 @@ def copo(cx, cy):
 def isotipo(cx, cy, mono=None):
     c_azul = mono or AZUL
     c_nar = mono or NARANJA
-    c_copo = mono or AZUL
+    c_copo = mono or CELESTE
     anillo = f'fill="none" stroke-width="{ANILLO}" stroke-linecap="round"'
     return (f'<g id="isotipo">\n'
             f'  <path id="arco-frio" stroke="{c_azul}" {anillo} '

@@ -4,6 +4,6 @@
   <path id="arco-frio" stroke="#1C3F73" fill="none" stroke-width="44" stroke-linecap="round" d="M-105.89 135.54A172 172 0 0 1 -32.82 -168.84"/>
   <path id="arco-calor" stroke="#E87A2E" fill="none" stroke-width="44" stroke-linecap="round" d="M32.82 -168.84A172 172 0 0 1 131.76 110.56"/>
   <path id="flecha" fill="#E87A2E" stroke="#E87A2E" stroke-width="8" stroke-linejoin="round" d="M160.87 134.99L78.09 153.25L102.65 86.13Z"/>
-  <path id="copo" stroke="#1C3F73" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M0 0L0 -92M0 -51.52l21.47 -21.47M0 -51.52l-21.47 -21.47M0 0L-79.67 -46M-44.62 -25.76l-7.86 -29.33M-44.62 -25.76l-29.33 7.86M0 0L-79.67 46M-44.62 25.76l-29.33 -7.86M-44.62 25.76l-7.86 29.33M0 0L0 92M0 51.52l-21.47 21.47M0 51.52l21.47 21.47M0 0L79.67 46M44.62 25.76l7.86 29.33M44.62 25.76l29.33 -7.86M0 0L79.67 -46M44.62 -25.76l29.33 7.86M44.62 -25.76l7.86 -29.33"/>
+  <path id="copo" stroke="#2B95D6" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M0 0L0 -92M0 -51.52l21.47 -21.47M0 -51.52l-21.47 -21.47M0 0L-79.67 -46M-44.62 -25.76l-7.86 -29.33M-44.62 -25.76l-29.33 7.86M0 0L-79.67 46M-44.62 25.76l-29.33 -7.86M-44.62 25.76l-7.86 29.33M0 0L0 92M0 51.52l-21.47 21.47M0 51.52l21.47 21.47M0 0L79.67 46M44.62 25.76l7.86 29.33M44.62 25.76l29.33 -7.86M0 0L79.67 -46M44.62 -25.76l29.33 7.86M44.62 -25.76l7.86 -29.33"/>
 </g>
 </svg>
