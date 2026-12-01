@@ -1,0 +1,417 @@
+---
+/**
+ * DEMO — "Barro Cocido", tienda online de cerámica de autor.
+ * Proyecto conceptual de Kila Estudio: marca, productos, precios y textos ficticios.
+ * Muestra lo que incluye el plan Empresa / E-commerce: catálogo, filtros, carrito y checkout.
+ */
+import DemoLayout from '@/layouts/DemoLayout.astro';
+import Pieza, { type Forma } from '@/components/demos/barro/Pieza.astro';
+import '@fontsource-variable/fraunces/full.css';
+
+interface Producto {
+  id: string;
+  nombre: string;
+  detalle: string;
+  precio: number;
+  cat: 'tazas' | 'bowls' | 'platos' | 'floreros';
+  forma: Forma;
+  esmalte: string;
+  arcilla?: string;
+  etiqueta?: string;
+}
+
+const productos: Producto[] = [
+  { id: 'taza-brasa', nombre: 'Taza Brasa', detalle: 'Esmalte terracota · 300 ml', precio: 18500, cat: 'tazas', forma: 'taza', esmalte: '#B4532A', etiqueta: 'Más vendida' },
+  { id: 'bowl-rio', nombre: 'Bowl Río', detalle: 'Esmalte azul profundo · 16 cm', precio: 24900, cat: 'bowls', forma: 'bowl', esmalte: '#3E6A7A' },
+  { id: 'florero-medano', nombre: 'Florero Médano', detalle: 'Esmalte ocre · 22 cm', precio: 36000, cat: 'floreros', forma: 'florero', esmalte: '#D9A25F', etiqueta: 'Nuevo' },
+  { id: 'plato-siesta', nombre: 'Plato Siesta', detalle: 'Esmalte hueso · 26 cm', precio: 21000, cat: 'platos', forma: 'plato', esmalte: '#D8CDB8' },
+  { id: 'taza-niebla', nombre: 'Taza Niebla', detalle: 'Esmalte celadón · 300 ml', precio: 18500, cat: 'tazas', forma: 'taza', esmalte: '#9FB1A8' },
+  { id: 'bowl-arena', nombre: 'Bowl Arena', detalle: 'Esmalte crema · 14 cm', precio: 22900, cat: 'bowls', forma: 'bowl', esmalte: '#E6D6BC' },
+  { id: 'florero-noche', nombre: 'Florero Noche', detalle: 'Esmalte negro mate · 24 cm', precio: 38500, cat: 'floreros', forma: 'florero', esmalte: '#2E2B2C', arcilla: '#9A6A47' },
+  { id: 'vaso-lima', nombre: 'Vaso Lima', detalle: 'Esmalte oliva · 250 ml', precio: 15900, cat: 'tazas', forma: 'vaso', esmalte: '#A2A866' },
+];
+
+const categorias = [
+  { id: 'todo', label: 'Todo' },
+  { id: 'tazas', label: 'Tazas y vasos' },
+  { id: 'bowls', label: 'Bowls' },
+  { id: 'platos', label: 'Platos' },
+  { id: 'floreros', label: 'Floreros' },
+];
+
+const ENVIO_GRATIS = 80000;
+const ars = (n: number) => new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 }).format(n);
+
+const beneficios = [
+  { t: 'Envíos a todo el país', d: 'Gratis desde ' + ars(ENVIO_GRATIS), i: 'M3 7h11v9H3zM14 10h4l3 3v3h-7zM7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z' },
+  { t: '3 cuotas sin interés', d: 'Con Mercado Pago', i: 'M3 6h18v12H3zM3 10h18M7 15h4' },
+  { t: 'Retiro en el taller', d: 'Coordinás por WhatsApp', i: 'M4 10l8-6 8 6v10H4zM10 20v-6h4v6' },
+  { t: 'Embalaje seguro', d: 'Si algo llega roto, lo reponemos', i: 'M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5' },
+];
+---
+
+<DemoLayout
+  title="Barro Cocido — Cerámica de autor"
+  description="Tienda online de cerámica hecha a mano. Proyecto conceptual de Kila Estudio."
+  slug="barro-cocido"
+  htmlClass="bg-[#F4EEE6]"
+  bodyClass="barro bg-[#F4EEE6] text-[#231F1B] [font-family:var(--font-sans)] antialiased"
+>
+  <!-- Header -->
+  <header class="sticky top-0 z-40 border-b border-[#231F1B]/10 bg-[#F4EEE6]/90 backdrop-blur">
+    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 md:h-20 md:px-8">
+      <a href="#inicio" class="leading-none">
+        <span class="font-serif-demo text-2xl font-semibold italic md:text-[1.75rem]">Barro Cocido</span>
+        <span class="mt-1 block text-[0.625rem] tracking-[0.3em] text-[#6B6259] uppercase">Cerámica de autor</span>
+      </a>
+      <nav aria-label="Principal" class="hidden md:block">
+        <ul class="flex gap-8 text-sm">
+          <li><a href="#tienda" class="hover:text-[#A2471F]">Tienda</a></li>
+          <li><a href="#taller" class="hover:text-[#A2471F]">El taller</a></li>
+          <li><a href="#como-comprar" class="hover:text-[#A2471F]">Cómo comprar</a></li>
+          <li><a href="#contacto" class="hover:text-[#A2471F]">Contacto</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="relative inline-flex items-center gap-2 rounded-full bg-[#231F1B] px-4 py-2.5 text-sm font-medium text-[#F4EEE6] hover:bg-[#A2471F]" data-open-cart aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 8h14l-1.2 11H6.2zM9 8V6a3 3 0 0 1 6 0v2" stroke-linejoin="round"></path></svg>
+        Carrito
+        <span class="grid min-w-5 place-items-center rounded-full bg-[#F4EEE6] px-1.5 text-xs font-semibold text-[#231F1B]" data-cart-count>0</span><span class="sr-only"> productos</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- Hero -->
+    <section class="mx-auto grid max-w-7xl items-center gap-12 px-4 pt-12 pb-16 md:grid-cols-[1.05fr_1fr] md:px-8 md:pt-20 md:pb-24">
+      <div>
+        <p class="text-xs font-medium tracking-[0.3em] text-[#A2471F] uppercase">Hecha a mano · Gres esmaltado</p>
+        <h1 class="font-serif-demo mt-5 text-[clamp(2.6rem,1.6rem+4vw,5rem)] leading-[1.02] font-medium tracking-[-0.02em]">
+          Piezas hechas a mano para la mesa de <em class="text-[#A2471F]">todos los días.</em>
+        </h1>
+        <p class="mt-6 max-w-md text-lg leading-relaxed text-[#5A524A]">
+          Tazas, bowls y floreros torneados uno por uno en nuestro taller. Ninguna pieza es igual a otra.
+        </p>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a href="#tienda" class="rounded-full bg-[#A2471F] px-7 py-3.5 text-sm font-semibold text-[#FBF8F3] transition-colors hover:bg-[#231F1B]">Ver la tienda</a>
+          <a href="#taller" class="rounded-full border border-[#231F1B]/25 px-7 py-3.5 text-sm font-semibold transition-colors hover:border-[#231F1B]">Conocé el taller</a>
+        </div>
+      </div>
+      <div class="relative mx-auto aspect-[5/6] w-full max-w-md md:max-w-none">
+        <div class="absolute inset-x-[8%] top-0 bottom-[6%] rounded-t-full bg-[#C9734A]"></div>
+        <div class="absolute inset-x-[8%] top-0 bottom-[6%] rounded-t-full bg-[radial-gradient(60%_50%_at_50%_30%,rgb(255_255_255/0.25),transparent)]"></div>
+        <div class="absolute inset-x-0 bottom-0 h-[16%] rounded-[50%] bg-[#E7DCCD]"></div>
+        <Pieza forma="florero" esmalte="#2E2B2C" arcilla="#9A6A47" class="absolute bottom-[5%] left-[14%] w-[52%]" />
+        <Pieza forma="bowl" esmalte="#E6D6BC" class="absolute right-[4%] bottom-[2%] w-[46%]" />
+        <Pieza forma="taza" esmalte="#B4532A" class="absolute bottom-[1%] left-[2%] w-[30%]" />
+      </div>
+    </section>
+
+    <!-- Beneficios -->
+    <section aria-label="Beneficios" class="border-y border-[#231F1B]/10 bg-[#FBF8F3]">
+      <ul class="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-8 md:grid-cols-4 md:px-8">
+        {
+          beneficios.map(b => (
+            <li class="flex items-start gap-3">
+              <svg viewBox="0 0 24 24" class="mt-0.5 size-6 shrink-0 text-[#A2471F]" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+                <path d={b.i} />
+              </svg>
+              <div>
+                <p class="text-sm font-semibold">{b.t}</p>
+                <p class="text-sm text-[#6B6259]">{b.d}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <!-- Tienda -->
+    <section id="tienda" class="mx-auto max-w-7xl scroll-mt-24 px-4 py-20 md:px-8 md:py-28">
+      <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div>
+          <p class="text-xs font-medium tracking-[0.3em] text-[#A2471F] uppercase">La tienda</p>
+          <h2 class="font-serif-demo mt-3 text-[clamp(2rem,1.5rem+2vw,3.25rem)] leading-tight font-medium">Hornada de diciembre</h2>
+        </div>
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar por categoría">
+          {
+            categorias.map((c, i) => (
+              <button type="button" data-filter={c.id} aria-pressed={i === 0 ? 'true' : 'false'} class="rounded-full border border-[#231F1B]/20 px-4 py-2 text-sm transition-colors hover:border-[#231F1B] aria-pressed:border-[#231F1B] aria-pressed:bg-[#231F1B] aria-pressed:text-[#F4EEE6]">
+                {c.label}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <p class="sr-only" aria-live="polite" data-filter-status></p>
+
+      <ul class="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 md:gap-x-6 lg:grid-cols-4">
+        {
+          productos.map(p => (
+            <li data-cat={p.cat} class="group">
+              <article aria-labelledby={`p-${p.id}`}>
+                <div class="relative aspect-square overflow-hidden rounded-2xl bg-[#FBF8F3] ring-1 ring-[#231F1B]/5">
+                  <div class="absolute inset-0 bg-[radial-gradient(70%_60%_at_50%_45%,#fff,transparent)]" />
+                  <Pieza forma={p.forma} esmalte={p.esmalte} {...(p.arcilla ? { arcilla: p.arcilla } : {})} class="relative size-full p-[8%] transition-transform duration-500 group-hover:-translate-y-1 group-hover:scale-[1.03]" />
+                  {p.etiqueta && <span class="absolute top-3 left-3 rounded-full bg-[#231F1B] px-2.5 py-1 text-[0.6875rem] font-semibold text-[#F4EEE6]">{p.etiqueta}</span>}
+                </div>
+                <div class="mt-4 flex items-start justify-between gap-3">
+                  <div>
+                    <h3 id={`p-${p.id}`} class="font-serif-demo text-lg font-medium md:text-xl">{p.nombre}</h3>
+                    <p class="text-sm text-[#6B6259]">{p.detalle}</p>
+                  </div>
+                  <p class="text-right font-semibold whitespace-nowrap">{ars(p.precio)}</p>
+                </div>
+                <p class="mt-1 text-xs text-[#6B6259]">3 cuotas de {ars(Math.round(p.precio / 3))}</p>
+                <button type="button" class="mt-4 w-full rounded-full border border-[#231F1B] py-2.5 text-sm font-semibold transition-colors hover:bg-[#231F1B] hover:text-[#F4EEE6]" data-add={p.id} data-nombre={p.nombre} data-precio={p.precio}>
+                  Agregar al carrito
+                </button>
+              </article>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <!-- Taller -->
+    <section id="taller" class="scroll-mt-20 bg-[#231F1B] text-[#F4EEE6]">
+      <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 py-20 md:grid-cols-2 md:px-8 md:py-28">
+        <div class="relative order-2 aspect-square md:order-1">
+          <div class="absolute inset-[6%] rounded-full bg-[#3A322B]"></div>
+          <Pieza forma="florero" esmalte="#D9A25F" class="absolute inset-[10%]" />
+        </div>
+        <div class="order-1 md:order-2">
+          <p class="text-xs font-medium tracking-[0.3em] text-[#E3A27D] uppercase">El taller</p>
+          <h2 class="font-serif-demo mt-3 text-[clamp(2rem,1.5rem+2vw,3.25rem)] leading-tight font-medium">Del torno a tu mesa, sin apuro.</h2>
+          <p class="mt-6 max-w-lg leading-relaxed text-[#D8CFC4]">
+            Cada pieza se tornea a mano, se seca durante días, se bizcocha y se esmalta antes de la segunda cocción en alta temperatura.
+            Por eso nuestras hornadas son chicas y cada taza tiene pequeñas diferencias: es la marca de que alguien la hizo.
+          </p>
+          <dl class="mt-10 grid grid-cols-3 gap-6 border-t border-[#F4EEE6]/15 pt-8">
+            <div><dt class="text-xs text-[#BDB3A7]">Cocción</dt><dd class="font-serif-demo mt-1 text-lg sm:text-2xl">1240 °C</dd></div>
+            <div><dt class="text-xs text-[#BDB3A7]">Material</dt><dd class="font-serif-demo mt-1 text-lg sm:text-2xl">Gres</dd></div>
+            <div><dt class="text-xs text-[#BDB3A7]">Apto</dt><dd class="font-serif-demo mt-1 text-lg sm:text-2xl">Lavavajillas</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cómo comprar -->
+    <section id="como-comprar" class="mx-auto max-w-7xl scroll-mt-24 px-4 py-20 md:px-8 md:py-28">
+      <p class="text-xs font-medium tracking-[0.3em] text-[#A2471F] uppercase">Cómo comprar</p>
+      <h2 class="font-serif-demo mt-3 text-[clamp(2rem,1.5rem+2vw,3.25rem)] leading-tight font-medium">Tres pasos, y listo.</h2>
+      <ol class="mt-12 grid gap-6 md:grid-cols-3">
+        {
+          [
+            ['Elegí tus piezas', 'Agregalas al carrito. Si tenés dudas de tamaños o colores, escribinos.'],
+            ['Pagá como quieras', 'Mercado Pago en hasta 3 cuotas sin interés, o transferencia con 10% de descuento.'],
+            ['Recibilas en casa', 'Despachamos en 48 h hábiles con embalaje reforzado, o retirás en el taller.'],
+          ].map(([t, d], i) => (
+            <li class="rounded-2xl bg-[#FBF8F3] p-8 ring-1 ring-[#231F1B]/5">
+              <span class="font-serif-demo text-4xl text-[#A2471F] italic">{i + 1}.</span>
+              <h3 class="font-serif-demo mt-4 text-xl font-medium">{t}</h3>
+              <p class="mt-2 text-[#5A524A]">{d}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <!-- Contacto / newsletter -->
+    <section id="contacto" class="scroll-mt-24 px-4 pb-20 md:px-8 md:pb-28">
+      <div class="mx-auto max-w-7xl overflow-hidden rounded-3xl bg-[#C9734A] px-6 py-14 text-[#231F1B] md:px-16 md:py-20">
+        <div class="grid items-center gap-10 md:grid-cols-[1.2fr_1fr]">
+          <div>
+            <h2 class="font-serif-demo text-[clamp(2rem,1.5rem+2vw,3rem)] leading-tight font-medium">Enterate antes de cada hornada.</h2>
+            <p class="mt-3 max-w-md text-[#2E2520]">Un mail por mes con las piezas nuevas. Nada más.</p>
+          </div>
+          <form class="flex flex-col gap-3 sm:flex-row" data-demo-form>
+            <label for="nl-email" class="sr-only">Tu email</label>
+            <input id="nl-email" type="email" required placeholder="tu@email.com" class="min-h-12 flex-1 rounded-full border-0 bg-[#FBF8F3] px-5 text-[#231F1B] placeholder:text-[#7A7066] focus-visible:outline-2 focus-visible:outline-[#231F1B]" />
+            <button class="min-h-12 rounded-full bg-[#231F1B] px-6 text-sm font-semibold text-[#F4EEE6] hover:bg-[#3A322B]">Suscribirme</button>
+          </form>
+        </div>
+        <p class="mt-4 text-sm font-medium md:text-right" aria-live="polite" data-demo-msg></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-[#231F1B]/10">
+    <div class="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-10 text-sm text-[#6B6259] md:flex-row md:items-center md:justify-between md:px-8">
+      <p><span class="font-serif-demo text-lg text-[#231F1B] italic">Barro Cocido</span> · Cerámica de autor</p>
+      <p>Sitio de demostración. Marca, productos y precios ficticios.</p>
+    </div>
+  </footer>
+
+  <!-- Carrito -->
+  <dialog id="carrito" aria-labelledby="carrito-titulo" class="barro-cart m-0 ml-auto h-dvh max-h-dvh w-full max-w-md bg-[#FBF8F3] p-0 text-[#231F1B] backdrop:bg-[#231F1B]/40 backdrop:backdrop-blur-sm">
+    <div class="flex h-full flex-col">
+      <div class="flex items-center justify-between border-b border-[#231F1B]/10 px-6 py-5">
+        <h2 id="carrito-titulo" class="font-serif-demo text-2xl">Tu carrito</h2>
+        <button type="button" class="grid size-10 place-items-center rounded-full hover:bg-[#231F1B]/5" data-close-cart aria-label="Cerrar carrito">
+          <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+      </div>
+      <div class="border-b border-[#231F1B]/10 px-6 py-4 text-sm">
+        <p data-shipping-msg>Te faltan {ars(ENVIO_GRATIS)} para el envío gratis.</p>
+        <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-[#231F1B]/10"><div class="h-full w-0 rounded-full bg-[#A2471F] transition-[width] duration-500" data-shipping-bar></div></div>
+      </div>
+      <ul class="flex-1 divide-y divide-[#231F1B]/10 overflow-y-auto px-6" data-cart-items></ul>
+      <p class="px-6 py-10 text-center text-[#6B6259]" data-cart-empty>Todavía no agregaste piezas.</p>
+      <div class="border-t border-[#231F1B]/10 px-6 py-6">
+        <div class="flex items-baseline justify-between">
+          <span class="text-sm text-[#6B6259]">Total</span>
+          <span class="font-serif-demo text-2xl" data-cart-total>{ars(0)}</span>
+        </div>
+        <button type="button" class="mt-5 w-full rounded-full bg-[#00669E] hover:bg-[#00527F] py-3.5 text-sm font-semibold text-white transition-opacity disabled:opacity-40" data-checkout disabled>
+          Pagar con Mercado Pago
+        </button>
+        <p class="mt-3 text-center text-xs text-[#6B6259]" aria-live="polite" data-checkout-msg>Hasta 3 cuotas sin interés.</p>
+      </div>
+    </div>
+  </dialog>
+</DemoLayout>
+
+<style is:global>
+  .barro {
+    --demo-accent: #a2471f;
+  }
+  .barro :focus-visible {
+    outline-color: var(--demo-accent);
+  }
+  .barro ::selection {
+    background: var(--demo-accent);
+    color: #fbf8f3;
+  }
+  .font-serif-demo {
+    font-family: 'Fraunces Variable', Georgia, serif;
+    font-variation-settings: 'SOFT' 60, 'WONK' 0;
+  }
+  .barro-cart[open] {
+    animation: barro-slide 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  @keyframes barro-slide {
+    from {
+      transform: translateX(100%);
+    }
+  }
+</style>
+
+<script>
+  const ENVIO_GRATIS = 80000;
+  const ars = (n: number) =>
+    new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 }).format(n);
+
+  // ── Filtros ──
+  const filterButtons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const items = document.querySelectorAll<HTMLElement>('[data-cat]');
+  const status = document.querySelector<HTMLElement>('[data-filter-status]');
+  filterButtons.forEach(btn =>
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset['filter'] ?? 'todo';
+      filterButtons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      let visibles = 0;
+      items.forEach(it => {
+        const show = cat === 'todo' || it.dataset['cat'] === cat;
+        it.hidden = !show;
+        if (show) visibles++;
+      });
+      if (status) status.textContent = `${visibles} productos`;
+    }),
+  );
+
+  // ── Carrito ──
+  interface Linea {
+    id: string;
+    nombre: string;
+    precio: number;
+    cant: number;
+  }
+  const cart = new Map<string, Linea>();
+  const dialog = document.querySelector<HTMLDialogElement>('#carrito');
+  const list = document.querySelector<HTMLUListElement>('[data-cart-items]');
+  const empty = document.querySelector<HTMLElement>('[data-cart-empty]');
+  const totalEl = document.querySelector<HTMLElement>('[data-cart-total]');
+  const countEl = document.querySelector<HTMLElement>('[data-cart-count]');
+  const shipMsg = document.querySelector<HTMLElement>('[data-shipping-msg]');
+  const shipBar = document.querySelector<HTMLElement>('[data-shipping-bar]');
+  const checkout = document.querySelector<HTMLButtonElement>('[data-checkout]');
+  const checkoutMsg = document.querySelector<HTMLElement>('[data-checkout-msg]');
+
+  function render() {
+    if (!list) return;
+    list.replaceChildren();
+    let total = 0;
+    let count = 0;
+    for (const l of cart.values()) {
+      total += l.precio * l.cant;
+      count += l.cant;
+      const li = document.createElement('li');
+      li.className = 'flex items-center justify-between gap-4 py-5';
+      const info = document.createElement('div');
+      const name = document.createElement('p');
+      name.className = 'font-semibold';
+      name.textContent = l.nombre;
+      const price = document.createElement('p');
+      price.className = 'text-sm text-[#6B6259]';
+      price.textContent = ars(l.precio * l.cant);
+      info.append(name, price);
+      const qty = document.createElement('div');
+      qty.className = 'flex items-center gap-1 rounded-full border border-[#231F1B]/20';
+      const mk = (label: string, txt: string, delta: number) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'grid size-9 place-items-center rounded-full hover:bg-[#231F1B]/5';
+        b.setAttribute('aria-label', `${label} ${l.nombre}`);
+        b.textContent = txt;
+        b.addEventListener('click', () => {
+          l.cant += delta;
+          if (l.cant <= 0) cart.delete(l.id);
+          render();
+        });
+        return b;
+      };
+      const n = document.createElement('span');
+      n.className = 'min-w-6 text-center text-sm';
+      n.textContent = String(l.cant);
+      qty.append(mk('Quitar uno de', '−', -1), n, mk('Agregar uno de', '+', 1));
+      li.append(info, qty);
+      list.append(li);
+    }
+    if (empty) empty.hidden = cart.size > 0;
+    if (totalEl) totalEl.textContent = ars(total);
+    if (countEl) countEl.textContent = String(count);
+    if (checkout) checkout.disabled = cart.size === 0;
+    const falta = Math.max(0, ENVIO_GRATIS - total);
+    if (shipMsg) shipMsg.textContent = falta > 0 ? `Te faltan ${ars(falta)} para el envío gratis.` : '¡Tenés envío gratis!';
+    if (shipBar) shipBar.style.width = `${Math.min(100, (total / ENVIO_GRATIS) * 100)}%`;
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('[data-add]').forEach(btn =>
+    btn.addEventListener('click', () => {
+      const id = btn.dataset['add'] ?? '';
+      const linea = cart.get(id);
+      if (linea) linea.cant++;
+      else cart.set(id, { id, nombre: btn.dataset['nombre'] ?? '', precio: Number(btn.dataset['precio']), cant: 1 });
+      render();
+      dialog?.showModal();
+    }),
+  );
+  document.querySelectorAll('[data-open-cart]').forEach(b => b.addEventListener('click', () => dialog?.showModal()));
+  document.querySelector('[data-close-cart]')?.addEventListener('click', () => dialog?.close());
+  dialog?.addEventListener('click', e => {
+    if (e.target === dialog) dialog.close(); // clic en el fondo
+  });
+  checkout?.addEventListener('click', () => {
+    if (checkoutMsg) checkoutMsg.textContent = 'Esta es una tienda de demostración: no se realizan compras reales.';
+  });
+
+  // ── Newsletter (demo) ──
+  document.querySelector<HTMLFormElement>('[data-demo-form]')?.addEventListener('submit', e => {
+    e.preventDefault();
+    const msg = document.querySelector<HTMLElement>('[data-demo-msg]');
+    if (msg) msg.textContent = '¡Gracias! (Demo: no se guardó ningún dato.)';
+  });
+
+  render();
+</script>

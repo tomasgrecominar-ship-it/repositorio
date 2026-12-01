@@ -31,7 +31,7 @@ const SiteSchema = z.object({
   analytics: z.object({ plausibleDomain: z.string() }),
   nav: z.array(z.object({ label: z.string(), href: z.string() })),
   garantias: z.array(z.string()),
-  hero: z.object({ titulo: z.string(), subtitulo: z.string() }),
+  hero: z.object({ antes: z.string(), palabras: z.array(z.string()).min(1), despues: z.string(), subtitulo: z.string() }),
   proceso: z.array(z.object({ titulo: z.string(), texto: z.string() })),
   porQue: z.array(z.object({ titulo: z.string(), texto: z.string() })),
   testimonios: z.object({

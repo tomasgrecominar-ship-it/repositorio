@@ -3,6 +3,7 @@ import { Picture } from 'astro:assets';
 import type { Trabajo } from '@/lib/data';
 import { show } from '@/lib/data';
 import { trabajoImg } from '@/lib/images';
+import DevicePhone from '@/components/ui/DevicePhone.astro';
 
 interface Props {
   trabajo: Trabajo;
@@ -13,6 +14,9 @@ interface Props {
 }
 const { trabajo: t, index, ratio = 'wide', class: className = '' } = Astro.props;
 const img = trabajoImg(t.imagenes.desktop);
+const imgMobile = trabajoImg(t.imagenes.mobile);
+// En las cards verticales se luce más la captura de celular dentro del mockup.
+const showPhone = ratio === 'tall' && imgMobile;
 const meta = [show(t.rubro), show(t.anio)].filter(Boolean).join(' · ');
 const num = String(index + 1).padStart(2, '0');
 ---
@@ -26,7 +30,13 @@ const num = String(index + 1).padStart(2, '0');
       ]}
     >
       {
-        img ? (
+        showPhone ? (
+          <div class="absolute inset-0 grid place-items-center bg-[radial-gradient(70%_60%_at_50%_40%,#2a2419,#0f0f0f_75%)]">
+            <DevicePhone class="relative w-[46%] transition-transform duration-700 ease-out group-hover:-translate-y-2">
+              <Picture src={imgMobile} alt={`Captura del sitio de ${t.nombre} en celular`} formats={['avif', 'webp']} widths={[300, 600]} sizes="(min-width: 768px) 18vw, 40vw" class="absolute inset-0 size-full object-cover object-top" />
+            </DevicePhone>
+          </div>
+        ) : img ? (
           <Picture src={img} alt={`Captura del sitio de ${t.nombre}`} formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="(min-width: 768px) 55vw, 92vw" class="size-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
         ) : (
           <div class="absolute inset-0 grid place-items-center bg-[radial-gradient(80%_70%_at_30%_20%,#231e15,#0f0f0f_70%)]" aria-hidden="true">

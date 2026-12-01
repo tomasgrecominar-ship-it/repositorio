@@ -1,0 +1,48 @@
+---
+/**
+ * Layout para los sitios demo (proyectos conceptuales). No usa el estilo de Kila:
+ * cada demo trae su propia paleta y tipografía. Arriba lleva una franja que aclara
+ * que es un proyecto conceptual con datos ficticios.
+ */
+import '@/styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  slug: string;
+  htmlClass?: string;
+  bodyClass?: string;
+}
+const { title, description, slug, htmlClass = '', bodyClass = '' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+---
+
+<!doctype html>
+<html lang="es-AR" class:list={['scheme-light', htmlClass]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · Demo de Kila Estudio</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <!-- Proyecto conceptual: no se indexa para no confundir con un negocio real. -->
+    <meta name="robots" content="noindex, follow" />
+    <link rel="icon" href="/brand/kila-favicon.svg" type="image/svg+xml" />
+    <slot name="head" />
+  </head>
+  <body class={bodyClass}>
+    <div class="bg-[#0A0A0A] text-[#F5F5F2]" data-demo-bar>
+      <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-2.5 text-xs md:px-8">
+        <p>
+          <span class="font-semibold text-[#C8A96A]">Proyecto conceptual</span>
+          <span class="text-[#B9B9B4]"> · Marca, productos y precios ficticios. Diseñado por Kila Estudio.</span>
+        </p>
+        <p class="flex gap-5">
+          <a href={`/trabajos/${slug}`} class="underline decoration-[#C8A96A] underline-offset-4 hover:text-[#E8D9B5]">Ver el caso</a>
+          <a href="/" class="underline decoration-[#C8A96A] underline-offset-4 hover:text-[#E8D9B5]">Volver a Kila</a>
+        </p>
+      </div>
+    </div>
+    <slot />
+  </body>
+</html>

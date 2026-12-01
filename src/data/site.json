@@ -60,7 +60,16 @@
     "items": []
   },
   "hero": {
-    "titulo": "Sitios web que hacen que tu negocio se vea como lo que realmente es.",
+    "antes": "Sitios web que hacen que tu",
+    "palabras": [
+      "negocio",
+      "estudio",
+      "consultorio",
+      "tienda",
+      "marca",
+      "PyME"
+    ],
+    "despues": "se vea como lo que realmente es.",
     "subtitulo": "Diseño y desarrollo web a medida para PyMEs y profesionales de Argentina."
   },
   "proceso": [

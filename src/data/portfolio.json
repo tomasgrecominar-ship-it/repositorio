@@ -12,7 +12,10 @@
       "resultados": [],
       "stack": [],
       "url": "TODO",
-      "imagenes": { "desktop": "", "mobile": "" }
+      "imagenes": {
+        "desktop": "",
+        "mobile": ""
+      }
     },
     {
       "slug": "neumaticos-ader",
@@ -26,21 +29,31 @@
       "resultados": [],
       "stack": [],
       "url": "TODO",
-      "imagenes": { "desktop": "", "mobile": "" }
+      "imagenes": {
+        "desktop": "",
+        "mobile": ""
+      }
     },
     {
-      "slug": "mce",
-      "nombre": "MCE",
-      "conceptual": false,
-      "rubro": "TODO",
-      "anio": "TODO",
-      "plan": "TODO",
-      "desafio": "TODO",
-      "solucion": "TODO",
+      "slug": "barro-cocido",
+      "nombre": "Barro Cocido",
+      "conceptual": true,
+      "rubro": "Tienda online de cerámica",
+      "anio": "2026",
+      "plan": "Empresa / E-commerce",
+      "desafio": "Una marca artesanal necesita vender online sin perder la calidez de sus piezas hechas a mano, y que comprar desde el celular sea tan simple como mandar un WhatsApp.",
+      "solucion": "Tienda con catálogo filtrable, carrito, envío gratis a partir de un monto y pago con Mercado Pago en cuotas. Ilustraciones propias, tipografía serif y una paleta de terracota y crema.",
       "resultados": [],
-      "stack": [],
-      "url": "TODO",
-      "imagenes": { "desktop": "", "mobile": "" }
+      "stack": [
+        "Astro",
+        "Tailwind CSS",
+        "TypeScript"
+      ],
+      "url": "/demos/barro-cocido",
+      "imagenes": {
+        "desktop": "barro-cocido-desktop.png",
+        "mobile": "barro-cocido-mobile.png"
+      }
     },
     {
       "slug": "casa-alba",
@@ -52,9 +65,15 @@
       "desafio": "Mostrar que una inmobiliaria chica puede transmitir el mismo nivel de confianza y cuidado que una marca grande, con una estética propia y muy distinta a la de Kila.",
       "solucion": "Sitio demo con paleta clara de piedra y verde oliva, propiedades destacadas con filtro, servicios, nosotros y contacto.",
       "resultados": [],
-      "stack": ["Astro", "Tailwind CSS"],
+      "stack": [
+        "Astro",
+        "Tailwind CSS"
+      ],
       "url": "/demos/casa-alba",
-      "imagenes": { "desktop": "", "mobile": "" }
+      "imagenes": {
+        "desktop": "",
+        "mobile": ""
+      }
     }
   ]
 }

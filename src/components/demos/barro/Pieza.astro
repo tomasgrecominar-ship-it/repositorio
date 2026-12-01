@@ -1,0 +1,105 @@
+---
+/**
+ * Ilustración vectorial de una pieza de cerámica (demo Barro Cocido).
+ * Dibujada en SVG para no depender de fotos: esmalte arriba, barro crudo abajo.
+ */
+export type Forma = 'taza' | 'bowl' | 'florero' | 'plato' | 'vaso';
+interface Props {
+  forma: Forma;
+  esmalte: string;
+  arcilla?: string;
+  class?: string;
+}
+const { forma, esmalte, arcilla = '#C88E64', class: className = '' } = Astro.props;
+
+const mix = (hex: string, target: number, amt: number) => {
+  const n = parseInt(hex.slice(1), 16);
+  const ch = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(c => Math.round(c + (target - c) * amt));
+  return `#${ch.map(c => c.toString(16).padStart(2, '0')).join('')}`;
+};
+const dark = (h: string, a: number) => mix(h, 0, a);
+const light = (h: string, a: number) => mix(h, 255, a);
+const uid = `p${Math.random().toString(36).slice(2, 8)}`;
+
+// Silueta, borde superior (elipse) y línea donde termina el esmalte, por forma.
+const formas: Record<Forma, { body: string; rim?: [number, number, number, number]; glaze: string; shadow: number }> = {
+  taza: {
+    body: 'M72 72 L168 72 L164 188 Q163 202 149 202 L91 202 Q77 202 76 188 Z',
+    rim: [120, 72, 48, 10],
+    glaze: 'M50 40 H190 V150 C172 160 160 146 140 156 C120 166 104 150 84 158 C70 163 60 156 50 160 Z',
+    shadow: 56,
+  },
+  bowl: {
+    body: 'M34 108 C38 172 82 202 120 202 C158 202 202 172 206 108 Z',
+    rim: [120, 108, 86, 19],
+    glaze: 'M20 60 H220 V160 C196 172 178 156 156 168 C134 180 112 162 90 174 C70 184 48 170 20 176 Z',
+    shadow: 74,
+  },
+  florero: {
+    body: 'M100 42 L140 42 C140 72 178 96 178 142 C178 182 152 204 120 204 C88 204 62 182 62 142 C62 96 100 72 100 42 Z',
+    rim: [120, 42, 20, 5],
+    glaze: 'M40 20 H200 V128 C182 140 172 124 154 138 C138 150 126 132 110 146 C94 158 78 140 40 150 Z',
+    shadow: 58,
+  },
+  plato: {
+    body: 'M18 150 C18 128 64 112 120 112 C176 112 222 128 222 150 C222 172 176 190 120 190 C64 190 18 172 18 150 Z',
+    glaze: 'M0 0 H240 V240 H0 Z',
+    shadow: 96,
+  },
+  vaso: {
+    body: 'M82 64 L158 64 L150 196 Q149 204 140 204 L100 204 Q91 204 90 196 Z',
+    rim: [120, 64, 38, 8],
+    glaze: 'M60 40 H180 V140 C166 150 156 136 140 146 C124 156 110 140 96 150 C86 156 72 148 60 152 Z',
+    shadow: 44,
+  },
+};
+const f = formas[forma];
+---
+
+<svg viewBox="0 0 240 240" class={className} aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id={`${uid}-e`} x1="0" x2="1">
+      <stop offset="0" stop-color={dark(esmalte, 0.32)}></stop>
+      <stop offset=".3" stop-color={light(esmalte, 0.22)}></stop>
+      <stop offset=".55" stop-color={esmalte}></stop>
+      <stop offset="1" stop-color={dark(esmalte, 0.38)}></stop>
+    </linearGradient>
+    <linearGradient id={`${uid}-a`} x1="0" x2="1">
+      <stop offset="0" stop-color={dark(arcilla, 0.3)}></stop>
+      <stop offset=".35" stop-color={light(arcilla, 0.15)}></stop>
+      <stop offset="1" stop-color={dark(arcilla, 0.35)}></stop>
+    </linearGradient>
+    <radialGradient id={`${uid}-s`}>
+      <stop offset="0" stop-color="#3b2a1e" stop-opacity=".28"></stop>
+      <stop offset="1" stop-color="#3b2a1e" stop-opacity="0"></stop>
+    </radialGradient>
+    <clipPath id={`${uid}-c`}><path d={f.body}></path></clipPath>
+  </defs>
+  <ellipse cx="120" cy="206" rx={f.shadow} ry="9" fill={`url(#${uid}-s)`}></ellipse>
+  {
+    forma === 'taza' && (
+      <path d="M166 96 C206 94 208 166 163 164" fill="none" stroke={dark(esmalte, 0.12)} stroke-width="13" stroke-linecap="round" />
+    )
+  }
+  <path d={f.body} fill={`url(#${uid}-a)`}></path>
+  <g clip-path={`url(#${uid}-c)`}>
+    <path d={f.glaze} fill={`url(#${uid}-e)`}></path>
+  </g>
+  {
+    f.rim && (
+      <>
+        <ellipse cx={f.rim[0]} cy={f.rim[1]} rx={f.rim[2]} ry={f.rim[3]} fill={light(esmalte, 0.18)} />
+        <ellipse cx={f.rim[0]} cy={f.rim[1] + f.rim[3] * 0.12} rx={f.rim[2] * 0.9} ry={f.rim[3] * 0.72} fill={dark(esmalte, 0.45)} />
+      </>
+    )
+  }
+  {
+    forma === 'plato' && (
+      <>
+        <ellipse cx="120" cy="148" rx="74" ry="22" fill={dark(esmalte, 0.4)} opacity=".35" />
+        <ellipse cx="120" cy="146" rx="70" ry="19" fill={light(esmalte, 0.5)} opacity=".25" />
+      </>
+    )
+  }
+  <ellipse cx="96" cy={forma === 'plato' ? 136 : 130} rx="5" ry={forma === 'plato' ? 4 : 34} fill="#fff" opacity=".16"></ellipse>
+</svg>
