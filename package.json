@@ -5,12 +5,14 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro check && astro build && node scripts/vercel-postbuild.mjs",
-    "preview": "astro preview",
+    "preview": "node scripts/preview.mjs",
     "check": "astro check",
     "lint": "eslint .",
     "format": "prettier --write .",
     "logo": "node scripts/generar-logo.mjs && node scripts/exportar-png-email.cjs",
-    "capturas": "node scripts/capturas.cjs"
+    "capturas": "node scripts/capturas.cjs",
+    "og": "node scripts/generar-og.cjs",
+    "presupuesto": "node scripts/generar-presupuesto.cjs"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
