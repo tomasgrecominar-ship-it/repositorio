@@ -14,10 +14,10 @@
     "mensajeGeneral": "Hola Kila, quiero hacer una consulta sobre un sitio web para mi negocio."
   },
   "fiscal": {
-    "razonSocial": "TODO",
-    "cuit": "TODO",
-    "condicionIva": "TODO",
-    "dataFiscalUrl": "TODO"
+    "razonSocial": "",
+    "cuit": "",
+    "condicionIva": "No inscripto",
+    "dataFiscalUrl": ""
   },
   "redes": [
     {

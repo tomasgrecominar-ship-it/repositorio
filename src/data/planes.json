@@ -1,7 +1,7 @@
 {
   "moneda": "ARS",
   "leyendaPrecios": "Precios finales en ARS.",
-  "leyendaIva": "TODO",
+  "leyendaIva": "",
   "usd": {
     "tipoCambio": null,
     "fecha": null,
