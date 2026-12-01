@@ -1,0 +1,263 @@
+<!doctype html>
+<!--
+  REEL DE INSTAGRAM · Rosa · Hipnosis emocional (fin de año)
+  ----------------------------------------------------------------
+  Formato: 1080 x 1920 (9:16), 30 fps.
+  Este archivo es la "plantilla" del vídeo. El script render.js lo abre
+  en un navegador, captura cada fotograma y lo convierte en reel.mp4.
+
+  CÓMO EDITAR:
+  - Textos y tiempos: bloque CONFIG (justo abajo, dentro de <script>).
+  - Testimonios: carpeta testimonios/ (testimonio1.jpg, testimonio2.jpg...).
+    Para añadir más, sube la imagen y añade una línea en CONFIG.testimonios.
+    Las capturas ya están recortadas para que NO se vean nombres ni fotos.
+  - Vista previa en el navegador: abre reel.html (se reproduce solo en bucle).
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Reel Rosa</title>
+<style>
+  @font-face{font-family:"Playfair";src:url(fonts/playfair-display-latin-600-normal.woff2);font-weight:600}
+  @font-face{font-family:"Playfair";src:url(fonts/playfair-display-latin-600-italic.woff2);font-weight:600;font-style:italic}
+  @font-face{font-family:"Playfair";src:url(fonts/playfair-display-latin-400-italic.woff2);font-weight:400;font-style:italic}
+  @font-face{font-family:"Inter";src:url(fonts/inter-latin-400-normal.woff2);font-weight:400}
+  @font-face{font-family:"Inter";src:url(fonts/inter-latin-500-normal.woff2);font-weight:500}
+  @font-face{font-family:"Inter";src:url(fonts/inter-latin-600-normal.woff2);font-weight:600}
+
+  /* ===== PALETA ===== */
+  :root{
+    --crema:#FBF5EE; --rosa:#E8C4C4; --rosa-osc:#C98E95; --dorado:#C9A15A;
+    --dorado-claro:#E9CF97; --violeta:#3B1F4A; --violeta-2:#5A2E63; --tinta:#3A2433;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+  #stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif;color:var(--tinta)}
+  .bg{position:absolute;inset:0}
+  #bgLight{background:radial-gradient(120% 70% at 50% 25%,#FFF9F3 0%,var(--crema) 40%,#F3D9D6 100%)}
+  #bgDark{background:radial-gradient(110% 70% at 50% 35%,var(--violeta-2) 0%,var(--violeta) 55%,#22102B 100%);opacity:0}
+  #glow{position:absolute;width:1400px;height:1400px;left:-160px;top:200px;border-radius:50%;
+        background:radial-gradient(circle,rgba(233,207,151,.45) 0%,rgba(233,207,151,0) 60%)}
+  #sparkles{position:absolute;inset:0}
+  .spk{position:absolute;color:var(--dorado);}
+  .bokeh{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(233,207,151,.55),rgba(233,207,151,0) 70%)}
+
+  .scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+         padding:260px 90px 420px;text-align:center;opacity:0}
+  .serif{font-family:Playfair,serif;font-weight:600}
+  .it{font-style:italic;font-weight:400}
+  .gold{color:var(--dorado)}
+  .el{will-change:transform,opacity}
+
+  h1{font-size:104px;line-height:1.12;letter-spacing:-.5px}
+  h2{font-size:84px;line-height:1.15}
+  .lead{font-size:46px;line-height:1.45;color:#5B4150;margin-top:44px}
+  .line{font-size:66px;line-height:1.25;margin:22px 0}
+  .divider{width:180px;height:2px;margin:46px auto;background:linear-gradient(90deg,transparent,var(--dorado),transparent)}
+  .kicker{font-size:30px;letter-spacing:7px;text-transform:uppercase;color:var(--rosa-osc);font-weight:600;margin-bottom:36px}
+
+  .card{display:flex;align-items:center;gap:34px;width:900px;background:rgba(255,255,255,.72);border:1.5px solid rgba(201,161,90,.35);
+        border-radius:36px;padding:38px 44px;margin:16px 0;text-align:left;box-shadow:0 20px 50px rgba(120,70,90,.12)}
+  .ico{flex:none;width:108px;height:108px;border-radius:50%;background:linear-gradient(140deg,var(--rosa),#F6E3D8);
+       display:flex;align-items:center;justify-content:center}
+  .card p{font-size:44px;line-height:1.25;font-family:Playfair,serif;font-weight:600}
+
+  /* Testimonios */
+  #tHead{position:absolute;top:220px;left:0;right:0;text-align:center;padding:0 80px}
+  #tHead h2{font-size:64px}
+  #tHead .sub{font-size:28px;letter-spacing:4px;text-transform:uppercase;color:var(--rosa-osc);margin-top:18px;font-weight:600}
+  #tView{position:absolute;left:100px;top:470px;width:880px;height:1060px;border-radius:44px;overflow:hidden;
+         box-shadow:0 30px 80px rgba(80,30,60,.28),0 0 0 6px rgba(255,255,255,.85),0 0 0 8px rgba(201,161,90,.55)}
+  .tSlot{position:absolute;inset:0;opacity:0;background:#F4EEE6}
+  .tSlot img{display:block;width:880px}
+  #tDots{position:absolute;top:1565px;left:0;right:0;display:flex;justify-content:center;gap:18px}
+  #tDots i{width:16px;height:16px;border-radius:50%;background:rgba(201,142,149,.35)}
+  #tDots i.on{background:var(--dorado)}
+
+  /* Escenas oscuras */
+  .dark{color:#FBEFE6}
+  .dark .lead{color:#E9D3D9}
+  .btn{margin-top:60px;display:inline-flex;align-items:center;gap:22px;padding:40px 70px;border-radius:999px;
+       background:linear-gradient(135deg,#E9CF97,#C9A15A);color:var(--violeta);font-size:50px;font-weight:600;
+       box-shadow:0 20px 60px rgba(201,161,90,.45)}
+  .pill{margin-top:48px;display:inline-flex;align-items:center;gap:16px;padding:20px 38px;border-radius:999px;
+        border:2px solid rgba(233,207,151,.6);color:var(--dorado-claro);font-size:34px;font-weight:500}
+  .note{position:absolute;bottom:400px;left:120px;right:120px;font-size:27px;line-height:1.45;color:rgba(251,239,230,.6)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="bg" id="bgLight"></div>
+  <div class="bg" id="bgDark"></div>
+  <div id="glow"></div>
+  <div id="sparkles"></div>
+
+  <!-- ESCENA 1 · Gancho -->
+  <section class="scene" id="s1">
+    <p class="kicker el">Diciembre · cierre de año</p>
+    <h1 class="serif el">¿Sigues pensando en <span class="it gold">ese amor</span> que se fue?</h1>
+  </section>
+
+  <!-- ESCENA 2 · El dolor -->
+  <section class="scene" id="s2">
+    <p class="line serif el">Las preguntas<br>sin respuesta.</p>
+    <p class="line serif el">La nostalgia<br>que trae <span class="it gold">diciembre.</span></p>
+    <p class="line serif el">Sentir que<br>no puedes avanzar.</p>
+  </section>
+
+  <!-- ESCENA 3 · Promesa -->
+  <section class="scene" id="s3">
+    <h1 class="serif el">Cierra el año<br>en paz con<br><span class="it gold">tu corazón</span></h1>
+    <div class="divider el"></div>
+    <p class="lead el">Sesiones de hipnosis de fin de año con <b>Rosa</b> para sanar el bloqueo emocional y recuperar tu capacidad de amar.</p>
+  </section>
+
+  <!-- ESCENA 4 · Beneficios -->
+  <section class="scene" id="s4">
+    <p class="kicker el">Cómo te ayuda la hipnosis</p>
+    <div class="card el"><div class="ico"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#7A3E5C" stroke-width="1.6" stroke-linecap="round"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/><path d="M9 12h6"/></svg></div><p>Suelta el apego y la ansiedad</p></div>
+    <div class="card el"><div class="ico"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#7A3E5C" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></div><p>Recupera tu autoestima y tu calma</p></div>
+    <div class="card el"><div class="ico"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#7A3E5C" stroke-width="1.6" stroke-linecap="round"><path d="M12 20s-6-3.8-6-8.5A3.5 3.5 0 0 1 12 9a3.5 3.5 0 0 1 6 2.5C18 16.2 12 20 12 20z"/><path d="M12 3v3M8 4.5l1 2M16 4.5l-1 2"/></svg></div><p>Ábrete a amar y a ser amada otra vez</p></div>
+  </section>
+
+  <!-- ESCENA 5 · Testimonios reales -->
+  <section class="scene" id="s5" style="padding:0">
+    <div id="tHead" class="el">
+      <h2 class="serif">Lo que dicen quienes ya vivieron <span class="it gold">su sesión</span></h2>
+      <p class="sub">Mensajes reales · identidad protegida</p>
+    </div>
+    <div id="tView" class="el"></div>
+    <div id="tDots" class="el"></div>
+  </section>
+
+  <!-- ESCENA 6 · Urgencia -->
+  <section class="scene dark" id="s6">
+    <p class="kicker el" style="color:var(--dorado-claro)">Últimas plazas de 2026</p>
+    <h1 class="serif el">Plazas limitadas para <span class="it gold">cerrar el año</span></h1>
+    <div class="divider el"></div>
+    <p class="lead el">Solo abro unas pocas sesiones antes de fin de año. Si sientes que es para ti, <b>no lo dejes para enero.</b></p>
+  </section>
+
+  <!-- ESCENA 7 · Llamada a la acción -->
+  <section class="scene dark" id="s7">
+    <h2 class="serif el">Reserva tu sesión<br>con <span class="it gold">Rosa</span></h2>
+    <div class="btn el"><svg width="54" height="54" viewBox="0 0 24 24" fill="#3B1F4A"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.4-.3z"/></svg><span id="ctaText"></span></div>
+    <div class="pill el"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#E9CF97" stroke-width="1.8" stroke-linecap="round"><path d="M6 2h12M6 22h12M7 2c0 5 5 6 5 10s-5 5-5 10M17 2c0 5-5 6-5 10s5 5 5 10"/></svg>Pocas plazas antes de fin de año</div>
+    <p class="note el" id="note"></p>
+  </section>
+</div>
+
+<script>
+/* ==================================================================
+   CONFIG · edita aquí textos, testimonios y duración de cada escena
+   ================================================================== */
+const CONFIG = {
+  fps: 30,
+  ctaText: "Escríbeme por WhatsApp",          // texto del botón final
+  note: "Enlace en mi bio. Los resultados varían en cada persona. La hipnosis no sustituye la atención psicológica o médica.",
+  // Duración (segundos) de cada escena, en orden: s1..s7
+  escenas: { s1: 3.4, s2: 4.2, s3: 4.4, s4: 4.0, s5: 14.8, s6: 4.0, s7: 5.0 },
+  // Testimonios: cada entrada es un "pase". Si una persona mandó el mensaje
+  // en varias capturas, ponlas juntas en la misma lista (se hace scroll).
+  testimonios: [
+    { imgs: ["testimonios/testimonio1.jpg"], seg: 2.8 },
+    { imgs: ["testimonios/testimonio2.jpg"], seg: 3.0 },
+    { imgs: ["testimonios/testimonio3.jpg", "testimonios/testimonio4.jpg"], seg: 4.2 },
+    { imgs: ["testimonios/testimonio5.jpg", "testimonios/testimonio6.jpg"], seg: 3.5 },
+  ],
+};
+/* ================================================================== */
+
+const $ = s => document.querySelector(s);
+const clamp = (v,a=0,b=1) => Math.min(b,Math.max(a,v));
+const ease = t => 1 - Math.pow(1 - clamp(t), 3);            // easeOutCubic
+const inOut = t => { t = clamp(t); return t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2; };
+
+$("#ctaText").textContent = CONFIG.ctaText;
+$("#note").textContent = CONFIG.note;
+
+// --- Línea de tiempo de escenas ---
+const order = Object.keys(CONFIG.escenas);
+let acc = 0; const T = {};
+for (const k of order) { T[k] = [acc, acc + CONFIG.escenas[k]]; acc += CONFIG.escenas[k]; }
+const TOTAL = acc;
+window.REEL_DURATION = TOTAL;
+
+// --- Testimonios: construir slots ---
+const view = $("#tView"), dots = $("#tDots");
+let tAcc = 0.9; // pausa inicial para el título
+const slots = CONFIG.testimonios.map(t => {
+  const div = document.createElement("div"); div.className = "tSlot";
+  t.imgs.forEach(src => { const im = new Image(); im.src = src; div.appendChild(im); });
+  view.appendChild(div);
+  const d = document.createElement("i"); dots.appendChild(d);
+  const s = { div, dot: d, start: tAcc, end: tAcc + t.seg }; tAcc += t.seg; return s;
+});
+
+// --- Destellos dorados (posiciones fijas = vídeo determinista) ---
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const sp = $("#sparkles"), sparks = [];
+for (let i = 0; i < 26; i++) {
+  const b = i < 10, el = document.createElement("div");
+  if (b) { const r = 60 + rnd()*160; el.className = "bokeh"; el.style.width = el.style.height = r + "px"; }
+  else { el.className = "spk"; const s = 14 + rnd()*26;
+    el.innerHTML = `<svg width="${s}" height="${s}" viewBox="0 0 20 20"><path d="M10 0C11 7 13 9 20 10 13 11 11 13 10 20 9 13 7 11 0 10 7 9 9 7 10 0Z" fill="currentColor"/></svg>`; }
+  el.style.left = rnd()*1040 + "px"; el.style.top = rnd()*1880 + "px";
+  sp.appendChild(el); sparks.push({ el, ph: rnd()*6.28, sp: .6 + rnd()*1.4, drift: 10 + rnd()*30, b });
+}
+
+// Animación de entrada escalonada de los elementos .el de una escena
+function enter(scene, local, dur) {
+  const els = scene.querySelectorAll(":scope > .el");
+  els.forEach((el, i) => {
+    const p = ease((local - 0.15 - i * 0.28) / 0.8);
+    el.style.opacity = p;
+    el.style.transform = `translateY(${(1 - p) * 50}px)`;
+  });
+  // fundido de escena (entrada/salida)
+  const fin = clamp(local / 0.35), fout = clamp((dur - local) / 0.4);
+  scene.style.opacity = Math.min(fin, fout);
+  const z = 1 + local * 0.006; scene.style.transform = `scale(${z})`;
+}
+
+// Dibuja el fotograma en el instante t (segundos)
+window.render = function (t) {
+  for (const k of order) {
+    const [a, b] = T[k], sc = $("#" + k);
+    if (t >= a && t < b) { sc.style.display = "flex"; enter(sc, t - a, b - a); }
+    else sc.style.display = "none";
+  }
+  // Fondo: pasa a violeta en las escenas finales
+  const dk = ease((t - T.s6[0] + .3) / .9);
+  $("#bgDark").style.opacity = dk;
+  $("#glow").style.transform = `translate(${Math.sin(t*.3)*80}px,${Math.cos(t*.25)*120}px)`;
+  sparks.forEach(s => {
+    const tw = .5 + .5 * Math.sin(t * s.sp * 2 + s.ph);
+    s.el.style.opacity = s.b ? (.25 + .35*tw) : (.15 + .75*tw*tw);
+    s.el.style.transform = `translateY(${-t * s.drift}px) scale(${.7 + .4*tw})`;
+    if (!s.b) s.el.style.color = dk > .5 ? "#E9CF97" : "#C9A15A";
+  });
+  // Testimonios
+  const lt = t - T.s5[0];
+  slots.forEach(s => {
+    const d = s.end - s.start, p = (lt - s.start) / d;
+    // fundido limpio: la captura anterior sale antes de que entre la siguiente
+    const on = lt >= s.start && lt < s.end;
+    s.div.style.opacity = on ? Math.min(clamp((lt - s.start) / .35), clamp((s.end - lt) / .3)) : 0;
+    s.div.style.transform = `translateX(${(1 - ease((lt - s.start) / .5)) * 60}px)`;
+    const h = s.div.scrollHeight, extra = Math.max(0, h - 1060);
+    s.div.querySelectorAll("img").forEach(im => im.style.transform = `translateY(${-extra * inOut((p - .12) / .76)}px)`);
+    s.dot.className = lt >= s.start && lt < s.end ? "on" : "";
+  });
+};
+
+window.ready = Promise.all([document.fonts.ready, ...[...document.images].map(i => i.decode().catch(()=>{}))]);
+
+// Vista previa en navegador: reproducción en bucle (no se usa al renderizar)
+if (!location.search.includes("render")) {
+  const t0 = performance.now();
+  (function loop(){ render(((performance.now()-t0)/1000) % TOTAL); requestAnimationFrame(loop); })();
+}
+</script>
+</body>
+</html>
