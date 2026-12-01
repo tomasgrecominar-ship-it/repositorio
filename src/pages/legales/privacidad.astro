@@ -1,0 +1,118 @@
+---
+import Legal from '@/layouts/Legal.astro';
+import { site } from '@/lib/data';
+
+const indice = [
+  { id: 'responsable', label: 'Responsable' },
+  { id: 'datos', label: 'Qué datos recolectamos' },
+  { id: 'finalidad', label: 'Para qué los usamos' },
+  { id: 'terceros', label: 'Con quién los compartimos' },
+  { id: 'conservacion', label: 'Cuánto tiempo los guardamos' },
+  { id: 'seguridad', label: 'Seguridad' },
+  { id: 'derechos', label: 'Tus derechos' },
+  { id: 'cookies', label: 'Cookies' },
+  { id: 'cambios', label: 'Cambios' },
+];
+---
+
+<Legal
+  title="Política de privacidad"
+  description="Cómo trata Kila Estudio los datos personales que recibe a través de su sitio, según la Ley 25.326 de Protección de Datos Personales."
+  intro="Cómo tratamos los datos que nos dejás en este sitio, de acuerdo con la Ley 25.326 de Protección de Datos Personales de la República Argentina."
+  actualizado="1 de diciembre de 2026"
+  indice={indice}
+>
+  <h2 id="responsable">1. Responsable</h2>
+  <p>
+    El responsable del tratamiento de los datos personales es <strong>{site.titular}</strong>, que presta servicios con el
+    nombre comercial <strong>{site.nombre}</strong>, con domicilio en {site.ciudad}, {site.pais}. Para cualquier consulta
+    sobre tus datos escribinos a <a href={`mailto:${site.email.soporte}`}>{site.email.soporte}</a>.
+  </p>
+
+  <h2 id="datos">2. Qué datos recolectamos</h2>
+  <ul>
+    <li>
+      <strong>Formulario de contacto:</strong> nombre, email, teléfono o WhatsApp (opcional), nombre de tu negocio
+      (opcional), plan de interés y el mensaje que escribas.
+    </li>
+    <li>
+      <strong>Botón de arrepentimiento:</strong> nombre, email, teléfono (opcional), servicio contratado, fecha de
+      contratación y el detalle que quieras agregar.
+    </li>
+    <li><strong>Comunicaciones:</strong> lo que nos envíes por email o WhatsApp.</li>
+    <li>
+      <strong>Datos técnicos:</strong> la dirección IP y datos del navegador, que se usan solo para frenar envíos
+      automáticos (spam) y abusos. No se guardan junto con tu consulta.
+    </li>
+    <li>
+      <strong>Estadísticas de visitas:</strong> si están activas, se miden con una herramienta sin cookies que solo
+      genera números agregados (por ejemplo, cuántas personas visitaron una página) y no identifica a nadie.
+    </li>
+  </ul>
+  <p>No pedimos datos sensibles y no hace falta registrarse para usar el sitio.</p>
+
+  <h2 id="finalidad">3. Para qué los usamos</h2>
+  <ul>
+    <li>Responder tu consulta y enviarte un presupuesto.</li>
+    <li>Gestionar los servicios que contrates y comunicarnos durante el proyecto.</li>
+    <li>Tramitar solicitudes de arrepentimiento y cumplir obligaciones legales.</li>
+  </ul>
+  <p>
+    Usamos tus datos con tu consentimiento, que nos das al marcar la casilla del formulario. No los vendemos, no los
+    cedemos y no te vamos a enviar publicidad sin que lo pidas.
+  </p>
+
+  <h2 id="terceros">4. Con quién los compartimos</h2>
+  <p>Para que el sitio funcione usamos proveedores que tratan datos por cuenta nuestra y solo para estos fines:</p>
+  <ul>
+    <li><strong>Vercel Inc.</strong> (Estados Unidos): alojamiento del sitio y del formulario.</li>
+    <li><strong>Resend</strong> (Estados Unidos): envío de los emails del formulario.</li>
+    <li><strong>Cloudflare, Inc.</strong> (Estados Unidos): verificación anti-bots Turnstile.</li>
+    <li><strong>Proveedor de correo</strong> (Zoho Corporation o Google LLC): casillas de email de Kila Estudio.</li>
+  </ul>
+  <p>
+    Algunos de estos servicios guardan información fuera de la Argentina. Al enviarnos el formulario prestás tu
+    consentimiento para esa transferencia internacional, que se hace solo para las finalidades indicadas. También
+    podemos compartir datos si una autoridad competente lo exige conforme a la ley.
+  </p>
+
+  <h2 id="conservacion">5. Cuánto tiempo los guardamos</h2>
+  <p>
+    Si no llegamos a trabajar juntos, conservamos tu consulta hasta 24 meses desde el último contacto y después la
+    borramos. Si contratás un servicio, guardamos los datos mientras dure la relación y el tiempo que exijan las normas
+    aplicables. Podés pedir que los borremos antes en cualquier momento.
+  </p>
+
+  <h2 id="seguridad">6. Seguridad</h2>
+  <p>
+    El sitio funciona siempre con conexión cifrada (HTTPS), no tiene bases de datos públicas ni áreas de usuarios, y el
+    acceso a los emails con tus datos está restringido a quien gestiona Kila Estudio.
+  </p>
+
+  <h2 id="derechos">7. Tus derechos</h2>
+  <p>
+    Podés pedir <strong>acceso</strong> a tus datos, su <strong>rectificación</strong>, <strong>actualización</strong> o{' '}
+    <strong>supresión</strong>, y retirar tu consentimiento, escribiendo a{' '}
+    <a href={`mailto:${site.email.soporte}`}>{site.email.soporte}</a> con el asunto “Datos personales”. Para proteger tu
+    información podemos pedirte que acredites tu identidad. Respondemos en los plazos que fija la Ley 25.326.
+  </p>
+  <p class="nota">
+    El titular de los datos personales tiene la facultad de ejercer el derecho de acceso a los mismos en forma gratuita a
+    intervalos no inferiores a seis meses, salvo que se acredite un interés legítimo al efecto conforme lo establecido en
+    el artículo 14, inciso 3 de la Ley N° 25.326. La AGENCIA DE ACCESO A LA INFORMACIÓN PÚBLICA, en su carácter de Órgano
+    de Control de la Ley N° 25.326, tiene la atribución de atender las denuncias y reclamos que interpongan quienes
+    resulten afectados en sus derechos por incumplimiento de las normas vigentes en materia de protección de datos
+    personales.
+  </p>
+
+  <h2 id="cookies">8. Cookies</h2>
+  <p>
+    Este sitio no usa cookies propias de publicidad ni de seguimiento. La verificación anti-bots de Cloudflare puede usar
+    almacenamiento técnico del navegador, necesario solo para comprobar que quien envía el formulario es una persona.
+  </p>
+
+  <h2 id="cambios">9. Cambios en esta política</h2>
+  <p>
+    Si cambiamos esta política vamos a publicar la nueva versión en esta misma página, con su fecha de actualización.
+  </p>
+</Legal>

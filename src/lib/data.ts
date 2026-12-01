@@ -15,6 +15,8 @@ export const isTodo = (v: unknown): boolean => v === TODO || v === '' || v === n
 
 const SiteSchema = z.object({
   nombre: z.string(),
+  /** Persona responsable (titular) que figura en los legales. */
+  titular: z.string(),
   descripcion: z.string(),
   url: z.string(),
   ciudad: z.string(),

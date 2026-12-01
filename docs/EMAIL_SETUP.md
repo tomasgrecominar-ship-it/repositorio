@@ -170,6 +170,12 @@ El formulario del sitio manda dos mails con Resend:
 | `RESEND_API_KEY` | `re_...` (secreta, nunca en el repo) |
 | `MAIL_FROM` | `Kila Estudio <hola@kilaestudio.com.ar>` |
 | `MAIL_TO` | `proyectos@kilaestudio.com.ar` |
+| `PUBLIC_TURNSTILE_SITE_KEY` | clave pública de Cloudflare Turnstile |
+| `TURNSTILE_SECRET_KEY` | clave secreta de Cloudflare Turnstile (secreta) |
+
+> Turnstile: en <https://dash.cloudflare.com> → **Turnstile → Add widget** → dominio `kilaestudio.com.ar`,
+> modo **Managed**. Copiá la *Site Key* y la *Secret Key*. Hay un ejemplo de todas las variables en `.env.example`.
+> Sin `RESEND_API_KEY` el formulario funciona en "modo prueba" en local (no envía mails); en producción es obligatoria.
 
 > La clave **nunca** se pega en el código, en chats ni en mails. El `.env` local está en `.gitignore`.
 

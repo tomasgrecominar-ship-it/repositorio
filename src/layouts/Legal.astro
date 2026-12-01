@@ -1,0 +1,42 @@
+---
+/** Layout de las páginas legales: encabezado, índice y texto. */
+import Page from '@/layouts/Page.astro';
+import PageHero from '@/components/ui/PageHero.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  intro?: string;
+  actualizado: string;
+  indice?: { id: string; label: string }[];
+}
+const { title, description, intro, actualizado, indice = [] } = Astro.props;
+---
+
+<Page title={title} description={description}>
+  <PageHero eyebrow="Legales" title={title} {...(intro ? { intro } : {})} crumbs={[{ label: 'Legales' }, { label: title }]}>
+    <p class="mt-6 text-sm text-muted">Última actualización: {actualizado}</p>
+  </PageHero>
+  <section class="pb-24 md:pb-36">
+    <div class="container-site grid gap-14 lg:grid-cols-[16rem_1fr] lg:gap-20">
+      {
+        indice.length > 0 && (
+          <nav aria-label="Índice" class="hidden lg:block">
+            <ol class="sticky top-32 space-y-3 border-l border-line pl-5 text-sm">
+              {indice.map(i => (
+                <li>
+                  <a href={`#${i.id}`} class="text-muted transition-colors hover:text-accent">
+                    {i.label}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )
+      }
+      <div class="prose-legal">
+        <slot />
+      </div>
+    </div>
+  </section>
+</Page>

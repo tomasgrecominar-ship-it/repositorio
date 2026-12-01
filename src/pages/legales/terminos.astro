@@ -1,0 +1,126 @@
+---
+import Legal from '@/layouts/Legal.astro';
+import { site, planes, formatARS } from '@/lib/data';
+
+const indice = [
+  { id: 'quienes', label: 'Quiénes somos' },
+  { id: 'servicios', label: 'Servicios y alcance' },
+  { id: 'pagos', label: 'Precios y pagos' },
+  { id: 'plazos', label: 'Plazos' },
+  { id: 'cambios', label: 'Rondas de cambios' },
+  { id: 'contenidos', label: 'Contenidos del cliente' },
+  { id: 'propiedad', label: 'Propiedad' },
+  { id: 'hosting', label: 'Hosting, dominio y mantenimiento' },
+  { id: 'arrepentimiento', label: 'Arrepentimiento' },
+  { id: 'responsabilidad', label: 'Responsabilidad' },
+  { id: 'ley', label: 'Ley aplicable' },
+];
+---
+
+<Legal
+  title="Términos y condiciones"
+  description="Condiciones de contratación de los servicios de diseño y desarrollo web de Kila Estudio: alcance, pagos, plazos, cambios y propiedad."
+  intro="Las reglas claras de cómo trabajamos: qué incluye cada servicio, cómo se paga, cuánto tarda y de quién es cada cosa al final."
+  actualizado="1 de diciembre de 2026"
+  indice={indice}
+>
+  <h2 id="quienes">1. Quiénes somos</h2>
+  <p>
+    {site.nombre} es el nombre comercial con el que <strong>{site.titular}</strong> presta servicios de diseño y
+    desarrollo de sitios web, con domicilio en {site.ciudad}, {site.pais}. Contacto:{' '}
+    <a href={`mailto:${site.email.hola}`}>{site.email.hola}</a>. Al contratar un servicio aceptás estos términos.
+  </p>
+
+  <h2 id="servicios">2. Servicios y alcance</h2>
+  <p>
+    Los planes publicados en <a href="/planes">/planes</a> describen lo que incluye cada servicio. Antes de empezar te
+    enviamos un <strong>presupuesto por escrito</strong> con el alcance, el precio, los plazos y la forma de pago. El
+    trabajo empieza cuando lo aceptás y abonás el anticipo. Todo lo que no figure en el presupuesto se cotiza aparte.
+  </p>
+
+  <h2 id="pagos">3. Precios y pagos</h2>
+  <ul>
+    <li>Los precios publicados son finales y están expresados en pesos argentinos (ARS).</li>
+    <li>Se paga <strong>50% al inicio</strong>, para reservar la fecha de trabajo, y <strong>50% contra entrega</strong>, antes de publicar el sitio con tu dominio.</li>
+    <li>Medios de pago: transferencia bancaria o Mercado Pago (hasta 3 cuotas, según las condiciones vigentes de Mercado Pago).</li>
+    <li>
+      Los extras (por ejemplo, página adicional desde {formatARS(planes.extras[0]?.precio ?? 0)}) y los cambios fuera
+      del alcance se presupuestan por separado.
+    </li>
+  </ul>
+
+  <h2 id="plazos">4. Plazos</h2>
+  <p>
+    Los plazos de cada plan se cuentan en <strong>días hábiles</strong> desde que recibimos el anticipo, el brief y los
+    contenidos necesarios (textos, imágenes, logo y accesos). Si los contenidos o las respuestas se demoran, la entrega
+    se corre por el mismo tiempo.
+  </p>
+  <ul>{planes.planes.map(p => <li>Plan {p.nombre}: {p.entrega}.</li>)}</ul>
+
+  <h2 id="cambios">5. Rondas de cambios</h2>
+  <p>
+    Una ronda de cambios es un pedido de ajustes enviado de una sola vez, sobre el diseño o el sitio que te
+    presentamos. Cada plan incluye una cantidad de rondas:
+  </p>
+  <ul>{planes.planes.map(p => <li>Plan {p.nombre}: {p.rondasCambios} {p.rondasCambios === 1 ? 'ronda' : 'rondas'}.</li>)}</ul>
+  <p>
+    Los cambios adicionales, o los que modifiquen el alcance acordado (por ejemplo, sumar secciones o funciones), se
+    presupuestan aparte. Después de la entrega podés contratar el mantenimiento mensual o pedir cambios puntuales.
+  </p>
+
+  <h2 id="contenidos">6. Contenidos del cliente</h2>
+  <p>
+    Vos sos responsable de que los textos, imágenes, logos y demás materiales que nos entregás sean tuyos o tengas
+    permiso para usarlos, y de que la información publicada sea correcta. Podemos pedirte que reemplaces un material si
+    creemos que puede infringir derechos de terceros.
+  </p>
+
+  <h2 id="propiedad">7. Propiedad</h2>
+  <ul>
+    <li><strong>El dominio es tuyo:</strong> se registra a tu nombre en NIC Argentina (para los .com.ar).</li>
+    <li><strong>El contenido es tuyo</strong> desde el primer día.</li>
+    <li>
+      <strong>El código y el diseño final</strong> se entregan, junto con todos los accesos, cuando se abona el pago final.
+    </li>
+    <li>
+      Podemos mostrar el sitio terminado en nuestro portfolio y redes, salvo que nos pidas por escrito que no lo hagamos o
+      que lo mostremos sin tu nombre.
+    </li>
+  </ul>
+
+  <h2 id="hosting">8. Hosting, dominio y mantenimiento</h2>
+  <p>
+    Todos los planes incluyen el hosting y el certificado SSL durante el <strong>primer año</strong>. Las condiciones
+    para los años siguientes se informan por escrito en el presupuesto. Los aranceles de registro y renovación del
+    dominio ante NIC Argentina corren por tu cuenta, salvo que el presupuesto diga otra cosa.
+  </p>
+  <p>
+    El mantenimiento mensual es opcional, se contrata aparte y sus condiciones se detallan al contratarlo. Valores de
+    referencia: {planes.planes.map(p => `${p.nombre} ${formatARS(p.mantenimiento)}/mes`).join(' · ')}.
+  </p>
+
+  <h2 id="arrepentimiento">9. Derecho de arrepentimiento</h2>
+  <p>
+    Si contrataste a distancia (por ejemplo, por este sitio, WhatsApp o email), tenés derecho a revocar la aceptación
+    dentro de los <strong>10 días corridos</strong> desde que contrataste, sin costo ni responsabilidad, conforme al
+    artículo 34 de la Ley 24.240 de Defensa del Consumidor y los artículos 1110 y siguientes del Código Civil y
+    Comercial. Podés hacerlo desde el <a href="/legales/arrepentimiento">Botón de arrepentimiento</a> o escribiendo a{' '}
+    <a href={`mailto:${site.email.soporte}`}>{site.email.soporte}</a>, y te devolvemos lo abonado por el mismo medio de
+    pago.
+  </p>
+
+  <h2 id="responsabilidad">10. Responsabilidad</h2>
+  <p>
+    Trabajamos con proveedores de primer nivel para hosting, emails y pagos, pero no controlamos su funcionamiento:
+    no somos responsables por interrupciones o fallas de servicios de terceros (como el hosting, Mercado Pago o Google)
+    ajenas a nuestro trabajo. Nada de lo previsto en estos términos limita los derechos que te reconoce la Ley 24.240.
+  </p>
+
+  <h2 id="ley">11. Ley aplicable y jurisdicción</h2>
+  <p>
+    Estos términos se rigen por las leyes de la República Argentina. Ante cualquier conflicto intervienen los tribunales
+    ordinarios de la Ciudad Autónoma de Buenos Aires, sin perjuicio del derecho del consumidor a elegir los tribunales de
+    su domicilio. Si tenés un reclamo, escribinos primero a <a href={`mailto:${site.email.soporte}`}>{site.email.soporte}</a>:
+    queremos resolverlo.
+  </p>
+</Legal>

@@ -1,12 +1,27 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig, envField } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
+import vercel from '@astrojs/vercel';
 
 export default defineConfig({
   site: 'https://kilaestudio.com.ar',
   trailingSlash: 'never',
+  // Sitio estático; solo /api/* corre como función serverless en Vercel.
+  output: 'static',
+  adapter: vercel(),
   build: { format: 'file' },
+  // Variables de entorno (se cargan en Vercel → Settings → Environment Variables).
+  // Las secretas se leen en tiempo de ejecución y nunca llegan al navegador.
+  env: {
+    schema: {
+      RESEND_API_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
+      TURNSTILE_SECRET_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
+      MAIL_FROM: envField.string({ context: 'server', access: 'secret', default: 'Kila Estudio <hola@kilaestudio.com.ar>' }),
+      MAIL_TO: envField.string({ context: 'server', access: 'secret', default: 'proyectos@kilaestudio.com.ar' }),
+      PUBLIC_TURNSTILE_SITE_KEY: envField.string({ context: 'client', access: 'public', optional: true }),
+    },
+  },
   integrations: [
     sitemap({
       // Páginas internas que no deben indexarse.

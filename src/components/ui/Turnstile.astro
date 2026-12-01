@@ -1,0 +1,17 @@
+---
+/**
+ * Widget de Cloudflare Turnstile (anti-bots, sin cookies de seguimiento ni puzzles).
+ * Solo se muestra si está configurada PUBLIC_TURNSTILE_SITE_KEY.
+ * Agrega al formulario un campo oculto "cf-turnstile-response" que se valida en el servidor.
+ */
+import { PUBLIC_TURNSTILE_SITE_KEY } from 'astro:env/client';
+---
+
+{
+  PUBLIC_TURNSTILE_SITE_KEY && (
+    <>
+      <div class="cf-turnstile" data-sitekey={PUBLIC_TURNSTILE_SITE_KEY} data-theme="dark" data-language="es" data-size="flexible" />
+      <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />
+    </>
+  )
+}

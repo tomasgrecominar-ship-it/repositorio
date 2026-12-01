@@ -74,7 +74,7 @@ const legales = [
 
   <div class="border-t border-line">
     <div class="container-site flex flex-col gap-6 py-8 text-xs text-muted md:flex-row md:items-center md:justify-between">
-      <p>© 2026 Kila Estudio. Todos los derechos reservados.</p>
+      <p>© 2026 Kila Estudio. Todos los derechos reservados.<span class="mt-1 block">Kila Estudio es el nombre comercial de {site.titular}.</span></p>
       <div class="flex items-center gap-5">
         {show(cuit) && <p>{show(razonSocial) ?? site.nombre} · CUIT {cuit}</p>}
         {

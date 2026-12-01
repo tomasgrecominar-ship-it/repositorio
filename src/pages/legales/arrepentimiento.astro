@@ -1,0 +1,136 @@
+---
+import Page from '@/layouts/Page.astro';
+import PageHero from '@/components/ui/PageHero.astro';
+import Turnstile from '@/components/ui/Turnstile.astro';
+import { site, planes } from '@/lib/data';
+---
+
+<Page
+  title="Botón de arrepentimiento"
+  description="Revocá la contratación de un servicio de Kila Estudio dentro de los 10 días corridos (Ley 24.240 y Resolución 424/2020)."
+>
+  <PageHero
+    eyebrow="Legales"
+    title="Botón de arrepentimiento"
+    intro="Si contrataste un servicio a distancia, podés revocar la aceptación dentro de los 10 días corridos desde la contratación, sin costo ni responsabilidad."
+    crumbs={[{ label: 'Legales' }, { label: 'Arrepentimiento' }]}
+  />
+
+  <section class="pb-24 md:pb-36">
+    <div class="container-site grid gap-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+      <div class="prose-legal">
+        <h2 class="!mt-0 !border-0 !pt-0">Cómo funciona</h2>
+        <ol>
+          <li>Completá el formulario con tus datos y el servicio que querés revocar. No hace falta registrarse.</li>
+          <li>Al enviarlo vas a ver en pantalla un <strong>código de trámite</strong>, y te lo mandamos también por email.</li>
+          <li>Te contactamos para confirmar la revocación y devolverte lo abonado por el mismo medio de pago.</li>
+        </ol>
+        <p>
+          Este derecho está previsto en el artículo 34 de la Ley 24.240 de Defensa del Consumidor, los artículos 1110 y
+          siguientes del Código Civil y Comercial y la Resolución 424/2020 de la Secretaría de Comercio Interior.
+        </p>
+        <p>
+          También podés pedirlo por email a <a href={`mailto:${site.email.soporte}`}>{site.email.soporte}</a>. Más
+          información en los <a href="/legales/terminos#arrepentimiento">términos y condiciones</a>.
+        </p>
+      </div>
+
+      <form id="form-arrep" class="card grid gap-6 p-6 sm:grid-cols-2 md:p-10" method="post" action="/api/arrepentimiento" novalidate>
+        <div>
+          <label for="a-nombre" class="field-label">Nombre y apellido <span class="text-accent" aria-hidden="true">*</span></label>
+          <input id="a-nombre" name="nombre" class="field" required minlength="2" maxlength="80" autocomplete="name" aria-describedby="ae-nombre" />
+          <p id="ae-nombre" class="mt-2 hidden text-sm text-[#e8a594]" data-error>Completá tu nombre.</p>
+        </div>
+        <div>
+          <label for="a-email" class="field-label">Email <span class="text-accent" aria-hidden="true">*</span></label>
+          <input id="a-email" name="email" type="email" class="field" required maxlength="120" autocomplete="email" aria-describedby="ae-email" />
+          <p id="ae-email" class="mt-2 hidden text-sm text-[#e8a594]" data-error>Revisá el email.</p>
+        </div>
+        <div>
+          <label for="a-tel" class="field-label">Teléfono</label>
+          <input id="a-tel" name="telefono" type="tel" class="field" maxlength="30" autocomplete="tel" />
+        </div>
+        <div>
+          <label for="a-fecha" class="field-label">Fecha de contratación</label>
+          <input id="a-fecha" name="fecha" type="date" class="field" />
+        </div>
+        <div class="sm:col-span-2">
+          <label for="a-servicio" class="field-label">Servicio contratado</label>
+          <select id="a-servicio" name="servicio" class="field">
+            {planes.planes.map(p => <option>Plan {p.nombre}</option>)}
+            <option>Mantenimiento mensual</option>
+            <option>Otro servicio</option>
+          </select>
+        </div>
+        <div class="sm:col-span-2">
+          <label for="a-detalle" class="field-label">Detalle (opcional)</label>
+          <textarea id="a-detalle" name="detalle" rows="4" maxlength="2000" class="field resize-y" placeholder="Por ejemplo, el número de presupuesto o cualquier dato que nos ayude a identificar tu contratación."></textarea>
+        </div>
+        <div class="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+          <label for="a-sitio">No completar</label>
+          <input id="a-sitio" name="sitio_web" tabindex="-1" autocomplete="off" />
+        </div>
+        <div class="sm:col-span-2"><Turnstile /></div>
+        <div class="sm:col-span-2">
+          <button type="submit" class="btn btn-primary" data-submit>Enviar solicitud de arrepentimiento</button>
+        </div>
+        <div class="sm:col-span-2" role="status" aria-live="polite" data-status></div>
+      </form>
+    </div>
+  </section>
+</Page>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#form-arrep');
+  if (form) {
+    const status = form.querySelector<HTMLElement>('[data-status]');
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]');
+    const required = [...form.querySelectorAll<HTMLInputElement>('[required]')];
+
+    const validate = (el: HTMLInputElement) => {
+      const ok = el.checkValidity();
+      el.setAttribute('aria-invalid', String(!ok));
+      const id = el.getAttribute('aria-describedby');
+      if (id) document.getElementById(id)?.classList.toggle('hidden', ok);
+      return ok;
+    };
+    required.forEach(el => el.addEventListener('blur', () => validate(el)));
+
+    const show = (ok: boolean, html: string) => {
+      if (!status) return;
+      status.className = `rounded-md border p-5 text-sm ${ok ? 'border-accent/60 bg-accent/10 text-accent-2' : 'border-[#e8a594]/50 bg-[#e8a594]/10 text-[#f0c2b6]'}`;
+      status.replaceChildren();
+      const p = document.createElement('p');
+      p.textContent = html;
+      status.append(p);
+    };
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const bad = required.filter(el => !validate(el));
+      if (bad.length) return bad[0]?.focus();
+      if (submit) submit.disabled = true;
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(Object.fromEntries(new FormData(form).entries())),
+        });
+        const out = (await res.json().catch(() => ({}))) as { ok?: boolean; codigo?: string; error?: string };
+        if (res.ok && out.ok && out.codigo) {
+          form.reset();
+          show(true, `Recibimos tu solicitud. Tu código de trámite es ${out.codigo}. Te lo enviamos también por email.`);
+        } else if (out.error === 'turnstile') {
+          show(false, 'No pudimos verificar que no sos un robot. Esperá unos segundos y volvé a enviar.');
+        } else {
+          throw new Error(String(res.status));
+        }
+      } catch {
+        show(false, 'No pudimos registrar la solicitud. Escribinos a soporte@kilaestudio.com.ar y la gestionamos igual.');
+      } finally {
+        if (submit) submit.disabled = false;
+        (window as unknown as { turnstile?: { reset: () => void } }).turnstile?.reset();
+      }
+    });
+  }
+</script>

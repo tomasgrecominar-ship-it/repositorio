@@ -5,6 +5,9 @@
 | `autorespuesta.html` / `.txt` | El cliente que completó el formulario | `Kila Estudio <hola@kilaestudio.com.ar>` | `Recibimos tu consulta — Kila Estudio` |
 | `aviso-interno.html` / `.txt` | `proyectos@kilaestudio.com.ar` (variable `MAIL_TO`) | el mismo, con **Reply-To = email del cliente** | `Nueva consulta: {{nombre}} · {{plan}}` |
 
+| `aviso-simple.html` | Botón de arrepentimiento: aviso interno (a `MAIL_TO` + `soporte@`) y confirmación al cliente con su código de trámite | el mismo | `Arrepentimiento ARR-…` |
+
+Las envían las funciones `src/pages/api/contacto.ts` y `src/pages/api/arrepentimiento.ts`.
 Se manda siempre la versión HTML **y** la de texto (mejora la entrega y se lee en cualquier cliente).
 
 ## Variables

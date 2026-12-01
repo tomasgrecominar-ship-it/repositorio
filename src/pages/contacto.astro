@@ -1,6 +1,7 @@
 ---
 import Page from '@/layouts/Page.astro';
 import PageHero from '@/components/ui/PageHero.astro';
+import Turnstile from '@/components/ui/Turnstile.astro';
 import { site, planes, trabajos, whatsappUrl } from '@/lib/data';
 
 const wa = whatsappUrl();
@@ -63,8 +64,8 @@ const refs = Object.fromEntries(trabajos.map(t => [t.slug, t.nombre]));
           <input id="f-sitio" name="sitio_web" tabindex="-1" autocomplete="off" />
         </div>
 
-        <!-- Cloudflare Turnstile (se activa en la Etapa 5). -->
-        <div class="sm:col-span-2" data-turnstile></div>
+        <!-- Cloudflare Turnstile (anti-bots). -->
+        <div class="sm:col-span-2"><Turnstile /></div>
 
         <div class="sm:col-span-2">
           <label class="flex cursor-pointer items-start gap-3 text-sm text-soft">
@@ -175,12 +176,33 @@ const refs = Object.fromEntries(trabajos.map(t => [t.slug, t.nombre]));
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ ...data, pagina: location.pathname }),
         });
-        if (!res.ok) throw new Error(String(res.status));
-        form.reset();
-        show('ok', '¡Gracias! Recibimos tu consulta y te respondemos en menos de 24 h hábiles. Te enviamos una copia por email.');
+        const out = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; campos?: string[] };
+        if (res.ok && out.ok) {
+          form.reset();
+          show('ok', '¡Gracias! Recibimos tu consulta y te respondemos en menos de 24 h hábiles. Te enviamos una copia por email.');
+        } else if (out.error === 'validacion' && out.campos?.length) {
+          // El servidor rechazó algún campo: lo marcamos igual que la validación local.
+          out.campos.forEach(n => {
+            const el = form.querySelector<HTMLInputElement>(`[name="${n}"]`);
+            if (el) {
+              el.setAttribute('aria-invalid', 'true');
+              const errId = el.getAttribute('aria-describedby');
+              if (errId) document.getElementById(errId)?.classList.remove('hidden');
+            }
+          });
+          form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+          show('error', 'Revisá los campos marcados.');
+        } else if (out.error === 'turnstile') {
+          show('error', 'No pudimos verificar que no sos un robot. Esperá unos segundos y volvé a enviar.');
+        } else if (res.status === 429) {
+          show('error', 'Recibimos varios envíos seguidos desde tu conexión. Probá de nuevo en unos minutos.');
+        } else {
+          throw new Error(String(res.status));
+        }
       } catch {
         show('error', 'No pudimos enviar tu consulta. Probá de nuevo en unos minutos o escribinos a hola@kilaestudio.com.ar.');
       } finally {
+        (window as unknown as { turnstile?: { reset: () => void } }).turnstile?.reset();
         if (submit) {
           submit.disabled = false;
           submit.textContent = 'Enviar consulta →';
