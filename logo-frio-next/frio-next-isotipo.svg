@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-216 -216 432 432" width="432" height="432" role="img" aria-label="FRÍO NEXT">
+<title>FRÍO NEXT</title>
+<g id="isotipo">
+  <path id="mitad-frio" fill="#1C3F73" d="M-7 -199.88A200 200 0 0 0 -7 199.88Z"/>
+  <path id="mitad-next" fill="#E87A2E" d="M7 -199.88A200 200 0 0 1 7 199.88Z"/>
+  <path id="copo" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M-102 0L-102 -84M-102 -48.72l18.41 -18.41M-102 -48.72l-18.41 -18.41M-102 0L-174.75 -42M-144.19 -24.36l-6.74 -25.15M-144.19 -24.36l-25.15 6.74M-102 0L-174.75 42M-144.19 24.36l-25.15 -6.74M-144.19 24.36l-6.74 25.15M-102 0L-102 84M-102 48.72l-18.41 18.41M-102 48.72l18.41 18.41M-102 0L-29.25 42M-59.81 24.36l6.74 25.15M-59.81 24.36l25.15 -6.74M-102 0L-29.25 -42M-59.81 -24.36l25.15 6.74M-59.81 -24.36l6.74 -25.15"/>
+  <path id="flecha" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M74 0H150M108 -42L150 0L108 42M32 -40H60M32 40H60"/>
+</g>
+</svg>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FRÍO NEXT · Logo</title>
+<link rel="icon" href="frio-next-isotipo.svg" type="image/svg+xml">
+<style>
+  :root { --tinta:#14263D; --azul:#1C3F73; --naranja:#E87A2E; --claro:#F4F6F9; --linea:#DDE3EB; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--tinta); background:#fff; }
+  header { padding:40px 24px 8px; max-width:1200px; margin:0 auto; }
+  h1 { margin:0 0 4px; font-size:28px; }
+  header p { margin:0; color:#5a6b80; }
+  .paleta { display:flex; gap:12px; flex-wrap:wrap; margin-top:20px; }
+  .paleta span { display:flex; align-items:center; gap:8px; font:13px ui-monospace,monospace; }
+  .paleta i { width:22px; height:22px; border-radius:6px; display:inline-block; border:1px solid var(--linea); }
+  main { max-width:1200px; margin:0 auto; padding:24px; display:grid; gap:24px; }
+  section h2 { font-size:15px; margin:0 0 10px; letter-spacing:.04em; text-transform:uppercase; color:var(--azul); }
+  .par { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .panel { border-radius:16px; padding:40px; display:flex; align-items:center; justify-content:center; min-height:300px; border:1px solid var(--linea); }
+  .panel.claro { background:var(--claro); }
+  .panel.oscuro { background:var(--tinta); border-color:var(--tinta); }
+  .panel img { max-width:100%; max-height:320px; height:auto; }
+  .panel.iso img { max-height:200px; }
+  .tamaños { display:flex; align-items:flex-end; gap:24px; }
+  .tamaños figure { margin:0; text-align:center; font-size:12px; color:#5a6b80; }
+  .oscuro .tamaños figure { color:#b9c6d8; }
+  .files { font:13px ui-monospace,monospace; line-height:1.9; columns:2; }
+  .files a { color:var(--azul); }
+  @media (max-width:720px) { .par { grid-template-columns:1fr; } .files { columns:1; } .panel { padding:24px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>FRÍO NEXT · Logo</h1>
+  <p>Refrigeración &amp; Climatización — todas las versiones sobre fondo claro y oscuro.</p>
+  <div class="paleta">
+    <span><i style="background:#1C3F73"></i>#1C3F73 azul marino</span>
+    <span><i style="background:#E87A2E"></i>#E87A2E naranja</span>
+    <span><i style="background:#14263D"></i>#14263D azul tinta</span>
+    <span><i style="background:#FFFFFF"></i>#FFFFFF blanco</span>
+  </div>
+</header>
+<main>
+  <section>
+    <h2>Vertical (principal) · blanco para fondos oscuros</h2>
+    <div class="par">
+      <div class="panel claro"><img src="frio-next-logo.svg" alt="Logo vertical"></div>
+      <div class="panel oscuro"><img src="frio-next-blanco.svg" alt="Logo blanco"></div>
+    </div>
+  </section>
+  <section>
+    <h2>Isotipo sobre fondo oscuro · blanco sobre naranja</h2>
+    <div class="par">
+      <div class="panel oscuro"><img src="frio-next-isotipo.svg" alt="Isotipo sobre oscuro" style="max-height:200px"></div>
+      <div class="panel" style="background:var(--naranja);border-color:var(--naranja)"><img src="frio-next-blanco.svg" alt="Logo blanco sobre naranja"></div>
+    </div>
+  </section>
+  <section>
+    <h2>Horizontal</h2>
+    <div class="par">
+      <div class="panel claro"><img src="frio-next-horizontal.svg" alt="Logo horizontal"></div>
+      <div class="panel" style="background:#fff"><img src="frio-next-horizontal.svg" alt="Logo horizontal sobre blanco"></div>
+    </div>
+  </section>
+  <section>
+    <h2>Isotipo · redes y favicon</h2>
+    <div class="par">
+      <div class="panel claro iso"><div class="tamaños">
+        <figure><img src="frio-next-isotipo.svg" width="160" alt=""><figcaption>160 px</figcaption></figure>
+        <figure><img src="frio-next-isotipo.svg" width="64" alt=""><figcaption>64 px</figcaption></figure>
+        <figure><img src="frio-next-isotipo.svg" width="32" alt=""><figcaption>32 px</figcaption></figure>
+        <figure><img src="frio-next-isotipo.svg" width="16" alt=""><figcaption>16 px</figcaption></figure>
+      </div></div>
+      <div class="panel oscuro iso"><div class="tamaños">
+        <figure><img src="frio-next-isotipo.svg" width="160" alt=""><figcaption>160 px</figcaption></figure>
+        <figure><img src="frio-next-isotipo.svg" width="64" alt=""><figcaption>64 px</figcaption></figure>
+        <figure><img src="frio-next-isotipo.svg" width="32" alt=""><figcaption>32 px</figcaption></figure>
+        <figure><img src="frio-next-isotipo.svg" width="16" alt=""><figcaption>16 px</figcaption></figure>
+      </div></div>
+    </div>
+  </section>
+  <section>
+    <h2>Archivos</h2>
+    <div class="files">
+      <a href="frio-next-logo.svg">frio-next-logo.svg</a><br>
+      <a href="frio-next-horizontal.svg">frio-next-horizontal.svg</a><br>
+      <a href="frio-next-isotipo.svg">frio-next-isotipo.svg</a><br>
+      <a href="frio-next-blanco.svg">frio-next-blanco.svg</a><br>
+      <a href="png/frio-next-logo-1024.png">png/frio-next-logo-1024.png</a><br>
+      <a href="png/frio-next-logo-512.png">png/frio-next-logo-512.png</a><br>
+      <a href="png/frio-next-horizontal-1024.png">png/frio-next-horizontal-1024.png</a><br>
+      <a href="png/frio-next-horizontal-512.png">png/frio-next-horizontal-512.png</a><br>
+      <a href="png/frio-next-isotipo-1024.png">png/frio-next-isotipo-1024.png</a><br>
+      <a href="png/frio-next-isotipo-512.png">png/frio-next-isotipo-512.png</a><br>
+      <a href="png/frio-next-blanco-1024.png">png/frio-next-blanco-1024.png</a><br>
+      <a href="png/frio-next-blanco-512.png">png/frio-next-blanco-512.png</a>
+    </div>
+  </section>
+</main>
+</body>
+</html>
