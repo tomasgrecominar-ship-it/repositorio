@@ -156,14 +156,16 @@ const CONFIG = {
   ctaText: "Escríbeme por WhatsApp",          // texto del botón final
   note: "Enlace en mi bio. Los resultados varían en cada persona. La hipnosis no sustituye la atención psicológica o médica.",
   // Duración (segundos) de cada escena, en orden: s1..s7
-  escenas: { s1: 3.4, s2: 4.2, s3: 4.4, s4: 4.0, s5: 14.8, s6: 4.0, s7: 5.0 },
-  // Testimonios: cada entrada es un "pase". Si una persona mandó el mensaje
+  escenas: { s1: 3.4, s2: 4.2, s3: 4.4, s4: 4.0, s5: 66.5, s6: 4.0, s7: 5.0 },
+  // Testimonios: cada entrada es un "pase". "seg" = segundos en pantalla
+  // (regla práctica: ~1 segundo por cada 4-5 palabras del mensaje).
+  // Si cambias los "seg", ajusta s5 = 0.9 + suma de todos los "seg". Si una persona mandó el mensaje
   // en varias capturas, ponlas juntas en la misma lista (se hace scroll).
   testimonios: [
-    { imgs: ["testimonios/testimonio1.jpg"], seg: 2.8 },
-    { imgs: ["testimonios/testimonio2.jpg"], seg: 3.0 },
-    { imgs: ["testimonios/testimonio3.jpg", "testimonios/testimonio4.jpg"], seg: 4.2 },
-    { imgs: ["testimonios/testimonio5.jpg", "testimonios/testimonio6.jpg"], seg: 3.5 },
+    { imgs: ["testimonios/testimonio1.jpg"], seg: 11 },
+    { imgs: ["testimonios/testimonio2.jpg"], seg: 10 },
+    { imgs: ["testimonios/testimonio3.jpg", "testimonios/testimonio4.jpg"], seg: 26 },
+    { imgs: ["testimonios/testimonio5.jpg", "testimonios/testimonio6.jpg"], seg: 18.6 },
   ],
 };
 /* ================================================================== */
@@ -246,7 +248,10 @@ window.render = function (t) {
     s.div.style.opacity = on ? Math.min(clamp((lt - s.start) / .35), clamp((s.end - lt) / .3)) : 0;
     s.div.style.transform = `translateX(${(1 - ease((lt - s.start) / .5)) * 60}px)`;
     const h = s.div.scrollHeight, extra = Math.max(0, h - 1060);
-    s.div.querySelectorAll("img").forEach(im => im.style.transform = `translateY(${-extra * inOut((p - .12) / .76)}px)`);
+    // Scroll lento y a velocidad casi constante (ritmo de lectura):
+    // primero se lee la parte de arriba, luego baja poco a poco y se detiene al final.
+    const q = clamp((p - .18) / .72), sc = .85 * q + .15 * inOut(q);
+    s.div.querySelectorAll("img").forEach(im => im.style.transform = `translateY(${-extra * sc}px)`);
     s.dot.className = lt >= s.start && lt < s.end ? "on" : "";
   });
 };
