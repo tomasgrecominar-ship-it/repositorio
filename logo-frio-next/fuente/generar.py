@@ -2,9 +2,13 @@
 
 Uso:  python3 generar.py        (requiere: pip install fonttools)
 
+Concepto del isotipo: un dial de termostato. El anillo tiene un arco azul
+(frío) y un arco naranja (calor) que termina en una flecha hacia adelante
+("Next"); en el centro, un copo de nieve.
+
 El texto se convierte a trazos (paths) a partir de Montserrat (licencia OFL),
-así que los SVG resultantes no dependen de ninguna fuente instalada.
-Los íconos (copo y flecha) se dibujan con trazos redondeados editables.
+así que los SVG no dependen de ninguna fuente instalada. Los íconos usan
+trazos redondeados editables (stroke-width, stroke-linecap).
 """
 import math
 import os
@@ -22,10 +26,19 @@ NARANJA = "#E87A2E"
 TINTA = "#14263D"
 BLANCO = "#FFFFFF"
 
+TITULO = "FRÍO NEXT — Refrigeración &amp; Climatización"
+
 # ---------------------------------------------------------------- isotipo
-R = 200          # radio del círculo
-GAP = 14         # ancho de la franja blanca central
-TRAZO = 20       # grosor de los íconos
+R = 200           # radio exterior total del isotipo
+RA = 172          # radio del eje del anillo
+ANILLO = 44       # grosor del anillo
+TRAZO = 24        # grosor del copo
+
+# ángulos en grados (0° = derecha, 90° = arriba)
+AZUL_DESDE, AZUL_HASTA = 232, 101      # recorre la izquierda, de abajo hacia arriba
+NARANJA_DESDE, NARANJA_HASTA = 79, -40  # recorre la derecha, de arriba hacia abajo
+PUNTA = -63                             # ángulo de la punta de la flecha
+ALA = 38                                # media base de la punta (radial)
 
 
 def f(n):
@@ -33,18 +46,33 @@ def f(n):
     return "0" if s in ("-0", "") else s
 
 
-def mitades(cx, cy):
-    g = GAP / 2
-    h = math.sqrt(R * R - g * g)
-    izq = (f"M{f(cx-g)} {f(cy-h)}A{R} {R} 0 0 0 {f(cx-g)} {f(cy+h)}Z")
-    der = (f"M{f(cx+g)} {f(cy-h)}A{R} {R} 0 0 1 {f(cx+g)} {f(cy+h)}Z")
-    return izq, der
+def pt(cx, cy, r, ang):
+    a = math.radians(ang)
+    return cx + r * math.cos(a), cy - r * math.sin(a)
+
+
+def arco(cx, cy, r, a0, a1):
+    """Arco de a0 a a1 en sentido horario (ángulos decrecientes)."""
+    x0, y0 = pt(cx, cy, r, a0)
+    x1, y1 = pt(cx, cy, r, a1)
+    grande = 1 if (a0 - a1) % 360 > 180 else 0
+    return f"M{f(x0)} {f(y0)}A{r} {r} 0 {grande} 1 {f(x1)} {f(y1)}"
+
+
+def punta_flecha(cx, cy):
+    """Triángulo al final del arco naranja, apuntando en sentido horario."""
+    a = NARANJA_HASTA
+    ext = pt(cx, cy, RA + ALA, a)
+    inn = pt(cx, cy, RA - ALA, a)
+    tip = pt(cx, cy, RA, PUNTA)
+    return (f"M{f(ext[0])} {f(ext[1])}L{f(tip[0])} {f(tip[1])}"
+            f"L{f(inn[0])} {f(inn[1])}Z")
 
 
 def copo(cx, cy):
     """Copo de 6 brazos con ramas en V."""
-    L = 84                       # largo del brazo
-    rama_pos, rama_len = 0.58 * L, 0.31 * L
+    L = 92
+    rama_pos, rama_len = 0.56 * L, 0.33 * L
     segs = []
     for k in range(6):
         a = math.radians(90 + 60 * k)
@@ -57,41 +85,20 @@ def copo(cx, cy):
     return "".join(segs)
 
 
-def flecha(cx, cy):
-    """Flecha hacia adelante con líneas de velocidad ("Next")."""
-    p = []
-    # flecha principal
-    p.append(f"M{f(cx-26)} {f(cy)}H{f(cx+50)}")
-    p.append(f"M{f(cx+8)} {f(cy-42)}L{f(cx+50)} {f(cy)}L{f(cx+8)} {f(cy+42)}")
-    # líneas de velocidad (escalonadas, detrás de la flecha)
-    p.append(f"M{f(cx-68)} {f(cy-40)}H{f(cx-40)}")
-    p.append(f"M{f(cx-68)} {f(cy+40)}H{f(cx-40)}")
-    return "".join(p)
-
-
-def isotipo(cx, cy, mono=None, mask_id="iconos"):
-    izq, der = mitades(cx, cy)
-    cc = cx - 102   # centro del copo
-    fc = cx + 100   # centro de la flecha
-    linea = (f'stroke-width="{TRAZO}" stroke-linecap="round" '
-             f'stroke-linejoin="round" fill="none"')
-    if mono is None:
-        return (f'<g id="isotipo">\n'
-                f'  <path id="mitad-frio" fill="{AZUL}" d="{izq}"/>\n'
-                f'  <path id="mitad-next" fill="{NARANJA}" d="{der}"/>\n'
-                f'  <path id="copo" stroke="{BLANCO}" {linea} d="{copo(cc, cy)}"/>\n'
-                f'  <path id="flecha" stroke="{BLANCO}" {linea} d="{flecha(fc, cy)}"/>\n'
-                f'</g>')
-    # versión monocroma: íconos calados (transparentes) con máscara
-    return (f'<defs>\n  <mask id="{mask_id}" maskUnits="userSpaceOnUse" '
-            f'x="{cx-R-2}" y="{cy-R-2}" width="{2*R+4}" height="{2*R+4}">\n'
-            f'    <rect x="{cx-R-2}" y="{cy-R-2}" width="{2*R+4}" height="{2*R+4}" fill="#fff"/>\n'
-            f'    <path stroke="#000" {linea} d="{copo(cc, cy)}"/>\n'
-            f'    <path stroke="#000" {linea} d="{flecha(fc, cy)}"/>\n'
-            f'  </mask>\n</defs>\n'
-            f'<g id="isotipo" fill="{mono}" mask="url(#{mask_id})">\n'
-            f'  <path id="mitad-frio" d="{izq}"/>\n'
-            f'  <path id="mitad-next" d="{der}"/>\n'
+def isotipo(cx, cy, mono=None):
+    c_azul = mono or AZUL
+    c_nar = mono or NARANJA
+    c_copo = mono or AZUL
+    anillo = f'fill="none" stroke-width="{ANILLO}" stroke-linecap="round"'
+    return (f'<g id="isotipo">\n'
+            f'  <path id="arco-frio" stroke="{c_azul}" {anillo} '
+            f'd="{arco(cx, cy, RA, AZUL_DESDE, AZUL_HASTA)}"/>\n'
+            f'  <path id="arco-calor" stroke="{c_nar}" {anillo} '
+            f'd="{arco(cx, cy, RA, NARANJA_DESDE, NARANJA_HASTA)}"/>\n'
+            f'  <path id="flecha" fill="{c_nar}" stroke="{c_nar}" stroke-width="8" '
+            f'stroke-linejoin="round" d="{punta_flecha(cx, cy)}"/>\n'
+            f'  <path id="copo" stroke="{c_copo}" stroke-width="{TRAZO}" stroke-linecap="round" '
+            f'stroke-linejoin="round" fill="none" d="{copo(cx, cy)}"/>\n'
             f'</g>')
 
 
@@ -103,86 +110,80 @@ class Texto:
         self.cmap = self.font.getBestCmap()
         self.upm = self.font["head"].unitsPerEm
 
-    def path(self, texto, tracking=0.0):
-        """Devuelve (d, bbox) en unidades de fuente; baseline en y=0."""
-        pen = SVGPathPen(self.gs)
+    def path(self, texto, tracking=0.0, cortes=()):
+        """Devuelve ([d por tramo], bbox) en unidades de fuente; baseline y=0.
+        `cortes` son índices de carácter donde empieza un tramo nuevo."""
         bp = BoundsPen(self.gs)
+        tramos, pen = [], SVGPathPen(self.gs)
         x = 0
         n = len(texto)
         for i, ch in enumerate(texto):
-            name = self.cmap[ord(ch)]
-            g = self.gs[name]
-            # y invertida: SVG crece hacia abajo
-            t = (1, 0, 0, -1, x, 0)
+            if i in cortes:
+                tramos.append(pen.getCommands())
+                pen = SVGPathPen(self.gs)
+            g = self.gs[self.cmap[ord(ch)]]
+            t = (1, 0, 0, -1, x, 0)          # y invertida: SVG crece hacia abajo
             g.draw(TransformPen(pen, t))
             g.draw(TransformPen(bp, t))
             x += g.width + (tracking * self.upm if i < n - 1 else 0)
-        return pen.getCommands(), bp.bounds
+        tramos.append(pen.getCommands())
+        return tramos, bp.bounds
 
 
-def colocar(d_bbox, x, y, ancho, color, id_):
+def colocar(texto, x, y, ancho, colores, ids):
     """Escala el texto para que mida `ancho` y lo ubica con su caja en (x, y)."""
-    d, (x0, y0, x1, y1) = d_bbox
+    tramos, (x0, y0, x1, y1) = texto
     s = ancho / (x1 - x0)
     alto = (y1 - y0) * s
     tx, ty = x - x0 * s, y - y0 * s
-    el = (f'<path id="{id_}" fill="{color}" '
-          f'transform="translate({f(tx)} {f(ty)}) scale({s:.6f})" d="{d}"/>')
-    return el, alto
+    tr = f'transform="translate({f(tx)} {f(ty)}) scale({s:.6f})"'
+    els = [f'<path id="{i}" fill="{c}" {tr} d="{d}"/>'
+           for d, c, i in zip(tramos, colores, ids) if d]
+    return "\n".join(els), alto
 
 
 BOLD = Texto("montserrat-latin-800-normal.woff")
 SEMI = Texto("montserrat-latin-600-normal.woff")
-NOMBRE = BOLD.path("FRÍO NEXT", tracking=0.01)
+NOMBRE = BOLD.path("FRÍO NEXT", tracking=0.01, cortes=(5,))
 SUB = SEMI.path("REFRIGERACIÓN & CLIMATIZACIÓN", tracking=0.14)
 
 
-def svg(vb, cuerpo, titulo):
+def textos(x, y, ancho, sep, mono):
+    n, alto_n = colocar(NOMBRE, x, y, ancho,
+                        [mono or TINTA, mono or NARANJA], ["nombre-frio", "nombre-next"])
+    s, alto_s = colocar(SUB, x, y + alto_n + sep, ancho, [mono or AZUL], ["subtitulo"])
+    return n + "\n" + s, alto_n + sep + alto_s
+
+
+def svg(vb, cuerpo):
     x, y, w, h = vb
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{f(x)} {f(y)} {f(w)} {f(h)}" '
-            f'width="{f(w)}" height="{f(h)}" role="img" aria-label="{titulo}">\n'
-            f'<title>{titulo}</title>\n{cuerpo}\n</svg>\n')
+            f'width="{f(w)}" height="{f(h)}" role="img" aria-label="{TITULO}">\n'
+            f'<title>{TITULO}</title>\n{cuerpo}\n</svg>\n')
 
 
-def vertical(color_nombre=TINTA, color_sub=AZUL, mono=None):
-    ancho_txt = 2.0 * 2 * R             # el nombre mide 2 × el diámetro
-    cx, cy = 0, 0
-    partes = [isotipo(cx, cy, mono, "iconos-v")]
-    y = cy + R + 0.14 * 2 * R
-    n, alto_n = colocar(NOMBRE, -ancho_txt / 2, y, ancho_txt,
-                        mono or color_nombre, "nombre")
-    y += alto_n + 0.075 * 2 * R
-    s, alto_s = colocar(SUB, -ancho_txt / 2, y, ancho_txt,
-                        mono or color_sub, "subtitulo")
-    partes += [n, s]
-    margen = 40
-    top = cy - R - margen
-    bottom = y + alto_s + margen
-    vb = (-ancho_txt / 2 - margen, top, ancho_txt + 2 * margen, bottom - top)
-    return svg(vb, "\n".join(partes), "FRÍO NEXT — Refrigeración &amp; Climatización")
+def vertical(mono=None):
+    ancho = 2.0 * 2 * R                 # el nombre mide 2 × el diámetro
+    y = R + 0.12 * 2 * R
+    t, alto = textos(-ancho / 2, y, ancho, 0.075 * 2 * R, mono)
+    m = 40
+    vb = (-ancho / 2 - m, -R - m, ancho + 2 * m, y + alto + R + 2 * m)
+    return svg(vb, isotipo(0, 0, mono) + "\n" + t)
 
 
-def horizontal():
-    cx, cy = 0, 0
-    x0 = R + 0.22 * 2 * R
-    ancho_txt = 2.2 * 2 * R
-    # medir alturas con un primer paso
-    _, alto_n = colocar(NOMBRE, 0, 0, ancho_txt, TINTA, "n")
-    _, alto_s = colocar(SUB, 0, 0, ancho_txt, AZUL, "s")
-    sep = 0.07 * 2 * R
-    total = alto_n + sep + alto_s
-    y = cy - total / 2
-    n, _ = colocar(NOMBRE, x0, y, ancho_txt, TINTA, "nombre")
-    s, _ = colocar(SUB, x0, y + alto_n + sep, ancho_txt, AZUL, "subtitulo")
-    margen = 40
-    vb = (-R - margen, -R - margen, x0 + ancho_txt + R + 2 * margen, 2 * R + 2 * margen)
-    return svg(vb, "\n".join([isotipo(cx, cy), n, s]),
-               "FRÍO NEXT — Refrigeración &amp; Climatización")
+def horizontal(mono=None):
+    x0 = R + 0.2 * 2 * R
+    ancho = 2.2 * 2 * R
+    _, alto = textos(0, 0, ancho, 0.07 * 2 * R, mono)
+    t, _ = textos(x0, -alto / 2, ancho, 0.07 * 2 * R, mono)
+    m = 40
+    vb = (-R - m, -R - m, x0 + ancho + R + 2 * m, 2 * R + 2 * m)
+    return svg(vb, isotipo(0, 0, mono) + "\n" + t)
 
 
 def solo_isotipo():
     m = 16
-    return svg((-R - m, -R - m, 2 * (R + m), 2 * (R + m)), isotipo(0, 0), "FRÍO NEXT")
+    return svg((-R - m, -R - m, 2 * (R + m), 2 * (R + m)), isotipo(0, 0))
 
 
 if __name__ == "__main__":
