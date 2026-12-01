@@ -1,0 +1,29 @@
+---
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import WorkCard from '@/components/ui/WorkCard.astro';
+import { trabajos } from '@/lib/data';
+
+// Grilla editorial asimétrica: ancho/angosto, angosto/ancho.
+const layout = [
+  { col: 'md:col-span-7', ratio: 'wide' as const, offset: '' },
+  { col: 'md:col-span-5', ratio: 'tall' as const, offset: 'md:mt-24' },
+  { col: 'md:col-span-5', ratio: 'tall' as const, offset: '' },
+  { col: 'md:col-span-7', ratio: 'wide' as const, offset: 'md:mt-32' },
+];
+---
+
+<section id="trabajos" class="py-24 md:py-36">
+  <div class="container-site">
+    <div class="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+      <SectionHeading num="01" eyebrow="Trabajos" title="Sitios que ya están trabajando." intro="Cada proyecto se diseña desde cero para la marca. Estos son algunos." />
+      <a href="/trabajos" class="btn btn-ghost shrink-0 self-start md:self-auto">Ver todos los trabajos</a>
+    </div>
+    <div class="mt-16 grid gap-x-10 gap-y-16 md:grid-cols-12 md:gap-y-20">
+      {
+        trabajos.slice(0, 4).map((t, i) => (
+          <WorkCard trabajo={t} index={i} ratio={layout[i % 4]!.ratio} class={`${layout[i % 4]!.col} ${layout[i % 4]!.offset}`} />
+        ))
+      }
+    </div>
+  </div>
+</section>

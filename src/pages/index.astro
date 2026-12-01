@@ -1,17 +1,33 @@
 ---
-// Home provisoria: se reemplaza por la home completa en la Etapa 2.
 import Base from '@/layouts/Base.astro';
-import Logo from '@/components/brand/Logo.astro';
+import Header from '@/components/layout/Header.astro';
+import Footer from '@/components/layout/Footer.astro';
+import WhatsAppFab from '@/components/ui/WhatsAppFab.astro';
+import Hero from '@/components/home/Hero.astro';
+import TrustStrip from '@/components/home/TrustStrip.astro';
+import FeaturedWork from '@/components/home/FeaturedWork.astro';
+import PlansSection from '@/components/home/PlansSection.astro';
+import Process from '@/components/home/Process.astro';
+import WhyKila from '@/components/home/WhyKila.astro';
+import Testimonials from '@/components/home/Testimonials.astro';
+import Faq from '@/components/home/Faq.astro';
+import CtaFinal from '@/components/home/CtaFinal.astro';
 import { site } from '@/lib/data';
 ---
 
 <Base title={site.nombre}>
-  <main id="contenido" class="glow-gold grid min-h-dvh place-items-center px-4 text-center">
-    <div>
-      <h1 class="sr-only">{site.nombre}</h1>
-      <Logo variant="animated" class="mx-auto h-auto w-[min(440px,80vw)]" />
-      <p class="mt-10 text-lead text-soft">Sitio en construcción.</p>
-      <a href={`mailto:${site.email.hola}`} class="link mt-4 inline-block">{site.email.hola}</a>
-    </div>
+  <Header />
+  <main id="contenido">
+    <Hero />
+    <TrustStrip />
+    <FeaturedWork />
+    <PlansSection />
+    <Process />
+    <WhyKila />
+    <Testimonials />
+    <Faq />
+    <CtaFinal />
   </main>
+  <Footer />
+  <WhatsAppFab />
 </Base>

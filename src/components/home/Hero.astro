@@ -1,0 +1,64 @@
+---
+import DeviceLaptop from '@/components/ui/DeviceLaptop.astro';
+import DevicePhone from '@/components/ui/DevicePhone.astro';
+import SitePreview from '@/components/ui/SitePreview.astro';
+import { Picture } from 'astro:assets';
+import { site, trabajos, whatsappUrl } from '@/lib/data';
+import { trabajoImg } from '@/lib/images';
+
+// Mockup: el primer trabajo real que tenga capturas cargadas.
+const destacado = trabajos.find(t => !t.conceptual && trabajoImg(t.imagenes.desktop));
+const desktop = destacado && trabajoImg(destacado.imagenes.desktop);
+const mobile = destacado && trabajoImg(destacado.imagenes.mobile);
+const wa = whatsappUrl();
+---
+
+<section class="glow-gold relative overflow-hidden pt-32 pb-24 md:pt-40 md:pb-32">
+  <div class="container-site">
+    <p class="eyebrow">Estudio de diseño web · {site.ciudad}</p>
+    <h1 class="mt-6 max-w-[15ch] font-display text-hero font-extrabold lg:max-w-[17ch]">
+      {site.hero.titulo}
+    </h1>
+
+    <div class="mt-10 grid items-start gap-16 lg:mt-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <div class="lg:pt-2">
+        <p class="max-w-md text-lead text-soft">{site.hero.subtitulo}</p>
+        <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <a href="#planes" class="btn btn-primary">Ver planes <span class="arrow" aria-hidden="true">→</span></a>
+          {
+            wa ? (
+              <a href={wa} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                Hablar por WhatsApp
+              </a>
+            ) : (
+              <a href="/contacto" class="btn btn-secondary">
+                Escribinos
+              </a>
+            )
+          }
+        </div>
+      </div>
+
+      <div class="relative mx-auto w-full max-w-[720px] pr-[8%] pb-[6%] lg:max-w-none">
+        <DeviceLaptop label={destacado ? `Sitio de ${destacado.nombre}` : 'Ejemplo de sitio diseñado por Kila'}>
+          {
+            desktop ? (
+              <Picture src={desktop} alt={`Captura del sitio de ${destacado?.nombre}`} formats={['avif', 'webp']} widths={[640, 960, 1280]} sizes="(min-width: 1024px) 55vw, 90vw" class="absolute inset-0 size-full object-cover object-top" loading="eager" fetchpriority="high" />
+            ) : (
+              <SitePreview />
+            )
+          }
+        </DeviceLaptop>
+        <DevicePhone class="absolute right-0 bottom-0 w-[24%]" label={destacado ? `Sitio de ${destacado.nombre} en celular` : 'El mismo sitio en celular'}>
+          {
+            mobile ? (
+              <Picture src={mobile} alt="" formats={['avif', 'webp']} widths={[240, 480]} sizes="160px" class="absolute inset-0 size-full object-cover object-top" />
+            ) : (
+              <SitePreview mobile />
+            )
+          }
+        </DevicePhone>
+      </div>
+    </div>
+  </div>
+</section>

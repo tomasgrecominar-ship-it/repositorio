@@ -31,6 +31,9 @@ const SiteSchema = z.object({
   analytics: z.object({ plausibleDomain: z.string() }),
   nav: z.array(z.object({ label: z.string(), href: z.string() })),
   garantias: z.array(z.string()),
+  hero: z.object({ titulo: z.string(), subtitulo: z.string() }),
+  proceso: z.array(z.object({ titulo: z.string(), texto: z.string() })),
+  porQue: z.array(z.object({ titulo: z.string(), texto: z.string() })),
   testimonios: z.object({
     enabled: z.boolean(),
     items: z.array(
@@ -90,6 +93,24 @@ export const planes = PlanesSchema.parse(planesJson);
 export const trabajos = z.object({ trabajos: z.array(TrabajoSchema) }).parse(portfolioJson).trabajos;
 export const faq = FaqSchema.parse(faqJson).preguntas;
 
+/** Devuelve el valor solo si ya fue completado (no es TODO ni vacío). */
+export const show = <T,>(v: T): T | undefined => (isTodo(v) ? undefined : v);
+
+/** Lista de datos pendientes (TODO) para avisar al compilar. */
+function pendientes(obj: unknown, ruta: string, out: string[] = []): string[] {
+  if (obj === TODO) out.push(ruta);
+  else if (Array.isArray(obj)) obj.forEach((v, i) => pendientes(v, `${ruta}[${i}]`, out));
+  else if (obj && typeof obj === 'object')
+    for (const [k, v] of Object.entries(obj)) pendientes(v, ruta ? `${ruta}.${k}` : k, out);
+  return out;
+}
+export const datosPendientes = [
+  ...pendientes(siteJson, 'site'),
+  ...pendientes(planesJson, 'planes'),
+  ...pendientes(portfolioJson, 'portfolio'),
+  ...pendientes(faqJson, 'faq'),
+];
+
 export type Site = z.infer<typeof SiteSchema>;
 export type Plan = z.infer<typeof PlanSchema>;
 export type Trabajo = z.infer<typeof TrabajoSchema>;
@@ -111,3 +132,7 @@ export function whatsappUrl(mensaje: string = site.whatsapp.mensajeGeneral): str
 }
 
 export const mensajePlan = (plan: Plan): string => `Hola Kila, me interesa el Plan ${plan.nombre} para mi negocio.`;
+
+if (datosPendientes.length) {
+  console.warn(`\n[kila] Datos pendientes (TODO), ocultos en el sitio publicado:\n  - ${datosPendientes.join('\n  - ')}\n`);
+}

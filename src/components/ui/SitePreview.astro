@@ -1,0 +1,67 @@
+---
+/**
+ * Vista esquemática de un sitio dentro de un mockup.
+ * Se usa mientras no haya capturas reales del portfolio.
+ */
+interface Props {
+  mobile?: boolean;
+}
+const { mobile = false } = Astro.props;
+---
+
+<div class="absolute inset-0 overflow-hidden bg-[#0e0e0e]" aria-hidden="true">
+  <div class="absolute inset-0 bg-[radial-gradient(60%_50%_at_70%_10%,rgb(200_169_106/0.16),transparent_70%)]"></div>
+  {
+    mobile ? (
+      <div class="relative flex h-full flex-col gap-[4%] px-[9%] pt-[16%]">
+        <div class="flex items-center justify-between">
+          <div class="h-[1.1%] w-[30%] min-h-1 rounded-full bg-accent/80" />
+          <div class="h-[1.1%] w-[12%] min-h-1 rounded-full bg-white/30" />
+        </div>
+        <div class="mt-[10%] space-y-[5%]">
+          <div class="h-2 w-[95%] rounded-full bg-white/85" />
+          <div class="h-2 w-[80%] rounded-full bg-white/85" />
+          <div class="h-2 w-[60%] rounded-full bg-white/85" />
+        </div>
+        <div class="h-1 w-[70%] rounded-full bg-white/25" />
+        <div class="mt-[4%] h-[5%] w-[55%] rounded-full bg-accent" />
+        <div class="mt-[8%] aspect-[4/3] w-full rounded-md bg-gradient-to-br from-[#2a2419] to-[#151515] ring-1 ring-white/5" />
+        <div class="grid grid-cols-2 gap-[6%]">
+          <div class="aspect-square rounded-md bg-white/[0.06]" />
+          <div class="aspect-square rounded-md bg-white/[0.06]" />
+        </div>
+      </div>
+    ) : (
+      <div class="relative flex h-full flex-col px-[6%] pt-[4.5%]">
+        <div class="flex items-center justify-between">
+          <div class="h-[2.2%] min-h-1.5 w-[11%] rounded-full bg-accent/80" />
+          <div class="flex gap-[1.6vw] md:gap-4">
+            <div class="h-1 w-6 rounded-full bg-white/30 md:w-8" />
+            <div class="h-1 w-6 rounded-full bg-white/30 md:w-8" />
+            <div class="h-1 w-6 rounded-full bg-white/30 md:w-8" />
+            <div class="h-1.5 w-8 rounded-full bg-accent md:w-12" />
+          </div>
+        </div>
+        <div class="mt-[9%] grid grid-cols-[1.15fr_1fr] items-center gap-[6%]">
+          <div class="space-y-[6%]">
+            <div class="h-[clamp(6px,1.2vw,14px)] w-[92%] rounded-full bg-white/85" />
+            <div class="h-[clamp(6px,1.2vw,14px)] w-[78%] rounded-full bg-white/85" />
+            <div class="h-[clamp(6px,1.2vw,14px)] w-[55%] rounded-full bg-white/85" />
+            <div class="!mt-[9%] h-1 w-[70%] rounded-full bg-white/25" />
+            <div class="h-1 w-[50%] rounded-full bg-white/25" />
+            <div class="!mt-[9%] flex gap-[4%]">
+              <div class="h-[clamp(10px,1.8vw,22px)] w-[30%] rounded-full bg-accent" />
+              <div class="h-[clamp(10px,1.8vw,22px)] w-[26%] rounded-full ring-1 ring-accent/70" />
+            </div>
+          </div>
+          <div class="aspect-[4/3.4] rounded-md bg-gradient-to-br from-[#2b251a] via-[#1a1713] to-[#121212] ring-1 ring-white/5" />
+        </div>
+        <div class="mt-[8%] grid grid-cols-3 gap-[3%]">
+          <div class="aspect-[4/3] rounded-md bg-white/[0.05] ring-1 ring-white/5" />
+          <div class="aspect-[4/3] rounded-md bg-white/[0.05] ring-1 ring-white/5" />
+          <div class="aspect-[4/3] rounded-md bg-white/[0.05] ring-1 ring-white/5" />
+        </div>
+      </div>
+    )
+  }
+</div>

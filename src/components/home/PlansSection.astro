@@ -1,0 +1,46 @@
+---
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import PlanCard from '@/components/ui/PlanCard.astro';
+import CurrencyToggle from '@/components/ui/CurrencyToggle.astro';
+import { planes, formatARS, show } from '@/lib/data';
+
+const tc = planes.usd.tipoCambio;
+---
+
+<section id="planes" class="border-t border-line bg-bg-2/40 py-24 md:py-36">
+  <div class="container-site">
+    <div class="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+      <SectionHeading num="02" eyebrow="Planes" title="Planes claros, precio final." intro="Elegí el punto de partida. Todos incluyen diseño a medida, hosting y SSL del primer año, y el dominio a tu nombre." />
+      <CurrencyToggle />
+    </div>
+
+    <div class="mt-16 grid gap-6 lg:mt-20 lg:grid-cols-3 lg:items-stretch lg:gap-0">
+      {planes.planes.map(p => <PlanCard plan={p} />)}
+    </div>
+
+    <div class="mt-14 grid gap-8 border-t border-line pt-10 text-sm text-soft md:grid-cols-3">
+      <div>
+        <p class="eyebrow mb-3 text-muted">Extras</p>
+        <ul class="space-y-1.5">
+          {planes.extras.map(e => <li>{e.nombre}: <span class="text-text">{formatARS(e.precio)}</span></li>)}
+        </ul>
+      </div>
+      <div>
+        <p class="eyebrow mb-3 text-muted">Formas de pago</p>
+        <ul class="space-y-1.5">{planes.pagos.map(p => <li>{p}</li>)}</ul>
+      </div>
+      <div>
+        <p class="eyebrow mb-3 text-muted">Precios</p>
+        <p>{planes.leyendaPrecios} {show(planes.leyendaIva)}</p>
+        {
+          tc && (
+            <p class="mt-2 hidden text-muted" data-usd-note>
+              * {planes.usd.nota} Tipo de cambio: {formatARS(tc)} {planes.usd.fecha && `(${planes.usd.fecha})`}.
+            </p>
+          )
+        }
+        <a href="/planes" class="link mt-4 inline-block">Ver la comparación completa</a>
+      </div>
+    </div>
+  </div>
+</section>

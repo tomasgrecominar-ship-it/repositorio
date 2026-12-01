@@ -1,0 +1,25 @@
+---
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import { site } from '@/lib/data';
+---
+
+<section id="por-que" class="border-t border-line bg-bg-2/40 py-24 md:py-36">
+  <div class="container-site grid gap-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
+    <div class="lg:sticky lg:top-32 lg:self-start">
+      <SectionHeading num="04" eyebrow="Por qué Kila" title="Un sitio que se ve bien, carga rápido y es tuyo." intro="Sin plantillas, sin contratos eternos y sin depender de nosotros para siempre." />
+    </div>
+    <ul class="divide-y divide-line border-y border-line">
+      {
+        site.porQue.map((item, i) => (
+          <li class="grid gap-3 py-8 sm:grid-cols-[4rem_1fr] sm:gap-6" data-reveal>
+            <span class="index-num pt-1.5">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h3 class="font-display text-h3 font-bold">{item.titulo}</h3>
+              <p class="mt-2 text-soft">{item.texto}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

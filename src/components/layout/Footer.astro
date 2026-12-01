@@ -1,0 +1,92 @@
+---
+import Logo from '@/components/brand/Logo.astro';
+import Todo from '@/components/ui/Todo.astro';
+import { site, show, whatsappUrl } from '@/lib/data';
+
+const wa = whatsappUrl();
+const redes = site.redes.filter(r => show(r.url));
+const { cuit, dataFiscalUrl, razonSocial } = site.fiscal;
+const legales = [
+  { label: 'Términos y condiciones', href: '/legales/terminos' },
+  { label: 'Política de privacidad', href: '/legales/privacidad' },
+];
+---
+
+<footer class="border-t border-line bg-bg">
+  <div class="container-site grid gap-14 py-16 md:grid-cols-2 md:py-20 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+    <div>
+      <a href="/" aria-label="Kila Estudio — Inicio" class="inline-block">
+        <Logo variant="stacked" decorative class="h-auto w-36" />
+      </a>
+      <p class="mt-6 max-w-xs text-sm text-muted">{site.descripcion}</p>
+    </div>
+
+    <nav aria-label="Pie de página">
+      <p class="eyebrow mb-5 text-muted">Sitio</p>
+      <ul class="space-y-3 text-sm">
+        <li><a href="/" class="text-soft transition-colors hover:text-accent">Inicio</a></li>
+        {site.nav.map(i => <li><a href={i.href} class="text-soft transition-colors hover:text-accent">{i.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div>
+      <p class="eyebrow mb-5 text-muted">Contacto</p>
+      <ul class="space-y-3 text-sm">
+        <li><a href={`mailto:${site.email.hola}`} class="text-soft transition-colors hover:text-accent">{site.email.hola}</a></li>
+        <li>
+          {
+            wa ? (
+              <a href={wa} target="_blank" rel="noopener noreferrer" class="text-soft transition-colors hover:text-accent">
+                WhatsApp
+              </a>
+            ) : (
+              <Todo label="WhatsApp" />
+            )
+          }
+        </li>
+        <li class="text-muted">{site.ciudad}, {site.pais}</li>
+      </ul>
+      {
+        redes.length > 0 ? (
+          <ul class="mt-6 flex gap-5 text-sm">
+            {redes.map(r => (
+              <li>
+                <a href={r.url} target="_blank" rel="noopener noreferrer" class="text-soft transition-colors hover:text-accent">
+                  {r.nombre}
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="mt-6"><Todo label="redes" /></p>
+        )
+      }
+    </div>
+
+    <div>
+      <p class="eyebrow mb-5 text-muted">Legales</p>
+      <ul class="space-y-3 text-sm">
+        {legales.map(l => <li><a href={l.href} class="text-soft transition-colors hover:text-accent">{l.label}</a></li>)}
+      </ul>
+      <a href="/legales/arrepentimiento" class="btn btn-ghost btn-sm mt-6">Botón de arrepentimiento</a>
+    </div>
+  </div>
+
+  <div class="border-t border-line">
+    <div class="container-site flex flex-col gap-6 py-8 text-xs text-muted md:flex-row md:items-center md:justify-between">
+      <p>© 2026 Kila Estudio. Todos los derechos reservados.</p>
+      <div class="flex items-center gap-5">
+        {show(cuit) && <p>{show(razonSocial) ?? site.nombre} · CUIT {cuit}</p>}
+        {
+          show(dataFiscalUrl) ? (
+            <a href={dataFiscalUrl} target="_blank" rel="noopener noreferrer" class="block">
+              <img src="https://www.afip.gob.ar/images/f960/DATAWEB.jpg" alt="Data Fiscal (ARCA)" width="44" height="60" loading="lazy" class="h-12 w-auto" />
+            </a>
+          ) : (
+            <Todo label="Data Fiscal (QR de ARCA) + CUIT" />
+          )
+        }
+      </div>
+    </div>
+  </div>
+</footer>

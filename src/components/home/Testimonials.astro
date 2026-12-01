@@ -1,0 +1,35 @@
+---
+/**
+ * Testimonios. OCULTO hasta tener testimonios reales con permiso escrito del cliente.
+ * Para activarlo: en site.json → testimonios.enabled = true y cargar items.
+ * Nunca inventar testimonios.
+ */
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import { site } from '@/lib/data';
+
+const { enabled, items } = site.testimonios;
+---
+
+{
+  enabled && items.length > 0 && (
+    <section id="testimonios" class="py-24 md:py-36">
+      <div class="container-site">
+        <SectionHeading eyebrow="Testimonios" title="Lo que dicen nuestros clientes." />
+        <div class="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {items.map(t => (
+            <figure class="card flex flex-col p-8" data-reveal>
+              <span class="font-display text-5xl leading-none text-accent" aria-hidden="true">“</span>
+              <blockquote class="mt-4 flex-1 text-lead text-soft">{t.texto}</blockquote>
+              <figcaption class="mt-8 border-t border-line pt-5">
+                <p class="font-semibold">{t.nombre}</p>
+                <p class="text-sm text-muted">
+                  {t.cargo} · {t.empresa}
+                </p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

@@ -20,17 +20,35 @@
     "dataFiscalUrl": "TODO"
   },
   "redes": [
-    { "nombre": "Instagram", "url": "TODO" },
-    { "nombre": "LinkedIn", "url": "TODO" }
+    {
+      "nombre": "Instagram",
+      "url": "TODO"
+    },
+    {
+      "nombre": "LinkedIn",
+      "url": "TODO"
+    }
   ],
   "analytics": {
     "plausibleDomain": ""
   },
   "nav": [
-    { "label": "Trabajos", "href": "/trabajos" },
-    { "label": "Planes", "href": "/planes" },
-    { "label": "Proceso", "href": "/proceso" },
-    { "label": "Contacto", "href": "/contacto" }
+    {
+      "label": "Trabajos",
+      "href": "/trabajos"
+    },
+    {
+      "label": "Planes",
+      "href": "/planes"
+    },
+    {
+      "label": "Proceso",
+      "href": "/proceso"
+    },
+    {
+      "label": "Contacto",
+      "href": "/contacto"
+    }
   ],
   "garantias": [
     "Hosting y SSL incluidos",
@@ -40,5 +58,49 @@
   "testimonios": {
     "enabled": false,
     "items": []
-  }
+  },
+  "hero": {
+    "titulo": "Sitios web que hacen que tu negocio se vea como lo que realmente es.",
+    "subtitulo": "Diseño y desarrollo web a medida para PyMEs y profesionales de Argentina."
+  },
+  "proceso": [
+    {
+      "titulo": "Brief",
+      "texto": "Una charla para entender tu negocio, tus clientes y qué tiene que lograr el sitio. Con eso armamos el alcance y el presupuesto por escrito."
+    },
+    {
+      "titulo": "Diseño",
+      "texto": "Diseñamos una propuesta a medida de tu marca y la ajustamos con vos en las rondas de cambios de tu plan."
+    },
+    {
+      "titulo": "Desarrollo",
+      "texto": "Lo construimos rápido, seguro y pensado primero para el celular, con el SEO configurado desde el primer día."
+    },
+    {
+      "titulo": "Lanzamiento y soporte",
+      "texto": "Lo publicamos con tu dominio, te entregamos los accesos y seguimos disponibles para cambios o mantenimiento."
+    }
+  ],
+  "porQue": [
+    {
+      "titulo": "Diseño a medida",
+      "texto": "Cada sitio se diseña desde cero para tu marca. No usamos plantillas compradas."
+    },
+    {
+      "titulo": "Velocidad",
+      "texto": "Sitios estáticos que cargan en un instante, incluso con datos móviles. Google lo tiene en cuenta."
+    },
+    {
+      "titulo": "Seguridad",
+      "texto": "HTTPS, cabeceras de seguridad y sin bases de datos ni paneles expuestos a ataques."
+    },
+    {
+      "titulo": "Contrato claro",
+      "texto": "Alcance, plazos, rondas de cambios y forma de pago por escrito antes de empezar."
+    },
+    {
+      "titulo": "100% tuyo",
+      "texto": "El dominio está a tu nombre, el contenido es tuyo y el código se entrega con el pago final."
+    }
+  ]
 }

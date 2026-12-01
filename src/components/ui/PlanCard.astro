@@ -1,0 +1,83 @@
+---
+import type { Plan } from '@/lib/data';
+import { formatARS, formatUSD, mensajePlan, whatsappUrl } from '@/lib/data';
+
+interface Props {
+  plan: Plan;
+  /** Encabezado de la card: h3 en la home, h2 en /planes. */
+  headingLevel?: 'h2' | 'h3';
+}
+const { plan, headingLevel: H = 'h3' } = Astro.props;
+const usd = formatUSD(plan.precio);
+const ctaHref = whatsappUrl(mensajePlan(plan)) ?? `/contacto?plan=${plan.id}`;
+const external = ctaHref.startsWith('http');
+const id = `plan-${plan.id}`;
+---
+
+<article
+  aria-labelledby={id}
+  class:list={[
+    'relative flex h-full flex-col p-8 md:p-10',
+    plan.destacado
+      ? 'z-10 border border-accent bg-[#131210] shadow-[0_40px_90px_-30px_rgb(200_169_106/0.35)] lg:-translate-y-6'
+      : 'card',
+  ]}
+  data-reveal
+>
+  {
+    plan.destacado && plan.badge && (
+      <span class="absolute -top-3.5 left-8 rounded-full bg-accent px-3.5 py-1.5 text-xs font-semibold tracking-wide text-bg md:left-10">
+        {plan.badge}
+      </span>
+    )
+  }
+  <p class="eyebrow">{plan.etiqueta}</p>
+  <H id={id} class="mt-3 font-display text-h3 font-bold">{plan.nombre}</H>
+  <p class="mt-2 text-soft">{plan.para}</p>
+
+  <div class="mt-8 border-t border-line pt-8">
+    <p class="flex flex-wrap items-baseline gap-x-2">
+      {plan.desde && <span class="text-sm text-muted">desde</span>}
+      <span class="font-display text-[clamp(2.25rem,1.8rem+1.6vw,3rem)] leading-none font-extrabold tracking-tight" data-price-ars>
+        {formatARS(plan.precio)}
+      </span>
+      {
+        usd && (
+          <span class="hidden font-display text-[clamp(2.25rem,1.8rem+1.6vw,3rem)] leading-none font-extrabold tracking-tight" data-price-usd>
+            {usd}
+            <span class="align-top text-base text-accent">*</span>
+          </span>
+        )
+      }
+    </p>
+    <p class="mt-2 text-sm text-muted">{plan.modalidad}</p>
+  </div>
+
+  <div class="mt-8 flex-1">
+    {plan.incluyeAnterior && <p class="mb-4 text-sm font-semibold text-accent-2">{plan.incluyeAnterior}</p>}
+    <ul class="space-y-3">
+      {
+        plan.incluye.map(item => (
+          <li class="flex gap-3 text-[0.9375rem] leading-snug text-soft">
+            <svg viewBox="0 0 20 20" class="mt-0.5 size-4 shrink-0 text-accent" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            {item}
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-6 text-sm text-muted">
+      Mantenimiento opcional: <span class="text-text">{formatARS(plan.mantenimiento)}/mes</span>
+    </p>
+  </div>
+
+  <a
+    href={ctaHref}
+    {...external ? { target: '_blank', rel: 'noopener noreferrer' } : {}}
+    class:list={['btn mt-10 w-full', plan.destacado ? 'btn-primary' : 'btn-secondary']}
+  >
+    Quiero este plan <span class="arrow" aria-hidden="true">→</span>
+    <span class="sr-only">: {plan.nombre}</span>
+  </a>
+</article>
