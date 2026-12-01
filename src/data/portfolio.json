@@ -78,17 +78,31 @@
       "slug": "neumaticos-ader",
       "nombre": "Neumáticos Ader",
       "conceptual": false,
-      "rubro": "TODO",
-      "anio": "TODO",
+      "rubro": "Gomería y neumáticos",
+      "anio": "2026",
       "plan": "TODO",
       "desafio": "TODO",
-      "solucion": "TODO",
+      "solucion": "Sitio a medida para una gomería de barrio en Villa Adelina: servicios, por qué elegirlos, cómo pedir turno en 3 pasos, galería, opiniones de Google, marcas, ubicación y un armador de consultas que termina en WhatsApp. Animaciones suaves al hacer scroll y diseño pensado primero para el celular.",
       "resultados": [],
-      "stack": [],
-      "url": "TODO",
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "GSAP",
+        "Lenis"
+      ],
+      "url": "",
       "imagenes": {
-        "desktop": "",
-        "mobile": ""
+        "desktop": "neumaticos-ader-desktop.png",
+        "mobile": "neumaticos-ader-mobile.png"
+      },
+      "captura": {
+        "url": "https://dancing-tartufo-98a76d.netlify.app/",
+        "textos": [],
+        "logos": [],
+        "ocultar": [
+          "#nl-badge-frame"
+        ]
       }
     },
     {

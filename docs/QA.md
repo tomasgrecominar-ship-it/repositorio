@@ -57,7 +57,7 @@ Las demos tienen SEO más bajo a propósito: llevan `noindex` para que no aparez
 
 - Verificar en producción: **securityheaders.com (A+)** y **SSL Labs (A)**.
 - Probar el formulario de punta a punta con `RESEND_API_KEY` y Turnstile reales.
-- Neumáticos Ader: falta URL, capturas y datos del caso (hoy la página muestra solo el nombre).
+- Neumáticos Ader y Nexa Salud: falta el plan contratado y el desafío de cada caso.
 - Números de WhatsApp y URLs de redes (sin eso no aparecen el botón flotante ni los links).
 
 ## Cómo repetir esta revisión
