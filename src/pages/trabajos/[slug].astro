@@ -1,0 +1,172 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { Picture } from 'astro:assets';
+import Page from '@/layouts/Page.astro';
+import PageHero from '@/components/ui/PageHero.astro';
+import DeviceLaptop from '@/components/ui/DeviceLaptop.astro';
+import DevicePhone from '@/components/ui/DevicePhone.astro';
+import { trabajos, show, whatsappUrl, type Trabajo } from '@/lib/data';
+import { trabajoImg } from '@/lib/images';
+
+export const getStaticPaths = (() =>
+  trabajos.map((t, i) => ({
+    params: { slug: t.slug },
+    props: { trabajo: t, siguiente: trabajos[(i + 1) % trabajos.length]! },
+  }))) satisfies GetStaticPaths;
+
+interface Props {
+  trabajo: Trabajo;
+  siguiente: Trabajo;
+}
+const { trabajo: t, siguiente } = Astro.props;
+
+const desktop = trabajoImg(t.imagenes.desktop);
+const mobile = trabajoImg(t.imagenes.mobile);
+const desafio = show(t.desafio);
+const solucion = show(t.solucion);
+const resultados = t.resultados.filter(r => show(r));
+const url = show(t.url);
+const esDemo = url?.startsWith('/demos/');
+
+const ficha = [
+  { k: 'Rubro', v: show(t.rubro) },
+  { k: 'Año', v: show(t.anio) },
+  { k: 'Plan', v: show(t.plan) },
+  { k: 'Tecnología', v: t.stack.length ? t.stack.join(' · ') : undefined },
+].filter(f => f.v);
+
+const mensaje = `Hola Kila, vi el trabajo de ${t.nombre} y quiero algo así para mi negocio.`;
+const cta = whatsappUrl(mensaje) ?? `/contacto?ref=${t.slug}`;
+const ctaExterno = cta.startsWith('http');
+const intro = desafio ?? (t.conceptual ? solucion : undefined);
+---
+
+<Page title={`${t.nombre} — Caso`} description={`${t.nombre}${show(t.rubro) ? `: ${t.rubro}` : ''}. Sitio web diseñado y desarrollado por Kila Estudio.`}>
+  <PageHero
+    eyebrow={[show(t.rubro), show(t.anio)].filter(Boolean).join(' · ') || 'Caso'}
+    title={t.nombre}
+    {...(intro ? { intro } : {})}
+    crumbs={[{ label: 'Trabajos', href: '/trabajos' }, { label: t.nombre }]}
+  >
+    <div class="mt-8 flex flex-wrap items-center gap-3">
+      {t.conceptual && <span class="rounded-full border border-accent/60 px-3 py-1 text-xs font-medium text-accent">Proyecto conceptual</span>}
+      {t.marcaFicticia && <span class="rounded-full border border-accent/60 px-3 py-1 text-xs font-medium text-accent">Nombre ficticio</span>}
+      {
+        url && (
+          <a href={url} class="btn btn-ghost btn-sm" {...(esDemo ? {} : { target: '_blank', rel: 'noopener noreferrer' })}>
+            {esDemo ? 'Ver la demo' : 'Ver el sitio'} <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        )
+      }
+    </div>
+  </PageHero>
+
+  <!-- Mockups -->
+  <section aria-label="Capturas del sitio" class="pb-20 md:pb-28">
+    <div class="container-site">
+      <div class="relative mx-auto max-w-5xl pr-[8%] pb-[6%]">
+        <DeviceLaptop label={`Sitio de ${t.nombre} en computadora`}>
+          {
+            desktop ? (
+              <Picture src={desktop} alt={`Captura del sitio de ${t.nombre} en computadora`} formats={['avif', 'webp']} widths={[800, 1280, 1920]} sizes="(min-width: 1024px) 64rem, 92vw" class="absolute inset-0 size-full object-cover object-top" loading="eager" />
+            ) : (
+              <div class="absolute inset-0 grid place-items-center bg-[radial-gradient(80%_70%_at_30%_20%,#231e15,#0f0f0f_70%)]">
+                <span class="font-display text-[clamp(2.5rem,8vw,6rem)] font-extrabold text-gold-gradient">{t.nombre}</span>
+              </div>
+            )
+          }
+        </DeviceLaptop>
+        {
+          mobile && (
+            <DevicePhone class="absolute right-0 bottom-0 w-[22%]" label={`Sitio de ${t.nombre} en celular`}>
+              <Picture src={mobile} alt={`Captura del sitio de ${t.nombre} en celular`} formats={['avif', 'webp']} widths={[300, 600]} sizes="22vw" class="absolute inset-0 size-full object-cover object-top" />
+            </DevicePhone>
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Ficha + texto -->
+  <section class="border-t border-line py-20 md:py-28">
+    <div class="container-site grid gap-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
+      <dl class="grid h-fit grid-cols-2 gap-x-8 gap-y-8 lg:sticky lg:top-32 lg:grid-cols-1">
+        {
+          ficha.map(f => (
+            <div class="border-t border-line pt-4">
+              <dt class="eyebrow text-muted">{f.k}</dt>
+              <dd class="mt-2 font-display text-lg font-bold">{f.v}</dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <div class="space-y-16">
+        {
+          desafio && (
+            <div data-reveal>
+              <p class="index-num">01 · El desafío</p>
+              <p class="mt-5 text-lead text-soft">{desafio}</p>
+            </div>
+          )
+        }
+        {
+          solucion && (
+            <div data-reveal>
+              <p class="index-num">{desafio ? '02' : '01'} · La solución</p>
+              <p class="mt-5 text-lead text-soft">{solucion}</p>
+            </div>
+          )
+        }
+        {
+          resultados.length > 0 && (
+            <div data-reveal>
+              <p class="index-num">03 · Resultados</p>
+              <ul class="mt-5 space-y-3">
+                {resultados.map(r => (
+                  <li class="flex gap-3 text-lead text-soft">
+                    <span class="text-accent" aria-hidden="true">→</span>
+                    {r}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+        {
+          t.marcaFicticia && (
+            <p class="border-l-2 border-accent pl-5 text-sm text-muted">
+              Este es un sitio real diseñado y desarrollado por Kila Estudio. Por confidencialidad con el cliente lo mostramos con un nombre, un logo y datos de contacto ficticios; el diseño es el original.
+            </p>
+          )
+        }
+        {
+          t.conceptual && (
+            <p class="border-l-2 border-accent pl-5 text-sm text-muted">
+              Proyecto conceptual: la marca, los productos, los precios y los textos son ficticios. Lo creamos para mostrar un estilo y un tipo de sitio distinto al nuestro.
+            </p>
+          )
+        }
+
+        <div class="card glow-gold p-8 md:p-12" data-reveal>
+          <h2 class="font-display text-h2 font-extrabold">¿Te gustaría algo así para tu negocio?</h2>
+          <p class="mt-4 max-w-lg text-soft">Contanos qué hacés y qué necesitás. Te respondemos en menos de 24 h hábiles.</p>
+          <a href={cta} class="btn btn-primary mt-8" {...(ctaExterno ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+            Quiero algo así <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Siguiente -->
+  <section class="border-t border-line">
+    <a href={`/trabajos/${siguiente.slug}`} class="group container-site flex items-center justify-between gap-6 py-14 md:py-20">
+      <span>
+        <span class="eyebrow text-muted">Siguiente trabajo</span>
+        <span class="mt-3 block font-display text-h2 font-extrabold transition-colors group-hover:text-accent">{siguiente.nombre}</span>
+      </span>
+      <span class="grid size-14 shrink-0 place-items-center rounded-full border border-line-2 text-xl text-accent transition-transform duration-300 group-hover:translate-x-1 md:size-20" aria-hidden="true">→</span>
+    </a>
+  </section>
+</Page>

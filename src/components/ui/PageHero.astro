@@ -1,0 +1,44 @@
+---
+/** Encabezado de las páginas internas, con migas de pan. */
+interface Crumb {
+  label: string;
+  href?: string;
+}
+interface Props {
+  eyebrow: string;
+  title: string;
+  intro?: string;
+  crumbs?: Crumb[];
+}
+const { eyebrow, title, intro, crumbs = [] } = Astro.props;
+const trail: Crumb[] = [{ label: 'Inicio', href: '/' }, ...crumbs];
+---
+
+<section class="glow-gold relative overflow-hidden pt-32 pb-16 md:pt-44 md:pb-24">
+  <div class="container-site">
+    <nav aria-label="Migas de pan" class="mb-10">
+      <ol class="flex flex-wrap items-center gap-2 text-sm text-muted">
+        {
+          trail.map((c, i) => (
+            <li class="flex items-center gap-2">
+              {i > 0 && <span aria-hidden="true">/</span>}
+              {c.href && i < trail.length - 1 ? (
+                <a href={c.href} class="transition-colors hover:text-accent">
+                  {c.label}
+                </a>
+              ) : (
+                <span aria-current="page" class="text-soft">
+                  {c.label}
+                </span>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+    <p class="eyebrow">{eyebrow}</p>
+    <h1 class="mt-5 max-w-4xl font-display text-h1 font-extrabold">{title}</h1>
+    {intro && <p class="mt-6 max-w-2xl text-lead text-soft">{intro}</p>}
+    <slot />
+  </div>
+</section>

@@ -79,13 +79,201 @@
     }
   ],
   "extras": [
-    { "nombre": "Página adicional", "precio": 60000 },
-    { "nombre": "Idioma extra", "precio": 150000 },
-    { "nombre": "Logo e identidad", "precio": 180000 }
+    {
+      "nombre": "Página adicional",
+      "precio": 60000
+    },
+    {
+      "nombre": "Idioma extra",
+      "precio": 150000
+    },
+    {
+      "nombre": "Logo e identidad",
+      "precio": 180000
+    }
   ],
   "pagos": [
     "50% al inicio y 50% contra entrega",
     "Transferencia bancaria",
     "Mercado Pago (hasta 3 cuotas)"
+  ],
+  "comparativa": [
+    {
+      "grupo": "Diseño y contenido",
+      "filas": [
+        {
+          "label": "Diseño a medida (sin plantillas)",
+          "valores": {
+            "presencia": true,
+            "profesional": true,
+            "empresa": true
+          }
+        },
+        {
+          "label": "Páginas",
+          "valores": {
+            "presencia": "Landing one-page, hasta 6 secciones",
+            "profesional": "Hasta 8 páginas",
+            "empresa": "Hasta 8 páginas + tienda o turnos"
+          }
+        },
+        {
+          "label": "100% responsive",
+          "valores": {
+            "presencia": true,
+            "profesional": true,
+            "empresa": true
+          }
+        },
+        {
+          "label": "Blog autogestionable",
+          "valores": {
+            "presencia": false,
+            "profesional": true,
+            "empresa": true
+          }
+        },
+        {
+          "label": "Panel autogestionable",
+          "valores": {
+            "presencia": false,
+            "profesional": false,
+            "empresa": true
+          }
+        },
+        {
+          "label": "Redacción de los textos principales",
+          "valores": {
+            "presencia": false,
+            "profesional": true,
+            "empresa": true
+          }
+        }
+      ]
+    },
+    {
+      "grupo": "Contacto y ventas",
+      "filas": [
+        {
+          "label": "WhatsApp + formulario de contacto",
+          "valores": {
+            "presencia": true,
+            "profesional": true,
+            "empresa": true
+          }
+        },
+        {
+          "label": "Tienda online con Mercado Pago y envíos, o sistema de turnos/reservas",
+          "valores": {
+            "presencia": false,
+            "profesional": false,
+            "empresa": true
+          }
+        },
+        {
+          "label": "Integraciones (WhatsApp Business, CRM, Google Sheets, facturación)",
+          "valores": {
+            "presencia": false,
+            "profesional": false,
+            "empresa": true
+          }
+        }
+      ]
+    },
+    {
+      "grupo": "SEO y medición",
+      "filas": [
+        {
+          "label": "SEO",
+          "valores": {
+            "presencia": "Básico",
+            "profesional": "On-page completo",
+            "empresa": "Avanzado + estrategia de contenido inicial"
+          }
+        },
+        {
+          "label": "Alta en Google Search Console",
+          "valores": {
+            "presencia": true,
+            "profesional": true,
+            "empresa": true
+          }
+        },
+        {
+          "label": "Google Business Profile",
+          "valores": {
+            "presencia": false,
+            "profesional": true,
+            "empresa": true
+          }
+        },
+        {
+          "label": "Google Analytics y píxel de Meta",
+          "valores": {
+            "presencia": false,
+            "profesional": true,
+            "empresa": true
+          }
+        },
+        {
+          "label": "Lighthouse 90+",
+          "valores": {
+            "presencia": false,
+            "profesional": true,
+            "empresa": true
+          }
+        }
+      ]
+    },
+    {
+      "grupo": "Infraestructura",
+      "filas": [
+        {
+          "label": "SSL y hosting del primer año",
+          "valores": {
+            "presencia": true,
+            "profesional": true,
+            "empresa": true
+          }
+        },
+        {
+          "label": "Dominio .com.ar a nombre del cliente",
+          "valores": {
+            "presencia": true,
+            "profesional": true,
+            "empresa": true
+          }
+        },
+        {
+          "label": "Email corporativo",
+          "valores": {
+            "presencia": false,
+            "profesional": "Hasta 3 casillas",
+            "empresa": "Hasta 3 casillas"
+          }
+        }
+      ]
+    },
+    {
+      "grupo": "Entrega y soporte",
+      "filas": [
+        {
+          "label": "Capacitación por videollamada",
+          "valores": {
+            "presencia": false,
+            "profesional": false,
+            "empresa": true
+          }
+        },
+        {
+          "label": "Soporte prioritario 30 días",
+          "valores": {
+            "presencia": false,
+            "profesional": false,
+            "empresa": true
+          }
+        }
+      ]
+    }
   ]
 }

@@ -75,19 +75,59 @@
   "proceso": [
     {
       "titulo": "Brief",
-      "texto": "Una charla para entender tu negocio, tus clientes y qué tiene que lograr el sitio. Con eso armamos el alcance y el presupuesto por escrito."
+      "texto": "Una charla para entender tu negocio, tus clientes y qué tiene que lograr el sitio. Con eso armamos el alcance y el presupuesto por escrito.",
+      "hacemos": [
+        "Charla por videollamada o WhatsApp sobre tu negocio y tus clientes",
+        "Revisión de tu marca, tus competidores y lo que ya tenés",
+        "Definición de páginas, secciones y funciones"
+      ],
+      "necesitamos": [
+        "Contarnos qué hacés y a quién le vendés",
+        "Logo y colores, si ya los tenés",
+        "Ejemplos de sitios que te gusten"
+      ],
+      "entregable": "Presupuesto por escrito con alcance, plazos y forma de pago."
     },
     {
       "titulo": "Diseño",
-      "texto": "Diseñamos una propuesta a medida de tu marca y la ajustamos con vos en las rondas de cambios de tu plan."
+      "texto": "Diseñamos una propuesta a medida de tu marca y la ajustamos con vos en las rondas de cambios de tu plan.",
+      "hacemos": [
+        "Diseño de la página principal en computadora y celular",
+        "Elección de tipografías, colores e imágenes",
+        "Ajustes según tus comentarios"
+      ],
+      "necesitamos": [
+        "Textos e imágenes (en el plan Profesional redactamos los principales)",
+        "Tus comentarios en cada ronda de cambios"
+      ],
+      "entregable": "Diseño aprobado por vos antes de programar."
     },
     {
       "titulo": "Desarrollo",
-      "texto": "Lo construimos rápido, seguro y pensado primero para el celular, con el SEO configurado desde el primer día."
+      "texto": "Lo construimos rápido, seguro y pensado primero para el celular, con el SEO configurado desde el primer día.",
+      "hacemos": [
+        "Programación del sitio a partir del diseño aprobado",
+        "Formularios, WhatsApp, SEO y, según el plan, tienda o turnos",
+        "Pruebas en celulares, tablets y computadoras"
+      ],
+      "necesitamos": [
+        "Accesos o datos para integraciones (Mercado Pago, Google, etc.), si corresponde"
+      ],
+      "entregable": "Sitio terminado en un link de prueba para que lo revises."
     },
     {
       "titulo": "Lanzamiento y soporte",
-      "texto": "Lo publicamos con tu dominio, te entregamos los accesos y seguimos disponibles para cambios o mantenimiento."
+      "texto": "Lo publicamos con tu dominio, te entregamos los accesos y seguimos disponibles para cambios o mantenimiento.",
+      "hacemos": [
+        "Publicación con tu dominio, HTTPS y hosting",
+        "Alta en Google Search Console y, según el plan, Google Business Profile y Analytics",
+        "Capacitación para editar el contenido, si el plan la incluye"
+      ],
+      "necesitamos": [
+        "El pago final (50%)",
+        "Acceso al dominio o tu clave fiscal para registrarlo a tu nombre"
+      ],
+      "entregable": "Sitio online, accesos y código a tu nombre."
     }
   ],
   "porQue": [

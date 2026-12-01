@@ -1,0 +1,80 @@
+---
+/** Tabla comparativa completa de planes. Se arma con planes.json (comparativa + datos de cada plan). */
+import { planes, formatARS } from '@/lib/data';
+
+const ps = planes.planes;
+type Valor = boolean | string;
+const filasFinales: { label: string; valores: Valor[] }[] = [
+  { label: 'Rondas de cambios', valores: ps.map(p => String(p.rondasCambios)) },
+  { label: 'Plazo de entrega', valores: ps.map(p => p.entrega) },
+  { label: 'Mantenimiento opcional', valores: ps.map(p => `${formatARS(p.mantenimiento)}/mes`) },
+];
+const grupos = [
+  ...planes.comparativa.map(g => ({
+    grupo: g.grupo,
+    filas: g.filas.map(f => ({ label: f.label, valores: ps.map(p => f.valores[p.id] ?? false) })),
+  })),
+  { grupo: 'Plazos y mantenimiento', filas: filasFinales },
+];
+---
+
+<p class="mb-4 flex items-center gap-2 text-sm text-muted md:hidden" aria-hidden="true">Deslizá para ver los tres planes <span class="text-accent">→</span></p>
+<div class="relative -mx-4 overflow-x-auto px-4 md:mx-0 md:px-0" tabindex="0" role="region" aria-labelledby="tabla-titulo">
+  <table class="w-full min-w-[600px] md:min-w-[720px] border-collapse text-left text-sm">
+    <caption id="tabla-titulo" class="sr-only">Comparación de planes de Kila Estudio</caption>
+    <thead>
+      <tr class="border-b border-line-2">
+        <th scope="col" class="sticky left-0 z-10 w-[30%] bg-bg py-6 pr-4 align-bottom font-normal text-muted md:w-[34%] md:pr-6">Incluye</th>
+        {
+          ps.map(p => (
+            <th scope="col" class:list={['px-4 py-6 align-bottom', p.destacado && 'bg-accent/[0.06]']}>
+              {p.destacado && p.badge && <span class="mb-2 inline-block rounded-full bg-accent px-2.5 py-0.5 text-[0.6875rem] font-semibold text-bg">{p.badge}</span>}
+              <span class="block font-display text-lg font-bold text-text">{p.nombre}</span>
+              <span class="mt-1 block font-display text-xl font-extrabold text-accent">
+                {p.desde && <span class="text-xs font-normal text-muted">desde </span>}
+                <span data-price-ars>{formatARS(p.precio)}</span>
+              </span>
+            </th>
+          ))
+        }
+      </tr>
+    </thead>
+    {
+      grupos.map(g => (
+        <tbody>
+          <tr>
+            <th scope="colgroup" colspan={ps.length + 1} class="sticky left-0 bg-bg pt-10 pb-3 pl-4 text-left md:pl-0">
+              <span class="eyebrow">{g.grupo}</span>
+            </th>
+          </tr>
+          {g.filas.map(f => (
+            <tr class="border-b border-line">
+              <th scope="row" class="sticky left-0 z-10 max-w-36 bg-bg py-4 pr-4 text-xs font-normal text-soft md:max-w-none md:pr-6 md:text-sm">
+                {f.label}
+              </th>
+              {f.valores.map((v, i) => (
+                <td class:list={['px-4 py-4 text-soft', ps[i]?.destacado && 'bg-accent/[0.06]']}>
+                  {v === true ? (
+                    <span class="text-accent">
+                      <svg viewBox="0 0 20 20" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                      <span class="sr-only">Incluido</span>
+                    </span>
+                  ) : v === false ? (
+                    <span class="text-[#55554f]">
+                      <span aria-hidden="true">—</span>
+                      <span class="sr-only">No incluido</span>
+                    </span>
+                  ) : (
+                    <span class="text-text">{v}</span>
+                  )}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      ))
+    }
+  </table>
+</div>

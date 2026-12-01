@@ -1,0 +1,191 @@
+---
+import Page from '@/layouts/Page.astro';
+import PageHero from '@/components/ui/PageHero.astro';
+import { site, planes, trabajos, whatsappUrl } from '@/lib/data';
+
+const wa = whatsappUrl();
+const opcionesPlan = [...planes.planes.map(p => ({ id: p.id, nombre: p.nombre })), { id: 'no-se', nombre: 'Todavía no sé' }];
+// Para precargar el mensaje cuando se llega desde un caso ("Quiero algo así").
+const refs = Object.fromEntries(trabajos.map(t => [t.slug, t.nombre]));
+---
+
+<Page title="Contacto" description="Pedí tu presupuesto de sitio web a medida. Te respondemos en menos de 24 h hábiles.">
+  <PageHero
+    eyebrow="Contacto"
+    title="Contanos sobre tu negocio."
+    intro="Completá el formulario y te respondemos en menos de 24 h hábiles con los próximos pasos. Sin compromiso."
+    crumbs={[{ label: 'Contacto' }]}
+  />
+
+  <section class="pb-24 md:pb-36">
+    <div class="container-site grid gap-16 lg:grid-cols-[1.35fr_0.65fr] lg:gap-20">
+      <form
+        id="form-contacto"
+        class="card grid gap-6 p-6 sm:grid-cols-2 md:p-10"
+        method="post"
+        action="/api/contacto"
+        novalidate
+        data-refs={JSON.stringify(refs)}
+      >
+        <div>
+          <label for="f-nombre" class="field-label">Nombre <span class="text-accent" aria-hidden="true">*</span></label>
+          <input id="f-nombre" name="nombre" class="field" required maxlength="80" autocomplete="name" aria-describedby="e-nombre" />
+          <p id="e-nombre" class="mt-2 hidden text-sm text-[#e8a594]" data-error>Contanos tu nombre.</p>
+        </div>
+        <div>
+          <label for="f-email" class="field-label">Email <span class="text-accent" aria-hidden="true">*</span></label>
+          <input id="f-email" name="email" type="email" class="field" required maxlength="120" autocomplete="email" inputmode="email" aria-describedby="e-email" />
+          <p id="e-email" class="mt-2 hidden text-sm text-[#e8a594]" data-error>Revisá el email: parece incompleto.</p>
+        </div>
+        <div>
+          <label for="f-telefono" class="field-label">WhatsApp o teléfono</label>
+          <input id="f-telefono" name="telefono" type="tel" class="field" maxlength="30" autocomplete="tel" inputmode="tel" placeholder="+54 9 11 …" />
+        </div>
+        <div>
+          <label for="f-negocio" class="field-label">Negocio o empresa</label>
+          <input id="f-negocio" name="negocio" class="field" maxlength="100" autocomplete="organization" />
+        </div>
+        <div class="sm:col-span-2">
+          <label for="f-plan" class="field-label">Plan de interés</label>
+          <select id="f-plan" name="plan" class="field">
+            {opcionesPlan.map(p => <option value={p.id}>{p.nombre}</option>)}
+          </select>
+        </div>
+        <div class="sm:col-span-2">
+          <label for="f-mensaje" class="field-label">¿Qué necesitás? <span class="text-accent" aria-hidden="true">*</span></label>
+          <textarea id="f-mensaje" name="mensaje" rows="6" class="field resize-y" required minlength="10" maxlength="3000" aria-describedby="e-mensaje" placeholder="A qué te dedicás, si ya tenés sitio o dominio, y qué te gustaría lograr."></textarea>
+          <p id="e-mensaje" class="mt-2 hidden text-sm text-[#e8a594]" data-error>Contanos un poco más (al menos 10 caracteres).</p>
+        </div>
+
+        <!-- Honeypot anti-spam: invisible para personas, los bots lo completan. -->
+        <div class="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+          <label for="f-sitio">No completar</label>
+          <input id="f-sitio" name="sitio_web" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <!-- Cloudflare Turnstile (se activa en la Etapa 5). -->
+        <div class="sm:col-span-2" data-turnstile></div>
+
+        <div class="sm:col-span-2">
+          <label class="flex cursor-pointer items-start gap-3 text-sm text-soft">
+            <input type="checkbox" name="acepto" required class="mt-0.5 size-5 shrink-0 accent-[var(--color-accent)]" aria-describedby="e-acepto" />
+            <span>Acepto que Kila Estudio use estos datos solo para responder mi consulta, según la <a href="/legales/privacidad" class="link">política de privacidad</a>.</span>
+          </label>
+          <p id="e-acepto" class="mt-2 hidden text-sm text-[#e8a594]" data-error>Necesitamos tu conformidad para responderte.</p>
+        </div>
+
+        <div class="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
+          <button type="submit" class="btn btn-primary sm:min-w-56" data-submit>
+            Enviar consulta <span class="arrow" aria-hidden="true">→</span>
+          </button>
+          <p class="text-xs text-muted"><span class="text-accent" aria-hidden="true">*</span> Campos obligatorios</p>
+        </div>
+
+        <div class="sm:col-span-2" role="status" aria-live="polite" data-status></div>
+      </form>
+
+      <aside aria-label="Otras formas de contacto" class="space-y-10">
+        <div>
+          <p class="eyebrow">Respuesta</p>
+          <p class="mt-3 font-display text-h3 font-bold">En menos de 24 h hábiles.</p>
+        </div>
+        <ul class="divide-y divide-line border-y border-line">
+          {
+            wa && (
+              <li class="py-5">
+                <p class="text-sm text-muted">WhatsApp</p>
+                <a href={wa} target="_blank" rel="noopener noreferrer" class="link mt-1 inline-block text-lg">
+                  Escribinos por WhatsApp
+                </a>
+              </li>
+            )
+          }
+          <li class="py-5">
+            <p class="text-sm text-muted">Consultas generales</p>
+            <a href={`mailto:${site.email.hola}`} class="link mt-1 inline-block text-lg">{site.email.hola}</a>
+          </li>
+          <li class="py-5">
+            <p class="text-sm text-muted">Proyectos y presupuestos</p>
+            <a href={`mailto:${site.email.proyectos}`} class="link mt-1 inline-block text-lg">{site.email.proyectos}</a>
+          </li>
+          <li class="py-5">
+            <p class="text-sm text-muted">Clientes con soporte</p>
+            <a href={`mailto:${site.email.soporte}`} class="link mt-1 inline-block text-lg">{site.email.soporte}</a>
+          </li>
+          <li class="py-5">
+            <p class="text-sm text-muted">Ubicación</p>
+            <p class="mt-1 text-lg">{site.ciudad}, {site.pais}</p>
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+</Page>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#form-contacto');
+
+  if (form) {
+    const status = form.querySelector<HTMLElement>('[data-status]');
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]');
+    const params = new URLSearchParams(location.search);
+
+    // Precarga: plan elegido en /planes y trabajo de referencia ("Quiero algo así").
+    const plan = params.get('plan');
+    const select = form.querySelector<HTMLSelectElement>('#f-plan');
+    if (plan && select && [...select.options].some(o => o.value === plan)) select.value = plan;
+    const ref = params.get('ref');
+    const refs: Record<string, string> = JSON.parse(form.dataset['refs'] ?? '{}');
+    const msg = form.querySelector<HTMLTextAreaElement>('#f-mensaje');
+    if (ref && refs[ref] && msg && !msg.value) msg.value = `Vi el trabajo de ${refs[ref]} y quiero algo así para mi negocio. `;
+
+    const fields = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]')];
+
+    function validate(el: HTMLInputElement | HTMLTextAreaElement): boolean {
+      const ok = el.checkValidity();
+      el.setAttribute('aria-invalid', String(!ok));
+      const errId = el.getAttribute('aria-describedby');
+      if (errId) document.getElementById(errId)?.classList.toggle('hidden', ok);
+      return ok;
+    }
+    fields.forEach(el => el.addEventListener('blur', () => validate(el)));
+    fields.forEach(el => el.addEventListener('input', () => el.getAttribute('aria-invalid') === 'true' && validate(el)));
+
+    function show(type: 'ok' | 'error', text: string) {
+      if (!status) return;
+      status.className = `rounded-md border p-4 text-sm ${type === 'ok' ? 'border-accent/60 bg-accent/10 text-accent-2' : 'border-[#e8a594]/50 bg-[#e8a594]/10 text-[#f0c2b6]'}`;
+      status.textContent = text;
+    }
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const invalid = fields.filter(el => !validate(el));
+      if (invalid.length) {
+        invalid[0]?.focus();
+        return;
+      }
+      if (submit) {
+        submit.disabled = true;
+        submit.textContent = 'Enviando…';
+      }
+      try {
+        const data = Object.fromEntries(new FormData(form).entries());
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...data, pagina: location.pathname }),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        show('ok', '¡Gracias! Recibimos tu consulta y te respondemos en menos de 24 h hábiles. Te enviamos una copia por email.');
+      } catch {
+        show('error', 'No pudimos enviar tu consulta. Probá de nuevo en unos minutos o escribinos a hola@kilaestudio.com.ar.');
+      } finally {
+        if (submit) {
+          submit.disabled = false;
+          submit.textContent = 'Enviar consulta →';
+        }
+      }
+    });
+  }
+</script>

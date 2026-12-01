@@ -32,7 +32,15 @@ const SiteSchema = z.object({
   nav: z.array(z.object({ label: z.string(), href: z.string() })),
   garantias: z.array(z.string()),
   hero: z.object({ antes: z.string(), palabras: z.array(z.string()).min(1), despues: z.string(), subtitulo: z.string() }),
-  proceso: z.array(z.object({ titulo: z.string(), texto: z.string() })),
+  proceso: z.array(
+    z.object({
+      titulo: z.string(),
+      texto: z.string(),
+      hacemos: z.array(z.string()),
+      necesitamos: z.array(z.string()),
+      entregable: z.string(),
+    }),
+  ),
   porQue: z.array(z.object({ titulo: z.string(), texto: z.string() })),
   testimonios: z.object({
     enabled: z.boolean(),
@@ -67,6 +75,14 @@ const PlanesSchema = z.object({
   planes: z.array(PlanSchema).length(3),
   extras: z.array(z.object({ nombre: z.string(), precio: z.number().int().positive() })),
   pagos: z.array(z.string()),
+  comparativa: z.array(
+    z.object({
+      grupo: z.string(),
+      filas: z.array(
+        z.object({ label: z.string(), valores: z.record(z.string(), z.union([z.boolean(), z.string()])) }),
+      ),
+    }),
+  ),
 });
 
 const TrabajoSchema = z.object({

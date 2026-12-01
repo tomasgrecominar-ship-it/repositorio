@@ -1,0 +1,111 @@
+---
+import Page from '@/layouts/Page.astro';
+import PageHero from '@/components/ui/PageHero.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import Faq from '@/components/home/Faq.astro';
+import CtaFinal from '@/components/home/CtaFinal.astro';
+import { site, planes, formatARS } from '@/lib/data';
+
+const entrega = [
+  { t: 'Dominio a tu nombre', d: 'Registrado en nic.ar con tu titularidad. Si algún día querés irte, te lo llevás.' },
+  { t: 'Contenido tuyo', d: 'Textos, imágenes y datos del sitio son de tu propiedad desde el primer día.' },
+  { t: 'Código y accesos', d: 'Con el pago final te entregamos el código del sitio y todos los accesos.' },
+];
+---
+
+<Page title="Proceso" description="Cómo trabajamos en Kila Estudio: brief, diseño, desarrollo, lanzamiento y soporte. Plazos claros y contrato por escrito.">
+  <PageHero
+    eyebrow="Proceso"
+    title="Cómo trabajamos, paso a paso."
+    intro="Un proceso simple y por escrito: sabés qué hacemos en cada etapa, qué necesitamos de vos y qué recibís al final."
+    crumbs={[{ label: 'Proceso' }]}
+  />
+
+  <section aria-label="Etapas del proceso" class="pb-24 md:pb-32">
+    <ol class="container-site border-t border-line">
+      {
+        site.proceso.map((p, i) => (
+          <li class="grid gap-10 border-b border-line py-14 md:py-20 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20" data-reveal>
+            <div>
+              <span class="font-display text-[5rem] leading-none font-extrabold text-transparent [-webkit-text-stroke:1px_var(--color-accent)] md:text-[7rem]" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <h2 class="mt-6 font-display text-h2 font-extrabold">
+                <span class="sr-only">Paso {i + 1}: </span>
+                {p.titulo}
+              </h2>
+              <p class="mt-4 max-w-md text-lead text-soft">{p.texto}</p>
+            </div>
+            <div class="grid gap-8 sm:grid-cols-2">
+              <div>
+                <h3 class="eyebrow text-muted">Qué hacemos</h3>
+                <ul class="mt-4 space-y-3">
+                  {p.hacemos.map(h => (
+                    <li class="flex gap-3 text-soft">
+                      <span class="mt-2.5 size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+                      {h}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3 class="eyebrow text-muted">Qué necesitamos de vos</h3>
+                <ul class="mt-4 space-y-3">
+                  {p.necesitamos.map(h => (
+                    <li class="flex gap-3 text-soft">
+                      <span class="mt-2.5 size-1.5 shrink-0 rounded-full border border-accent" aria-hidden="true" />
+                      {h}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <p class="card flex items-start gap-3 p-5 text-sm sm:col-span-2">
+                <span class="font-semibold text-accent">Resultado:</span>
+                <span class="text-soft">{p.entregable}</span>
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="border-t border-line bg-bg-2/40 py-24 md:py-32">
+    <div class="container-site">
+      <SectionHeading eyebrow="Al terminar" title="Todo queda a tu nombre." intro="No dependés de nosotros para siempre: el sitio es tuyo." />
+      <ul class="mt-14 grid gap-6 md:grid-cols-3">
+        {
+          entrega.map((e, i) => (
+            <li class="card p-8" data-reveal>
+              <span class="index-num">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="mt-6 font-display text-h3 font-bold">{e.t}</h3>
+              <p class="mt-3 text-soft">{e.d}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="py-24 md:py-32">
+    <div class="container-site grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:items-center lg:gap-24">
+      <SectionHeading eyebrow="Después del lanzamiento" title="Mantenimiento opcional, mes a mes." intro="Si querés que nos ocupemos de los cambios y del cuidado del sitio después de la entrega, podés sumar el mantenimiento mensual de tu plan." />
+      <ul class="divide-y divide-line border-y border-line">
+        {
+          planes.planes.map(p => (
+            <li class="flex items-baseline justify-between gap-6 py-5">
+              <span class="text-soft">Plan {p.nombre}</span>
+              <span class="font-display text-xl font-bold whitespace-nowrap">
+                {formatARS(p.mantenimiento)}
+                <span class="text-sm font-normal text-muted">/mes</span>
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <Faq num="" title="Sobre plazos y cambios." solo={['¿Cuánto tarda?', '¿Puedo editar el sitio?', '¿Qué pasa si quiero cambios después?']} />
+  <CtaFinal />
+</Page>

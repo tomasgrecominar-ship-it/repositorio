@@ -1,0 +1,85 @@
+---
+import Page from '@/layouts/Page.astro';
+import PageHero from '@/components/ui/PageHero.astro';
+import PlanCard from '@/components/ui/PlanCard.astro';
+import PlanTable from '@/components/ui/PlanTable.astro';
+import CurrencyToggle from '@/components/ui/CurrencyToggle.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import Faq from '@/components/home/Faq.astro';
+import CtaFinal from '@/components/home/CtaFinal.astro';
+import { planes, formatARS, show } from '@/lib/data';
+
+const tc = planes.usd.tipoCambio;
+---
+
+<Page
+  title="Planes y precios"
+  description="Planes de diseño web a medida con precio final en ARS: Presencia, Profesional y Empresa / E-commerce. Hosting, SSL y dominio a tu nombre."
+>
+  <PageHero
+    eyebrow="Planes y precios"
+    title="Elegí cómo arrancar. Precio final, sin letra chica."
+    intro="Tres planes pensados para cada etapa de tu negocio. Todos incluyen diseño a medida, hosting y SSL del primer año, y el dominio a tu nombre."
+    crumbs={[{ label: 'Planes' }]}
+  >
+    <div class="mt-8"><CurrencyToggle /></div>
+  </PageHero>
+
+  <section aria-label="Planes" class="pb-24">
+    <div class="container-site">
+      <div class="grid gap-6 lg:grid-cols-3 lg:items-stretch lg:gap-0">
+        {planes.planes.map(p => <PlanCard plan={p} headingLevel="h2" />)}
+      </div>
+      <p class="mt-10 text-sm text-muted">
+        {planes.leyendaPrecios} {show(planes.leyendaIva)}
+        {tc && <span class="hidden" data-usd-note> * {planes.usd.nota} Tipo de cambio: {formatARS(tc)}{planes.usd.fecha && ` (${planes.usd.fecha})`}.</span>}
+      </p>
+    </div>
+  </section>
+
+  <section id="comparar" class="border-t border-line bg-bg-2/40 py-24 md:py-32">
+    <div class="container-site">
+      <SectionHeading eyebrow="Comparación" title="Todo lo que incluye cada plan." />
+      <div class="mt-14"><PlanTable /></div>
+    </div>
+  </section>
+
+  <section class="py-24 md:py-32">
+    <div class="container-site grid gap-12 md:grid-cols-2">
+      <div class="card p-8 md:p-10" data-reveal>
+        <p class="eyebrow">Extras</p>
+        <h2 class="mt-3 font-display text-h3 font-bold">Sumá lo que necesites</h2>
+        <ul class="mt-8 divide-y divide-line border-y border-line">
+          {
+            planes.extras.map(e => (
+              <li class="flex items-baseline justify-between gap-6 py-4">
+                <span class="text-soft">{e.nombre}</span>
+                <span class="font-display text-lg font-bold whitespace-nowrap">{formatARS(e.precio)}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="card p-8 md:p-10" data-reveal>
+        <p class="eyebrow">Formas de pago</p>
+        <h2 class="mt-3 font-display text-h3 font-bold">Pagás en dos partes</h2>
+        <ul class="mt-8 space-y-4">
+          {
+            planes.pagos.map(p => (
+              <li class="flex gap-3 text-soft">
+                <svg viewBox="0 0 20 20" class="mt-1 size-4 shrink-0 text-accent" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                {p}
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-8 text-sm text-muted">Antes de empezar te enviamos un presupuesto por escrito con alcance, plazos y forma de pago.</p>
+      </div>
+    </div>
+  </section>
+
+  <Faq num="" title="Dudas sobre pagos y cambios." solo={['¿Cómo se paga?', '¿Facturan?', '¿Qué pasa si quiero cambios después?', '¿El dominio es mío?']} />
+  <CtaFinal />
+</Page>
