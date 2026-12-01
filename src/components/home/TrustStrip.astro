@@ -1,7 +1,8 @@
 ---
 import { site, trabajos } from '@/lib/data';
 
-const clientes = trabajos.filter(t => !t.conceptual).map(t => t.nombre);
+// Solo clientes reales con su nombre real (no demos ni trabajos con nombre ficticio).
+const clientes = trabajos.filter(t => !t.conceptual && !t.marcaFicticia).map(t => t.nombre);
 const iconos = [
   // escudo / candado
   'M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3Zm-2.5 9 1.8 1.8 3.7-3.8',

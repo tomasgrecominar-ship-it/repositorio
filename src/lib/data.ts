@@ -73,6 +73,8 @@ const TrabajoSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
   nombre: z.string(),
   conceptual: z.boolean(),
+  /** Trabajo real que se muestra con un nombre y logo ficticios (por confidencialidad). */
+  marcaFicticia: z.boolean().default(false),
   rubro: z.string(),
   anio: z.string(),
   plan: z.string(),
@@ -82,6 +84,15 @@ const TrabajoSchema = z.object({
   stack: z.array(z.string()),
   url: z.string(),
   imagenes: z.object({ desktop: z.string(), mobile: z.string() }),
+  /** Solo para scripts/capturas.cjs: URL a capturar y reemplazos de marca. No se publica. */
+  captura: z
+    .object({
+      url: z.string(),
+      textos: z.array(z.tuple([z.string(), z.string()])),
+      logos: z.array(z.object({ selector: z.string(), src: z.string() })),
+      ocultar: z.array(z.string()),
+    })
+    .optional(),
 });
 
 const FaqSchema = z.object({

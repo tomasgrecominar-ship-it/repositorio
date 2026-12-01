@@ -1,20 +1,77 @@
 {
   "trabajos": [
     {
-      "slug": "syemed",
-      "nombre": "Syemed",
+      "slug": "nexa-salud",
+      "nombre": "Nexa Salud",
       "conceptual": false,
-      "rubro": "TODO",
-      "anio": "TODO",
+      "marcaFicticia": true,
+      "rubro": "Equipamiento e insumos médicos",
+      "anio": "2026",
       "plan": "TODO",
       "desafio": "TODO",
-      "solucion": "TODO",
+      "solucion": "Tema a medida para WordPress + WooCommerce: catálogo de más de 100 productos, alquiler de equipos domiciliario y hospitalario, cardioprotección, servicio técnico y red de distribuidores, con animaciones suaves al hacer scroll.",
       "resultados": [],
-      "stack": [],
-      "url": "TODO",
+      "stack": [
+        "WordPress",
+        "WooCommerce",
+        "GSAP",
+        "Lenis"
+      ],
+      "url": "",
       "imagenes": {
-        "desktop": "",
-        "mobile": ""
+        "desktop": "nexa-salud-desktop.png",
+        "mobile": "nexa-salud-mobile.png"
+      },
+      "captura": {
+        "url": "https://syemedtesteo.netlify.app/",
+        "textos": [
+          [
+            "Grupo Syemed",
+            "Nexa Salud"
+          ],
+          [
+            "SYEMED",
+            "NEXA SALUD"
+          ],
+          [
+            "Syemed",
+            "Nexa Salud"
+          ],
+          [
+            "syemed.com.ar",
+            "nexasalud.com.ar"
+          ],
+          [
+            "syemed",
+            "nexasalud"
+          ],
+          [
+            "+54 9 11 4161 4570",
+            "+54 9 11 0000-0000"
+          ],
+          [
+            "+54 9 11 2373 0278",
+            "+54 9 11 0000-0000"
+          ]
+        ],
+        "logos": [
+          {
+            "selector": ".brand__logo, .preloader__logo",
+            "src": "src/assets/clientes/nexa-salud-logo.svg"
+          },
+          {
+            "selector": ".footer-brand__logo",
+            "src": "src/assets/clientes/nexa-salud-logo-blanco.svg"
+          }
+        ],
+        "ocultar": [
+          ".brand__mux",
+          ".brand__divider",
+          ".sy-preview-pill",
+          ".sy-preview-toast",
+          "#nl-badge-frame",
+          ".preloader"
+        ]
       }
     },
     {

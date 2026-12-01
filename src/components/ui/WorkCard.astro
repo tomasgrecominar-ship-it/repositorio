@@ -47,9 +47,9 @@ const num = String(index + 1).padStart(2, '0');
         )
       }
       {
-        t.conceptual && (
-          <span class="absolute top-4 left-4 rounded-full border border-accent/60 bg-bg/80 px-3 py-1 text-xs font-medium text-accent backdrop-blur">
-            Proyecto conceptual
+        (t.conceptual || t.marcaFicticia) && (
+          <span class="absolute top-4 right-4 rounded-full border border-accent/60 bg-bg/85 px-3 py-1 text-xs font-medium text-accent backdrop-blur">
+            {t.conceptual ? 'Proyecto conceptual' : 'Nombre ficticio'}
           </span>
         )
       }
