@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="color-scheme" content="dark light">
+<meta name="supported-color-schemes" content="dark light">
+<title>Nueva consulta — {{nombre}}</title>
+<style>
+  body{margin:0;padding:0;background:#0A0A0A}
+  @media (max-width:620px){
+    .px{padding-left:20px!important;padding-right:20px!important}
+    .lbl{display:block!important;width:auto!important;padding-bottom:0!important}
+    .val{display:block!important;padding-top:2px!important}
+    .btn{display:block!important;margin-bottom:10px!important}
+  }
+</style>
+</head>
+<body style="margin:0;padding:0;background:#0A0A0A;">
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#0A0A0A;">{{nombre}} · {{plan}} — {{mensaje_corto}}&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;</div>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#0A0A0A" style="background:#0A0A0A;">
+<tr><td align="center" style="padding:24px 12px;">
+
+  <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;">
+
+    <tr><td class="px" style="padding:4px 32px 20px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td valign="middle"><img src="https://kilaestudio.com.ar/email/kila-monograma-email.png" width="36" height="36" alt="Kila" style="display:block;border:0;width:36px;height:36px;"></td>
+        <td valign="middle" align="right" style="font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:16px;letter-spacing:3px;text-transform:uppercase;color:#C8A96A;">Nueva consulta web</td>
+      </tr></table>
+    </td></tr>
+
+    <tr><td bgcolor="#111111" style="background:#111111;border:1px solid #1F1F1F;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+        <tr><td height="3" bgcolor="#C8A96A" style="background:#C8A96A;font-size:0;line-height:0;">&nbsp;</td></tr>
+
+        <tr><td class="px" style="padding:32px 32px 4px;font-family:Arial,Helvetica,sans-serif;">
+          <h1 style="margin:0 0 6px;font-size:24px;line-height:30px;font-weight:800;color:#F5F5F2;">{{nombre}}</h1>
+          <p style="margin:0;font-size:14px;line-height:22px;color:#8A8A85;">Plan de interés: <span style="color:#E8D9B5;font-weight:700;">{{plan}}</span></p>
+        </td></tr>
+
+        <!-- Datos -->
+        <tr><td class="px" style="padding:20px 32px 0;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:22px;">
+            <tr>
+              <td class="lbl" width="130" valign="top" style="padding:12px 0;border-top:1px solid #1F1F1F;color:#8A8A85;">Email</td>
+              <td class="val" valign="top" style="padding:12px 0;border-top:1px solid #1F1F1F;color:#F5F5F2;"><a href="mailto:{{email}}" style="color:#C8A96A;text-decoration:none;">{{email}}</a></td>
+            </tr>
+            <tr>
+              <td class="lbl" width="130" valign="top" style="padding:12px 0;border-top:1px solid #1F1F1F;color:#8A8A85;">Teléfono</td>
+              <td class="val" valign="top" style="padding:12px 0;border-top:1px solid #1F1F1F;color:#F5F5F2;">{{telefono}}</td>
+            </tr>
+            <tr>
+              <td class="lbl" width="130" valign="top" style="padding:12px 0;border-top:1px solid #1F1F1F;color:#8A8A85;">Negocio</td>
+              <td class="val" valign="top" style="padding:12px 0;border-top:1px solid #1F1F1F;color:#F5F5F2;">{{negocio}}</td>
+            </tr>
+            <tr>
+              <td class="lbl" width="130" valign="top" style="padding:12px 0;border-top:1px solid #1F1F1F;color:#8A8A85;">Mensaje</td>
+              <td class="val" valign="top" style="padding:12px 0;border-top:1px solid #1F1F1F;color:#F5F5F2;">{{mensaje}}</td>
+            </tr>
+            <tr>
+              <td class="lbl" width="130" valign="top" style="padding:12px 0;border-top:1px solid #1F1F1F;color:#8A8A85;">Enviado desde</td>
+              <td class="val" valign="top" style="padding:12px 0;border-top:1px solid #1F1F1F;color:#A8A8A3;">{{pagina}}</td>
+            </tr>
+            <tr>
+              <td class="lbl" width="130" valign="top" style="padding:12px 0;border-top:1px solid #1F1F1F;border-bottom:1px solid #1F1F1F;color:#8A8A85;">Fecha</td>
+              <td class="val" valign="top" style="padding:12px 0;border-top:1px solid #1F1F1F;border-bottom:1px solid #1F1F1F;color:#A8A8A3;">{{fecha}}</td>
+            </tr>
+          </table>
+        </td></tr>
+
+        <!-- Acciones -->
+        <tr><td class="px" style="padding:28px 32px 8px;">
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+            <td class="btn" bgcolor="#C8A96A" style="background:#C8A96A;">
+              <a href="mailto:{{email}}?subject=Tu%20consulta%20en%20Kila%20Estudio" style="display:inline-block;padding:13px 22px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:18px;font-weight:700;color:#0A0A0A;text-decoration:none;">Responder por mail</a>
+            </td>
+            <td width="12" style="font-size:0;">&nbsp;</td>
+            <td class="btn" style="border:1px solid #C8A96A;">
+              <a href="{{telefono_wa_url}}" style="display:inline-block;padding:12px 22px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:18px;font-weight:700;color:#C8A96A;text-decoration:none;">Abrir WhatsApp</a>
+            </td>
+          </tr></table>
+        </td></tr>
+        <tr><td class="px" style="padding:12px 32px 32px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:20px;color:#8A8A85;">
+          Tip: si respondés este mail, la respuesta le llega directo a {{nombre}} (Reply-To). Ya recibió la respuesta automática de "menos de 24 h hábiles".
+        </td></tr>
+      </table>
+    </td></tr>
+
+    <tr><td class="px" style="padding:20px 32px 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;color:#8A8A85;">
+      Aviso automático del formulario de kilaestudio.com.ar · Pasó validación, honeypot y Turnstile.
+    </td></tr>
+
+  </table>
+</td></tr>
+</table>
+</body>
+</html>

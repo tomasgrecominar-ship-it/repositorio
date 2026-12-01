@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Firma de email · Kila Estudio</title>
+<style>
+  :root{--bg:#0A0A0A;--bg2:#111;--line:#1F1F1F;--text:#F5F5F2;--muted:#8A8A85;--accent:#C8A96A;--accent2:#E8D9B5}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;padding:40px 16px 64px}
+  main{max-width:880px;margin:0 auto}
+  .eyebrow{letter-spacing:.32em;text-transform:uppercase;font-size:12px;color:var(--accent);margin:0}
+  h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:.3em 0 .3em;font-weight:800;letter-spacing:-.01em}
+  .lead{color:var(--muted);margin:0 0 32px;max-width:620px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-bottom:28px}
+  label{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  input,select{width:100%;background:var(--bg2);color:var(--text);border:1px solid var(--line);padding:12px 14px;font:inherit}
+  input:focus-visible,select:focus-visible,button:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .preview-wrap{border:1px solid var(--line);margin-bottom:20px}
+  .preview-head{display:flex;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .preview-head button{letter-spacing:normal;text-transform:none}
+  .preview{background:#fff;padding:28px 24px;overflow-x:auto}
+  .preview.dark{background:#1b1b1b}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:28px}
+  button{background:transparent;color:var(--accent);border:1px solid var(--accent);padding:11px 18px;font:inherit;font-size:14px;cursor:pointer;transition:background .2s,color .2s}
+  button.primary,button:hover{background:var(--accent);color:var(--bg)}
+  .status{color:var(--accent2);font-size:14px;min-height:1.6em}
+  details{border:1px solid var(--line);padding:14px 18px;margin-bottom:16px;background:var(--bg2)}
+  summary{cursor:pointer;color:var(--accent)}
+  textarea{width:100%;min-height:180px;margin-top:12px;background:var(--bg);color:#cfcfca;border:1px solid var(--line);padding:12px;font:12px/1.5 ui-monospace,Menlo,monospace}
+  ol{padding-left:20px;margin:8px 0 0}li{margin-bottom:6px}
+  code{color:var(--accent2)}
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Kila Estudio · Email</p>
+  <h1>Generador de firma</h1>
+  <p class="lead">Completá tus datos, revisá la vista previa y tocá <strong>Copiar firma</strong>. Después pegala en Zoho o Gmail (instrucciones abajo). La firma es negra y dorada, y se ve bien tanto en clientes de correo claros como oscuros.</p>
+
+  <form class="grid" id="f" autocomplete="off">
+    <div><label for="nombre">Nombre y apellido</label><input id="nombre" name="nombre" placeholder="Tu nombre"></div>
+    <div><label for="cargo">Cargo</label><input id="cargo" name="cargo" value="Fundador · Diseño y desarrollo web"></div>
+    <div><label for="whatsapp">WhatsApp</label><input id="whatsapp" name="whatsapp" inputmode="tel" placeholder="+54 9 11 0000-0000"></div>
+    <div><label for="email">Casilla</label>
+      <select id="email" name="email">
+        <option>hola@kilaestudio.com.ar</option>
+        <option>proyectos@kilaestudio.com.ar</option>
+        <option>soporte@kilaestudio.com.ar</option>
+      </select>
+    </div>
+  </form>
+
+  <div class="preview-wrap">
+    <div class="preview-head"><span>Vista previa</span><button type="button" id="bg">Ver sobre fondo oscuro</button></div>
+    <div class="preview" id="preview"></div>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="primary" id="copy">Copiar firma</button>
+    <button type="button" id="copyHtml">Copiar código HTML</button>
+    <span class="status" id="status" role="status" aria-live="polite"></span>
+  </div>
+
+  <details>
+    <summary>Cómo pegarla en Zoho Mail</summary>
+    <ol>
+      <li>Entrá a <code>mail.zoho.com</code> → ⚙ Configuración → <strong>Firma</strong> → <strong>Agregar firma</strong>.</li>
+      <li>Pegá con <code>Ctrl/Cmd + V</code> (usando "Copiar firma"). Si se desarma, usá el botón <strong>&lt;/&gt; (Insertar HTML)</strong> del editor y pegá el resultado de "Copiar código HTML".</li>
+      <li>Asignala a la casilla y elegí "Agregar firma en mensajes nuevos y respuestas".</li>
+    </ol>
+  </details>
+  <details>
+    <summary>Cómo pegarla en Gmail / Google Workspace</summary>
+    <ol>
+      <li>Gmail → ⚙ → <strong>Ver todos los ajustes</strong> → General → <strong>Firma</strong> → Crear.</li>
+      <li>Pegá con <code>Ctrl/Cmd + V</code> (usando "Copiar firma").</li>
+      <li>En "Valores predeterminados de firma" elegila para correos nuevos y respuestas → <strong>Guardar cambios</strong> (al pie).</li>
+    </ol>
+  </details>
+  <details>
+    <summary>Ver el código HTML</summary>
+    <textarea id="code" readonly aria-label="Código HTML de la firma"></textarea>
+  </details>
+  <p class="lead" style="font-size:13px">El logo se carga desde <code>https://kilaestudio.com.ar/email/kila-monograma-email.png</code>: en la firma real aparece cuando el sitio esté publicado en ese dominio. En esta vista previa se usa la copia local.</p>
+</main>
+
+<script>
+  const PUBLIC_LOGO = 'https://kilaestudio.com.ar/email/kila-monograma-email.png';
+  const LOCAL_LOGO = '../public/email/kila-monograma-email.png';
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  function firma(d, logo) {
+    const F = "font-family:Arial,Helvetica,sans-serif;";
+    const digits = d.whatsapp.replace(/\D/g, '');
+    const wa = digits ? `<tr><td style="${F}font-size:13px;line-height:20px;padding:0;"><span style="color:#8A8A85;">WhatsApp&nbsp;</span><a href="https://wa.me/${digits}" style="color:#F5F5F2;text-decoration:none;">${esc(d.whatsapp)}</a></td></tr>` : '';
+    return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" bgcolor="#0A0A0A" style="background:#0A0A0A;border-collapse:collapse;max-width:480px;">
+<tr><td height="2" colspan="3" bgcolor="#C8A96A" style="background:#C8A96A;font-size:0;line-height:0;height:2px;">&nbsp;</td></tr>
+<tr>
+<td valign="middle" style="padding:20px 18px 20px 20px;"><a href="https://kilaestudio.com.ar" style="text-decoration:none;"><img src="${logo}" width="64" height="64" alt="Kila Estudio" style="display:block;border:0;width:64px;height:64px;"></a></td>
+<td width="1" bgcolor="#3A3326" style="background:#3A3326;width:1px;font-size:0;">&nbsp;</td>
+<td valign="middle" style="padding:18px 22px 18px 18px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0">
+<tr><td style="${F}font-size:17px;line-height:22px;font-weight:800;color:#F5F5F2;padding:0;">${esc(d.nombre || 'Tu nombre')}</td></tr>
+<tr><td style="${F}font-size:10px;line-height:16px;letter-spacing:2px;text-transform:uppercase;color:#C8A96A;padding:2px 0 10px;">${esc(d.cargo)}</td></tr>
+${wa}
+<tr><td style="${F}font-size:13px;line-height:20px;padding:0;"><a href="mailto:${esc(d.email)}" style="color:#F5F5F2;text-decoration:none;">${esc(d.email)}</a></td></tr>
+<tr><td style="${F}font-size:13px;line-height:20px;padding:0;"><a href="https://kilaestudio.com.ar" style="color:#C8A96A;text-decoration:none;font-weight:700;">kilaestudio.com.ar</a><span style="color:#8A8A85;">&nbsp;·&nbsp;Buenos Aires</span></td></tr>
+</table>
+</td>
+</tr>
+</table>`;
+  }
+
+  const data = () => ({ nombre: $('nombre').value.trim(), cargo: $('cargo').value.trim(), whatsapp: $('whatsapp').value.trim(), email: $('email').value });
+  function render() {
+    const d = data();
+    $('preview').innerHTML = firma(d, LOCAL_LOGO);
+    $('code').value = firma(d, PUBLIC_LOGO);
+  }
+  $('f').addEventListener('input', render);
+  $('bg').addEventListener('click', () => {
+    const dark = $('preview').classList.toggle('dark');
+    $('bg').textContent = dark ? 'Ver sobre fondo claro' : 'Ver sobre fondo oscuro';
+  });
+
+  function say(msg) { $('status').textContent = msg; setTimeout(() => ($('status').textContent = ''), 3500); }
+
+  $('copy').addEventListener('click', async () => {
+    const html = firma(data(), PUBLIC_LOGO);
+    try {
+      await navigator.clipboard.write([new ClipboardItem({
+        'text/html': new Blob([html], { type: 'text/html' }),
+        'text/plain': new Blob([$('preview').innerText], { type: 'text/plain' }),
+      })]);
+      say('Firma copiada. Pegala en Zoho o Gmail.');
+    } catch {
+      // Respaldo para navegadores sin ClipboardItem: copia la vista previa seleccionándola.
+      const tmp = document.createElement('div');
+      tmp.innerHTML = html; tmp.style.position = 'fixed'; tmp.style.left = '-9999px';
+      document.body.appendChild(tmp);
+      const range = document.createRange(); range.selectNodeContents(tmp);
+      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(range);
+      const ok = document.execCommand('copy');
+      sel.removeAllRanges(); tmp.remove();
+      say(ok ? 'Firma copiada. Pegala en Zoho o Gmail.' : 'No se pudo copiar: usá "Copiar código HTML".');
+    }
+  });
+  $('copyHtml').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('code').value); say('Código HTML copiado.'); }
+    catch { $('code').closest('details').open = true; $('code').select(); say('Seleccioné el código: copialo con Ctrl/Cmd + C.'); }
+  });
+
+  render();
+</script>
+</body>
+</html>

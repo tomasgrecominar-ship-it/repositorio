@@ -1,0 +1,18 @@
+Gracias, {{nombre}}.
+
+Recibimos tu consulta. Te respondemos en menos de 24 h hábiles.
+
+Vamos a leer con atención lo que nos contaste y te escribimos con los próximos pasos y, si corresponde, un presupuesto a medida.
+
+LO QUE NOS ENVIASTE
+Plan de interés: {{plan}}
+Mensaje:
+{{mensaje}}
+
+Mientras tanto, mirá nuestros trabajos: https://kilaestudio.com.ar/trabajos
+¿Es urgente? Escribinos por WhatsApp: {{whatsapp_url}}
+
+— Kila Estudio
+hola@kilaestudio.com.ar · https://kilaestudio.com.ar · Buenos Aires, Argentina
+
+Recibiste este mail porque completaste el formulario de contacto de kilaestudio.com.ar. Usamos tus datos solo para responder tu consulta, según la Ley 25.326. Política de privacidad: https://kilaestudio.com.ar/legales/privacidad

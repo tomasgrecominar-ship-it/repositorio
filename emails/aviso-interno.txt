@@ -1,0 +1,15 @@
+NUEVA CONSULTA WEB — kilaestudio.com.ar
+
+Nombre:        {{nombre}}
+Plan:          {{plan}}
+Email:         {{email}}
+Teléfono:      {{telefono}}
+Negocio:       {{negocio}}
+Enviado desde: {{pagina}}
+Fecha:         {{fecha}}
+
+Mensaje:
+{{mensaje}}
+
+Responder: respondé este mail (Reply-To = {{email}})
+WhatsApp:  {{telefono_wa_url}}

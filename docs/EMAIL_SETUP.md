@@ -249,8 +249,12 @@ y tocá **Copiar firma**. Después:
 
 ## Plantillas de los mails del formulario
 
-- [`emails/autorespuesta.html`](../emails/autorespuesta.html) — al cliente.
-- [`emails/aviso-interno.html`](../emails/aviso-interno.html) — a `proyectos@`.
+- [`emails/autorespuesta.html`](../emails/autorespuesta.html) (+ `.txt`) — al cliente.
+- [`emails/aviso-interno.html`](../emails/aviso-interno.html) (+ `.txt`) — a `proyectos@`.
 
 Usan variables `{{nombre}}`, `{{email}}`, etc. que completa la función del formulario
 (Etapa 5), siempre **escapando el HTML** de lo que escribe el usuario.
+La lista completa de variables y reglas está en [`emails/README.md`](../emails/README.md).
+
+Las imágenes de los mails y la firma están en `public/email/` y se regeneran desde el logo con
+`node scripts/exportar-png-email.cjs`.
