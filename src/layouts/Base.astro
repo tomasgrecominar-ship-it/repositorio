@@ -31,8 +31,7 @@ const ogImage = new URL(image, Astro.site).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {noindex ? <meta name="robots" content="noindex, nofollow" /> : <link rel="canonical" href={canonical} />}
 
     <link rel="preload" href={bricolage} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={inter} as="font" type="font/woff2" crossorigin />

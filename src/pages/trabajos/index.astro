@@ -13,7 +13,7 @@ const layout = [
 ];
 ---
 
-<Page title="Trabajos" description="Sitios web diseñados y desarrollados por Kila Estudio: casos reales y proyectos conceptuales.">
+<Page title="Trabajos y casos de estudio" description="Sitios web diseñados y desarrollados por Kila Estudio: casos reales y proyectos conceptuales.">
   <PageHero
     eyebrow="Trabajos"
     title="Sitios diseñados desde cero, uno por uno."
@@ -24,10 +24,10 @@ const layout = [
     <div class="container-site grid gap-x-10 gap-y-16 md:grid-cols-12 md:gap-y-20">
       {trabajos.map((t, i) => <WorkCard headingLevel="h2" trabajo={t} index={i} ratio={layout[i % 4]!.ratio} class={`${layout[i % 4]!.col} ${layout[i % 4]!.offset}`} />)}
     </div>
-    <p class="container-site mt-20 max-w-3xl text-sm text-muted">
-      <span class="text-soft">Proyecto conceptual:</span> marca y contenidos ficticios, creados para mostrar un estilo o un tipo de sitio.
-      <span class="text-soft">Nombre ficticio:</span> sitio real que mostramos con otro nombre y logo por confidencialidad con el cliente.
-    </p>
+    <div class="container-site mt-20 max-w-3xl space-y-2 text-sm text-muted">
+      <p><span class="text-soft">Proyecto conceptual:</span> marca y contenidos ficticios, creados para mostrar un estilo o un tipo de sitio.</p>
+      <p><span class="text-soft">Nombre ficticio:</span> sitio real que mostramos con otro nombre y logo por confidencialidad con el cliente.</p>
+    </div>
   </section>
   <CtaFinal />
 </Page>

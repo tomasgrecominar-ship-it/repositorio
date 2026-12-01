@@ -14,7 +14,6 @@ interface Props {
   bodyClass?: string;
 }
 const { title, description, slug, htmlClass = '', bodyClass = '' } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
 <!doctype html>
@@ -24,7 +23,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} · Demo de Kila Estudio</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
     <!-- Proyecto conceptual: no se indexa para no confundir con un negocio real. -->
     <meta name="robots" content="noindex, follow" />
     <link rel="icon" href="/brand/kila-favicon.svg" type="image/svg+xml" />
@@ -38,8 +36,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
           <span class="text-[#B9B9B4]"> · Marca, productos y precios ficticios. Diseñado por Kila Estudio.</span>
         </p>
         <p class="flex gap-5">
-          <a href={`/trabajos/${slug}`} class="underline decoration-[#C8A96A] underline-offset-4 hover:text-[#E8D9B5]">Ver el caso</a>
-          <a href="/" class="underline decoration-[#C8A96A] underline-offset-4 hover:text-[#E8D9B5]">Volver a Kila</a>
+          <a href={`/trabajos/${slug}`} class="inline-block py-1 underline decoration-[#C8A96A] underline-offset-4 hover:text-[#E8D9B5]">Ver el caso</a>
+          <a href="/" class="inline-block py-1 underline decoration-[#C8A96A] underline-offset-4 hover:text-[#E8D9B5]">Volver a Kila</a>
         </p>
       </div>
     </div>

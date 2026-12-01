@@ -200,6 +200,10 @@
   .link:hover {
     color: var(--color-accent-2);
   }
+  /* Links sueltos (fuera de un párrafo): área táctil de al menos 24 px (WCAG 2.2). */
+  .link.inline-block {
+    padding-block: 0.125rem;
+  }
 
   /* Card */
   .card {

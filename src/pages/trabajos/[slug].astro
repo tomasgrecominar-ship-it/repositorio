@@ -40,7 +40,7 @@ const cta = whatsappUrl(mensaje) ?? `/contacto?ref=${t.slug}`;
 const ctaExterno = cta.startsWith('http');
 ---
 
-<Page title={`${t.nombre} — Caso`} description={`${t.nombre}${show(t.rubro) ? `: ${t.rubro}` : ''}. Sitio web diseñado y desarrollado por Kila Estudio.`}>
+<Page title={`${t.nombre} — Caso`} description={`${t.nombre}${show(t.rubro) ? ` (${t.rubro})` : ''}: caso de estudio de un sitio web diseñado y desarrollado a medida por Kila Estudio en Argentina.`}>
   <PageHero
     eyebrow={[show(t.rubro), show(t.anio)].filter(Boolean).join(' · ') || 'Caso'}
     title={t.nombre}
@@ -68,8 +68,8 @@ const ctaExterno = cta.startsWith('http');
             desktop ? (
               <Picture src={desktop} alt={`Captura del sitio de ${t.nombre} en computadora`} formats={['avif', 'webp']} widths={[800, 1280, 1920]} sizes="(min-width: 1024px) 64rem, 92vw" class="absolute inset-0 size-full object-cover object-top" loading="eager" />
             ) : (
-              <div class="absolute inset-0 grid place-items-center bg-[radial-gradient(80%_70%_at_30%_20%,#231e15,#0f0f0f_70%)]">
-                <span class="font-display text-[clamp(2.5rem,8vw,6rem)] font-extrabold text-gold-gradient">{t.nombre}</span>
+              <div class="@container absolute inset-0 grid place-items-center bg-[radial-gradient(80%_70%_at_30%_20%,#231e15,#0f0f0f_70%)]">
+                <span class="px-6 text-center font-display text-[clamp(1.5rem,10cqw,6rem)] leading-none font-extrabold text-gold-gradient">{t.nombre}</span>
               </div>
             )
           }

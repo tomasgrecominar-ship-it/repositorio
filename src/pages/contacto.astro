@@ -10,7 +10,7 @@ const opcionesPlan = [...planes.planes.map(p => ({ id: p.id, nombre: p.nombre })
 const refs = Object.fromEntries(trabajos.map(t => [t.slug, t.nombre]));
 ---
 
-<Page title="Contacto" description="Pedí tu presupuesto de sitio web a medida. Te respondemos en menos de 24 h hábiles.">
+<Page title="Contacto y presupuesto" description="Pedí el presupuesto de tu sitio web a medida. Contanos sobre tu negocio y te respondemos en menos de 24 h hábiles.">
   <PageHero
     eyebrow="Contacto"
     title="Contanos sobre tu negocio."
@@ -69,7 +69,7 @@ const refs = Object.fromEntries(trabajos.map(t => [t.slug, t.nombre]));
 
         <div class="sm:col-span-2">
           <label class="flex cursor-pointer items-start gap-3 text-sm text-soft">
-            <input type="checkbox" name="acepto" required class="mt-0.5 size-5 shrink-0 accent-[var(--color-accent)]" aria-describedby="e-acepto" />
+            <input type="checkbox" name="acepto" required class="mt-0 size-6 shrink-0 accent-[var(--color-accent)]" aria-describedby="e-acepto" />
             <span>Acepto que Kila Estudio use estos datos solo para responder mi consulta, según la <a href="/legales/privacidad" class="link">política de privacidad</a>.</span>
           </label>
           <p id="e-acepto" class="mt-2 hidden text-sm text-[#e8a594]" data-error>Necesitamos tu conformidad para responderte.</p>

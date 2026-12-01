@@ -26,7 +26,7 @@ const trail: Crumb[] = [{ label: 'Inicio', href: '/' }, ...crumbs];
             <li class="flex items-center gap-2">
               {i > 0 && <span aria-hidden="true">/</span>}
               {c.href && i < trail.length - 1 ? (
-                <a href={c.href} class="transition-colors hover:text-accent">
+                <a href={c.href} class="inline-block py-1 transition-colors hover:text-accent">
                   {c.label}
                 </a>
               ) : (
