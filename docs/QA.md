@@ -24,7 +24,20 @@ Rendimiento · Accesibilidad · Buenas prácticas · SEO
 
 | Página | Rend. | Acces. | Buenas prác. | SEO | LCP | CLS |
 |---|---|---|---|---|---|---|
-
+| `/` | 100 | 100 | 100 | 100 | 1.5 s | 0 |
+| `/planes` | 100 | 100 | 100 | 100 | 1.4 s | 0 |
+| `/trabajos` | 100 | 100 | 100 | 100 | 1.2 s | 0 |
+| `/trabajos/nexa-salud` | 98 | 100 | 100 | 100 | 2.3 s | 0 |
+| `/trabajos/neumaticos-ader` | 100 | 100 | 100 | 100 | 1.3 s | 0 |
+| `/trabajos/barro-cocido` | 99 | 100 | 100 | 100 | 2.2 s | 0 |
+| `/trabajos/casa-alba` | 98 | 100 | 100 | 100 | 2.2 s | 0 |
+| `/proceso` | 100 | 100 | 100 | 100 | 1.2 s | 0 |
+| `/contacto` | 100 | 100 | 100 | 100 | 1.2 s | 0 |
+| `/legales/terminos` | 100 | 100 | 100 | 100 | 1.2 s | 0 |
+| `/legales/privacidad` | 100 | 100 | 100 | 100 | 1.2 s | 0 |
+| `/legales/arrepentimiento` | 100 | 100 | 100 | 100 | 1.2 s | 0 |
+| `/demos/barro-cocido` | 100 | 100 | 100 | 63 | 1.4 s | 0.001 |
+| `/demos/casa-alba` | 100 | 100 | 100 | 63 | 1.4 s | 0.001 |
 
 Las demos tienen SEO más bajo a propósito: llevan `noindex` para que no aparezcan en Google como negocios reales.
 
