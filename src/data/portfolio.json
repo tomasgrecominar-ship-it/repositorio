@@ -120,7 +120,7 @@
       "anio": "2026",
       "plan": "Profesional",
       "desafio": "Mostrar que una inmobiliaria chica puede transmitir el mismo nivel de confianza y cuidado que una marca grande, con una estética propia y muy distinta a la de Kila.",
-      "solucion": "Sitio demo con paleta clara de piedra y verde oliva, propiedades destacadas con filtro, servicios, nosotros y contacto.",
+      "solucion": "Sitio demo con paleta clara de piedra y verde oliva, tipografía serif, buscador y propiedades destacadas con filtros por operación y tipo, servicios, nosotros y contacto. Ilustraciones propias de fachadas en lugar de fotos de stock.",
       "resultados": [],
       "stack": [
         "Astro",
@@ -128,8 +128,8 @@
       ],
       "url": "/demos/casa-alba",
       "imagenes": {
-        "desktop": "",
-        "mobile": ""
+        "desktop": "casa-alba-desktop.png",
+        "mobile": "casa-alba-mobile.png"
       }
     }
   ]

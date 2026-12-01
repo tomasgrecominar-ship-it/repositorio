@@ -1,0 +1,357 @@
+---
+/**
+ * DEMO — "Casa Alba", inmobiliaria boutique.
+ * Proyecto conceptual de Kila Estudio: marca, propiedades, precios, datos y textos ficticios.
+ * Estilo claro (piedra y verde oliva) para mostrar versatilidad frente al negro de Kila.
+ */
+import DemoLayout from '@/layouts/DemoLayout.astro';
+import Fachada, { type Tipo } from '@/components/demos/alba/Fachada.astro';
+import '@fontsource-variable/cormorant-garamond/wght.css';
+import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+import '@fontsource-variable/manrope/wght.css';
+
+interface Propiedad {
+  id: string;
+  titulo: string;
+  operacion: 'venta' | 'alquiler';
+  tipo: 'casa' | 'depto' | 'ph';
+  barrio: string;
+  precio: string;
+  m2: number;
+  amb: number;
+  dorm: number;
+  banos: number;
+  ilustracion: Tipo;
+  muro?: string;
+  destacado?: string;
+}
+
+const propiedades: Propiedad[] = [
+  { id: 'a1', titulo: 'Casa con jardín y galería', operacion: 'venta', tipo: 'casa', barrio: 'San Isidro', precio: 'USD 385.000', m2: 240, amb: 5, dorm: 3, banos: 3, ilustracion: 'casa', destacado: 'Exclusiva' },
+  { id: 'a2', titulo: 'Departamento luminoso con balcón', operacion: 'venta', tipo: 'depto', barrio: 'Belgrano', precio: 'USD 168.000', m2: 78, amb: 3, dorm: 2, banos: 1, ilustracion: 'depto' },
+  { id: 'a3', titulo: 'PH reciclado con terraza propia', operacion: 'venta', tipo: 'ph', barrio: 'Palermo', precio: 'USD 215.000', m2: 112, amb: 4, dorm: 2, banos: 2, ilustracion: 'ph', muro: '#EDE3D3', destacado: 'Nuevo' },
+  { id: 'a4', titulo: 'Loft de doble altura', operacion: 'alquiler', tipo: 'depto', barrio: 'Colegiales', precio: '$ 950.000 / mes', m2: 64, amb: 2, dorm: 1, banos: 1, ilustracion: 'loft', muro: '#E4D8C6' },
+  { id: 'a5', titulo: 'Casa en una planta con pileta', operacion: 'alquiler', tipo: 'casa', barrio: 'Vicente López', precio: '$ 2.400.000 / mes', m2: 190, amb: 5, dorm: 3, banos: 2, ilustracion: 'quinta' },
+  { id: 'a6', titulo: 'PH de pasillo, entrada independiente', operacion: 'alquiler', tipo: 'ph', barrio: 'Núñez', precio: '$ 1.150.000 / mes', m2: 85, amb: 3, dorm: 2, banos: 1, ilustracion: 'ph', muro: '#F1E9DB' },
+];
+
+const tipos = [
+  { id: 'todos', label: 'Todos' },
+  { id: 'casa', label: 'Casas' },
+  { id: 'depto', label: 'Departamentos' },
+  { id: 'ph', label: 'PH' },
+];
+
+const servicios = [
+  { t: 'Venta', d: 'Tasamos, fotografiamos y publicamos tu propiedad, y te acompañamos hasta la escritura.', i: 'M4 11l8-6 8 6v9H4zM9 20v-5h6v5' },
+  { t: 'Alquiler', d: 'Buscamos inquilinos con garantías verificadas y armamos un contrato claro para las dos partes.', i: 'M7 14a4 4 0 1 1 3.9-5H21v3h-2v2h-3v-2h-5.1A4 4 0 0 1 7 14Z' },
+  { t: 'Tasación', d: 'Una visita y un informe por escrito con el valor de mercado de tu propiedad, basado en operaciones reales.', i: 'M4 20h16M6 16l4-5 3 3 5-7' },
+  { t: 'Administración', d: 'Cobro de alquileres, expensas y mantenimiento, con un resumen mensual para que no te ocupes de nada.', i: 'M5 4h14v16H5zM8 8h8M8 12h8M8 16h5' },
+];
+---
+
+<DemoLayout
+  title="Casa Alba — Inmobiliaria boutique"
+  description="Inmobiliaria boutique: propiedades seleccionadas en venta y alquiler. Proyecto conceptual de Kila Estudio."
+  slug="casa-alba"
+  htmlClass="bg-[#EDE8DF]"
+  bodyClass="alba bg-[#EDE8DF] text-[#23261F] antialiased"
+>
+  <!-- Header -->
+  <header class="sticky top-0 z-40 border-b border-[#23261F]/10 bg-[#EDE8DF]/90 backdrop-blur">
+    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 md:h-20 md:px-8">
+      <a href="#inicio" class="flex items-center gap-3">
+        <svg viewBox="0 0 32 32" class="size-8 text-[#5B6238]" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M6 28V14a10 10 0 0 1 20 0v14"></path><path d="M11 28V16a5 5 0 0 1 10 0v12"></path><path d="M3 28h26"></path>
+        </svg>
+        <span class="leading-none">
+          <span class="font-alba-serif block text-2xl font-semibold tracking-wide">Casa Alba</span>
+          <span class="mt-0.5 block text-[0.625rem] font-medium tracking-[0.32em] text-[#5E6153] uppercase">Inmobiliaria</span>
+        </span>
+      </a>
+      <nav aria-label="Principal" class="hidden md:block">
+        <ul class="flex gap-8 text-sm font-medium">
+          <li><a href="#propiedades" class="hover:text-[#5B6238]">Propiedades</a></li>
+          <li><a href="#servicios" class="hover:text-[#5B6238]">Servicios</a></li>
+          <li><a href="#nosotros" class="hover:text-[#5B6238]">Nosotros</a></li>
+          <li><a href="#contacto" class="hover:text-[#5B6238]">Contacto</a></li>
+        </ul>
+      </nav>
+      <a href="#contacto" class="rounded-full bg-[#5B6238] px-5 py-2.5 text-sm font-semibold text-[#F7F4EE] transition-colors hover:bg-[#23261F]">Tasá tu propiedad</a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- Hero -->
+    <section class="mx-auto grid max-w-7xl items-end gap-12 px-4 pt-12 pb-16 md:grid-cols-[1.1fr_1fr] md:px-8 md:pt-20 md:pb-24">
+      <div class="md:pb-8">
+        <p class="text-xs font-semibold tracking-[0.3em] text-[#5B6238] uppercase">Zona norte · Buenos Aires</p>
+        <h1 class="font-alba-serif mt-5 text-[clamp(2.8rem,1.6rem+4.6vw,5.6rem)] leading-[0.98] font-medium">
+          Encontrá una casa que se sienta <em class="text-[#5B6238]">tuya.</em>
+        </h1>
+        <p class="mt-6 max-w-md text-lg leading-relaxed text-[#4A4D42]">
+          Somos una inmobiliaria chica a propósito: pocas propiedades, elegidas una por una, y una persona que te acompaña de principio a fin.
+        </p>
+
+        <!-- Buscador -->
+        <form class="mt-10 grid gap-2 rounded-2xl bg-[#F7F4EE] p-2 shadow-[0_20px_50px_-25px_rgb(35_38_31/0.35)] ring-1 ring-[#23261F]/10 sm:grid-cols-[1fr_1fr_auto]" data-search aria-label="Buscar propiedades">
+          <label class="sr-only" for="s-op">Operación</label>
+          <select id="s-op" name="operacion" class="min-h-12 rounded-xl bg-transparent px-4 text-sm font-medium focus-visible:outline-2 focus-visible:outline-[#5B6238]">
+            <option value="todas">Comprar o alquilar</option>
+            <option value="venta">Comprar</option>
+            <option value="alquiler">Alquilar</option>
+          </select>
+          <label class="sr-only" for="s-tipo">Tipo de propiedad</label>
+          <select id="s-tipo" name="tipo" class="min-h-12 rounded-xl bg-transparent px-4 text-sm font-medium focus-visible:outline-2 focus-visible:outline-[#5B6238] sm:border-l sm:border-[#23261F]/10">
+            {tipos.map(t => <option value={t.id}>{t.id === 'todos' ? 'Todos los tipos' : t.label}</option>)}
+          </select>
+          <button class="min-h-12 rounded-xl bg-[#23261F] px-6 text-sm font-semibold text-[#F7F4EE] hover:bg-[#5B6238]">Buscar</button>
+        </form>
+      </div>
+
+      <div class="relative mx-auto aspect-[4/5] w-full max-w-md md:max-w-none">
+        <div class="absolute inset-0 overflow-hidden rounded-t-full ring-1 ring-[#23261F]/10">
+          <Fachada tipo="casa" class="size-full" />
+        </div>
+        <div class="absolute right-4 -bottom-5 rounded-2xl bg-[#F7F4EE] p-5 shadow-[0_20px_40px_-20px_rgb(35_38_31/0.4)] ring-1 ring-[#23261F]/10 md:-right-6">
+          <p class="text-xs font-semibold tracking-[0.2em] text-[#5E6153] uppercase">Destacada</p>
+          <p class="font-alba-serif mt-1 text-xl font-semibold">Casa con jardín</p>
+          <p class="text-sm text-[#4A4D42]">San Isidro · USD 385.000</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Franja de confianza -->
+    <section aria-label="Por qué Casa Alba" class="border-y border-[#23261F]/10 bg-[#F7F4EE]">
+      <ul class="mx-auto grid max-w-7xl gap-6 px-4 py-8 text-sm sm:grid-cols-3 md:px-8">
+        <li><span class="font-alba-serif text-2xl font-semibold text-[#5B6238]">48 h</span><span class="block text-[#4A4D42]">para tu tasación por escrito</span></li>
+        <li><span class="font-alba-serif text-2xl font-semibold text-[#5B6238]">1 asesor</span><span class="block text-[#4A4D42]">que te acompaña de principio a fin</span></li>
+        <li><span class="font-alba-serif text-2xl font-semibold text-[#5B6238]">Fotos y video</span><span class="block text-[#4A4D42]">profesionales en cada publicación</span></li>
+      </ul>
+    </section>
+
+    <!-- Propiedades -->
+    <section id="propiedades" class="mx-auto max-w-7xl scroll-mt-24 px-4 py-20 md:px-8 md:py-28">
+      <div class="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+        <div>
+          <p class="text-xs font-semibold tracking-[0.3em] text-[#5B6238] uppercase">Propiedades destacadas</p>
+          <h2 class="font-alba-serif mt-3 text-[clamp(2.2rem,1.6rem+2.4vw,3.6rem)] leading-tight font-medium">Elegidas una por una</h2>
+        </div>
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div class="inline-flex rounded-full bg-[#F7F4EE] p-1 ring-1 ring-[#23261F]/10" role="group" aria-label="Operación">
+            {
+              [
+                ['todas', 'Todas'],
+                ['venta', 'Venta'],
+                ['alquiler', 'Alquiler'],
+              ].map(([id, label], i) => (
+                <button type="button" data-op={id} aria-pressed={i === 0 ? 'true' : 'false'} class="rounded-full px-4 py-2 text-sm font-semibold text-[#4A4D42] transition-colors aria-pressed:bg-[#5B6238] aria-pressed:text-[#F7F4EE]">
+                  {label}
+                </button>
+              ))
+            }
+          </div>
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Tipo de propiedad">
+            {
+              tipos.map((t, i) => (
+                <button type="button" data-tipo={t.id} aria-pressed={i === 0 ? 'true' : 'false'} class="rounded-full border border-[#23261F]/20 px-4 py-2 text-sm font-medium transition-colors hover:border-[#23261F] aria-pressed:border-[#23261F] aria-pressed:bg-[#23261F] aria-pressed:text-[#F7F4EE]">
+                  {t.label}
+                </button>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+
+      <p class="mt-8 text-sm text-[#5E6153]" aria-live="polite" data-count>{propiedades.length} propiedades</p>
+
+      <ul class="mt-6 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          propiedades.map(p => (
+            <li data-prop data-op={p.operacion} data-tipo={p.tipo}>
+              <article aria-labelledby={`prop-${p.id}`} class="group">
+                <div class="relative aspect-[4/3] overflow-hidden rounded-2xl ring-1 ring-[#23261F]/10">
+                  <Fachada tipo={p.ilustracion} {...(p.muro ? { muro: p.muro } : {})} class="size-full transition-transform duration-700 group-hover:scale-[1.03]" />
+                  <span class="absolute top-3 left-3 rounded-full bg-[#F7F4EE] px-3 py-1 text-xs font-semibold capitalize">{p.operacion}</span>
+                  {p.destacado && <span class="absolute top-3 right-3 rounded-full bg-[#5B6238] px-3 py-1 text-xs font-semibold text-[#F7F4EE]">{p.destacado}</span>}
+                </div>
+                <div class="mt-5">
+                  <p class="text-xs font-semibold tracking-[0.2em] text-[#5E6153] uppercase">{p.barrio}</p>
+                  <h3 id={`prop-${p.id}`} class="font-alba-serif mt-1.5 text-2xl leading-snug font-semibold">{p.titulo}</h3>
+                  <p class="mt-2 text-lg font-bold">{p.precio}</p>
+                  <ul class="mt-4 flex flex-wrap gap-x-5 gap-y-1 border-t border-[#23261F]/10 pt-4 text-sm text-[#4A4D42]">
+                    <li>{p.m2} m²</li>
+                    <li>{p.amb} amb.</li>
+                    <li>{p.dorm} dorm.</li>
+                    <li>{p.banos} {p.banos === 1 ? 'baño' : 'baños'}</li>
+                  </ul>
+                  <button type="button" class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#5B6238] underline decoration-[#5B6238]/40 underline-offset-4 hover:decoration-[#5B6238]" data-consultar={p.titulo}>
+                    Consultar por esta propiedad <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </article>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-12 hidden rounded-2xl bg-[#F7F4EE] p-8 text-center text-[#4A4D42] ring-1 ring-[#23261F]/10" data-empty>
+        No hay propiedades con esos filtros por ahora. <a href="#contacto" class="font-semibold text-[#5B6238] underline underline-offset-4">Contanos qué buscás</a> y te avisamos.
+      </p>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios" class="scroll-mt-20 bg-[#F7F4EE] py-20 md:py-28">
+      <div class="mx-auto max-w-7xl px-4 md:px-8">
+        <p class="text-xs font-semibold tracking-[0.3em] text-[#5B6238] uppercase">Servicios</p>
+        <h2 class="font-alba-serif mt-3 max-w-2xl text-[clamp(2.2rem,1.6rem+2.4vw,3.6rem)] leading-tight font-medium">Todo lo que necesitás para vender, alquilar o invertir.</h2>
+        <ul class="mt-14 grid gap-px overflow-hidden rounded-2xl bg-[#23261F]/10 ring-1 ring-[#23261F]/10 sm:grid-cols-2 lg:grid-cols-4">
+          {
+            servicios.map(s => (
+              <li class="bg-[#F7F4EE] p-8">
+                <svg viewBox="0 0 24 24" class="size-8 text-[#5B6238]" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true">
+                  <path d={s.i} />
+                </svg>
+                <h3 class="font-alba-serif mt-8 text-2xl font-semibold">{s.t}</h3>
+                <p class="mt-3 text-[#4A4D42]">{s.d}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- Nosotros -->
+    <section id="nosotros" class="mx-auto grid max-w-7xl scroll-mt-20 items-center gap-14 px-4 py-20 md:grid-cols-2 md:px-8 md:py-28">
+      <div class="relative aspect-square">
+        <div class="absolute inset-0 overflow-hidden rounded-[45%_45%_1.5rem_1.5rem] ring-1 ring-[#23261F]/10">
+          <Fachada tipo="ph" muro="#EDE3D3" class="size-full" />
+        </div>
+      </div>
+      <div>
+        <p class="text-xs font-semibold tracking-[0.3em] text-[#5B6238] uppercase">Nosotros</p>
+        <h2 class="font-alba-serif mt-3 text-[clamp(2.2rem,1.6rem+2.4vw,3.6rem)] leading-tight font-medium">Una inmobiliaria con nombre y apellido.</h2>
+        <p class="mt-6 text-lg leading-relaxed text-[#4A4D42]">
+          Casa Alba nació de una idea simple: comprar o alquilar una casa es una de las decisiones más importantes de la vida, y merece tiempo, honestidad y alguien que conteste el teléfono.
+        </p>
+        <blockquote class="font-alba-serif mt-8 border-l-2 border-[#5B6238] pl-6 text-2xl leading-snug italic">
+          “Preferimos tener pocas propiedades y conocerlas de memoria.”
+        </blockquote>
+        <p class="mt-8 text-sm text-[#5E6153]">Corredora inmobiliaria matriculada · Matrícula N.º 0000 (dato ficticio de la demo)</p>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="scroll-mt-20 bg-[#5B6238] text-[#F7F4EE]">
+      <div class="mx-auto grid max-w-7xl gap-12 px-4 py-20 md:grid-cols-[1fr_1.1fr] md:px-8 md:py-28">
+        <div>
+          <p class="text-xs font-semibold tracking-[0.3em] text-[#DDE2C4] uppercase">Contacto</p>
+          <h2 class="font-alba-serif mt-3 text-[clamp(2.2rem,1.6rem+2.4vw,3.6rem)] leading-tight font-medium">¿Querés vender, alquilar o tasar?</h2>
+          <p class="mt-5 max-w-md text-lg text-[#E9ECDA]">Dejanos tus datos y te llamamos en el día. También podés pasar por la oficina.</p>
+          <dl class="mt-10 space-y-5 text-[#E9ECDA]">
+            <div><dt class="text-xs tracking-[0.2em] text-[#DDE2C4] uppercase">Oficina</dt><dd class="mt-1 text-lg">Av. Ejemplo 1234, zona norte</dd></div>
+            <div><dt class="text-xs tracking-[0.2em] text-[#DDE2C4] uppercase">Horario</dt><dd class="mt-1 text-lg">Lunes a viernes de 10 a 18 h</dd></div>
+          </dl>
+        </div>
+        <form class="grid gap-4 rounded-3xl bg-[#F7F4EE] p-6 text-[#23261F] sm:grid-cols-2 md:p-8" data-demo-form aria-label="Formulario de contacto (demo)">
+          <div>
+            <label for="c-nombre" class="mb-1.5 block text-sm font-semibold">Nombre</label>
+            <input id="c-nombre" required autocomplete="name" class="min-h-12 w-full rounded-xl border border-[#23261F]/15 bg-white px-4 focus-visible:outline-2 focus-visible:outline-[#5B6238]" />
+          </div>
+          <div>
+            <label for="c-tel" class="mb-1.5 block text-sm font-semibold">Teléfono</label>
+            <input id="c-tel" type="tel" required autocomplete="tel" class="min-h-12 w-full rounded-xl border border-[#23261F]/15 bg-white px-4 focus-visible:outline-2 focus-visible:outline-[#5B6238]" />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="c-interes" class="mb-1.5 block text-sm font-semibold">Me interesa</label>
+            <select id="c-interes" class="min-h-12 w-full rounded-xl border border-[#23261F]/15 bg-white px-4 focus-visible:outline-2 focus-visible:outline-[#5B6238]">
+              <option>Comprar</option><option>Alquilar</option><option>Vender mi propiedad</option><option>Tasar mi propiedad</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="c-msg" class="mb-1.5 block text-sm font-semibold">Mensaje</label>
+            <textarea id="c-msg" rows="4" class="w-full rounded-xl border border-[#23261F]/15 bg-white px-4 py-3 focus-visible:outline-2 focus-visible:outline-[#5B6238]" data-msg></textarea>
+          </div>
+          <button class="min-h-12 rounded-full bg-[#23261F] px-6 font-semibold text-[#F7F4EE] hover:bg-[#3A3E32] sm:col-span-2">Quiero que me contacten</button>
+          <p class="text-sm font-medium text-[#5B6238] sm:col-span-2" aria-live="polite" data-demo-msg></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-[#23261F]/10">
+    <div class="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-10 text-sm text-[#5E6153] md:flex-row md:items-center md:justify-between md:px-8">
+      <p><span class="font-alba-serif text-xl font-semibold text-[#23261F]">Casa Alba</span> · Inmobiliaria boutique</p>
+      <p>Sitio de demostración. Marca, propiedades, precios y datos ficticios.</p>
+    </div>
+  </footer>
+</DemoLayout>
+
+<style is:global>
+  .alba {
+    font-family: 'Manrope Variable', system-ui, sans-serif;
+  }
+  .alba :focus-visible {
+    outline-color: #5b6238;
+  }
+  .alba ::selection {
+    background: #5b6238;
+    color: #f7f4ee;
+  }
+  .font-alba-serif {
+    font-family: 'Cormorant Garamond Variable', Georgia, serif;
+  }
+</style>
+
+<script>
+  // ── Filtros de propiedades ──
+  const state = { op: 'todas', tipo: 'todos' };
+  const items = document.querySelectorAll<HTMLElement>('[data-prop]');
+  const count = document.querySelector<HTMLElement>('[data-count]');
+  const empty = document.querySelector<HTMLElement>('[data-empty]');
+  const opButtons = document.querySelectorAll<HTMLButtonElement>('button[data-op]');
+  const tipoButtons = document.querySelectorAll<HTMLButtonElement>('button[data-tipo]');
+
+  function apply() {
+    let n = 0;
+    items.forEach(it => {
+      const ok = (state.op === 'todas' || it.dataset['op'] === state.op) && (state.tipo === 'todos' || it.dataset['tipo'] === state.tipo);
+      it.hidden = !ok;
+      if (ok) n++;
+    });
+    opButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset['op'] === state.op)));
+    tipoButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset['tipo'] === state.tipo)));
+    if (count) count.textContent = `${n} ${n === 1 ? 'propiedad' : 'propiedades'}`;
+    empty?.classList.toggle('hidden', n > 0);
+  }
+  opButtons.forEach(b => b.addEventListener('click', () => ((state.op = b.dataset['op'] ?? 'todas'), apply())));
+  tipoButtons.forEach(b => b.addEventListener('click', () => ((state.tipo = b.dataset['tipo'] ?? 'todos'), apply())));
+
+  // Buscador del hero: aplica los mismos filtros y baja a las propiedades.
+  document.querySelector<HTMLFormElement>('[data-search]')?.addEventListener('submit', e => {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget as HTMLFormElement);
+    state.op = String(f.get('operacion') ?? 'todas');
+    state.tipo = String(f.get('tipo') ?? 'todos');
+    apply();
+    document.querySelector('#propiedades')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
+
+  // "Consultar por esta propiedad": precarga el mensaje del formulario.
+  document.querySelectorAll<HTMLButtonElement>('[data-consultar]').forEach(b =>
+    b.addEventListener('click', () => {
+      const msg = document.querySelector<HTMLTextAreaElement>('[data-msg]');
+      if (msg) msg.value = `Hola, quiero más información sobre: ${b.dataset['consultar']}.`;
+      document.querySelector('#contacto')?.scrollIntoView();
+      document.querySelector<HTMLInputElement>('#c-nombre')?.focus({ preventScroll: true });
+    }),
+  );
+
+  // Formulario (demo): no envía datos.
+  document.querySelector<HTMLFormElement>('[data-demo-form]')?.addEventListener('submit', e => {
+    e.preventDefault();
+    const out = document.querySelector<HTMLElement>('[data-demo-msg]');
+    if (out) out.textContent = '¡Gracias! (Demo: no se envió ni guardó ningún dato.)';
+  });
+
+  apply();
+</script>

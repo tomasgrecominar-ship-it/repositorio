@@ -38,14 +38,12 @@ const ficha = [
 const mensaje = `Hola Kila, vi el trabajo de ${t.nombre} y quiero algo así para mi negocio.`;
 const cta = whatsappUrl(mensaje) ?? `/contacto?ref=${t.slug}`;
 const ctaExterno = cta.startsWith('http');
-const intro = desafio ?? (t.conceptual ? solucion : undefined);
 ---
 
 <Page title={`${t.nombre} — Caso`} description={`${t.nombre}${show(t.rubro) ? `: ${t.rubro}` : ''}. Sitio web diseñado y desarrollado por Kila Estudio.`}>
   <PageHero
     eyebrow={[show(t.rubro), show(t.anio)].filter(Boolean).join(' · ') || 'Caso'}
     title={t.nombre}
-    {...(intro ? { intro } : {})}
     crumbs={[{ label: 'Trabajos', href: '/trabajos' }, { label: t.nombre }]}
   >
     <div class="mt-8 flex flex-wrap items-center gap-3">

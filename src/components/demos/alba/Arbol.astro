@@ -1,0 +1,14 @@
+---
+/** Árbol simple para las fachadas de Casa Alba (se usa dentro de un <svg>). */
+interface Props {
+  x: number;
+  y: number;
+  s?: number;
+  color: string;
+}
+const { x, y, s = 1, color } = Astro.props;
+---
+
+<rect x={x - 3 * s} y={y} width={6 * s} height={34 * s} rx="2" fill="#6E5A44"></rect>
+<ellipse cx={x} cy={y - 4 * s} rx={26 * s} ry={30 * s} fill={color} opacity=".9"></ellipse>
+<ellipse cx={x - 9 * s} cy={y - 12 * s} rx={12 * s} ry={14 * s} fill="#fff" opacity=".12"></ellipse>

@@ -1,0 +1,117 @@
+---
+/**
+ * Ilustración de una fachada (demo Casa Alba). SVG propio, sin fotos.
+ */
+import Arbol from './Arbol.astro';
+
+export type Tipo = 'casa' | 'depto' | 'ph' | 'quinta' | 'loft';
+interface Props {
+  tipo: Tipo;
+  muro?: string;
+  acento?: string;
+  class?: string;
+}
+const { tipo, muro = '#F3EEE6', acento = '#5B6238', class: className = '' } = Astro.props;
+const uid = `f${Math.random().toString(36).slice(2, 8)}`;
+const vidrio = '#AEB89A';
+const sombra = '#2F3327';
+---
+
+<svg viewBox="0 0 400 300" class={className} aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id={`${uid}-cielo`} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E9E1D3"></stop>
+      <stop offset="1" stop-color="#F6F2EB"></stop>
+    </linearGradient>
+    <linearGradient id={`${uid}-vidrio`} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color={vidrio}></stop>
+      <stop offset="1" stop-color="#7F8B6C"></stop>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill={`url(#${uid}-cielo)`}></rect>
+  <circle cx="320" cy="70" r="34" fill="#F1D9B5" opacity=".7"></circle>
+  <rect y="246" width="400" height="54" fill="#DCD3C3"></rect>
+  <rect y="246" width="400" height="4" fill="#CFC5B2"></rect>
+
+  {
+    tipo === 'casa' && (
+      <g>
+        <rect x="90" y="120" width="170" height="126" fill={muro} />
+        <rect x="200" y="80" width="120" height="166" fill={muro} />
+        <rect x="84" y="114" width="182" height="8" fill={sombra} opacity=".85" />
+        <rect x="194" y="74" width="132" height="8" fill={sombra} opacity=".85" />
+        <rect x="110" y="150" width="70" height="60" fill={`url(#${uid}-vidrio)`} stroke={acento} stroke-width="4" />
+        <line x1="145" y1="150" x2="145" y2="210" stroke={acento} stroke-width="3" />
+        <rect x="222" y="104" width="76" height="48" fill={`url(#${uid}-vidrio)`} stroke={acento} stroke-width="4" />
+        <rect x="236" y="180" width="34" height="66" fill={acento} />
+        <circle cx="262" cy="214" r="2.5" fill="#E8D9B5" />
+        <rect x="200" y="160" width="120" height="3" fill={sombra} opacity=".12" />
+        <Arbol x={352} y={206} color={acento} />
+      </g>
+    )
+  }
+  {
+    tipo === 'depto' && (
+      <g>
+        <rect x="120" y="40" width="160" height="206" fill={muro} />
+        <rect x="114" y="34" width="172" height="8" fill={sombra} opacity=".85" />
+        {[0, 1, 2, 3].map(r => (
+          <g>
+            <rect x="138" y={58 + r * 46} width="52" height="30" fill={`url(#${uid}-vidrio)`} />
+            <rect x="210" y={58 + r * 46} width="52" height="30" fill={`url(#${uid}-vidrio)`} />
+            <rect x="132" y={86 + r * 46} width="64" height="6" fill={acento} />
+            <rect x="204" y={86 + r * 46} width="64" height="6" fill={acento} />
+            <ellipse cx="146" cy={84 + r * 46} rx="8" ry="5" fill={acento} opacity=".7" />
+          </g>
+        ))}
+        <rect x="182" y="222" width="36" height="24" fill={acento} />
+        <Arbol x={70} y={210} s={0.9} color={acento} />
+        <Arbol x={334} y={214} s={0.8} color={acento} />
+      </g>
+    )
+  }
+  {
+    tipo === 'ph' && (
+      <g>
+        <rect x="130" y="110" width="150" height="136" fill={muro} />
+        <path d="M118 112 L205 54 L292 112 Z" fill={sombra} opacity=".85" />
+        <path d="M190 246 V196 a15 15 0 0 1 30 0 V246 Z" fill={acento} />
+        <rect x="148" y="134" width="40" height="44" rx="2" fill={`url(#${uid}-vidrio)`} stroke={acento} stroke-width="3" />
+        <rect x="222" y="134" width="40" height="44" rx="2" fill={`url(#${uid}-vidrio)`} stroke={acento} stroke-width="3" />
+        <rect x="140" y="178" width="56" height="5" fill={acento} />
+        {[0, 1, 2, 3, 4].map(i => <rect x={143 + i * 11} y="183" width="2" height="12" fill={acento} />)}
+        <ellipse cx="160" cy="176" rx="12" ry="6" fill={acento} opacity=".75" />
+        <Arbol x={66} y={212} s={0.85} color={acento} />
+      </g>
+    )
+  }
+  {
+    tipo === 'quinta' && (
+      <g>
+        <rect x="60" y="150" width="230" height="96" fill={muro} />
+        <path d="M48 152 L175 100 L302 152 Z" fill={sombra} opacity=".85" />
+        {[0, 1, 2].map(i => (
+          <rect x={82 + i * 66} y="176" width="44" height="40" fill={`url(#${uid}-vidrio)`} stroke={acento} stroke-width="3" />
+        ))}
+        <rect x="60" y="232" width="230" height="14" fill={sombra} opacity=".08" />
+        <path d="M70 262 h210 l20 20 h-250 z" fill="#9FC2BC" opacity=".85" />
+        <path d="M95 270 h40 M170 274 h50" stroke="#fff" stroke-width="2" opacity=".6" />
+        <Arbol x={336} y={204} color={acento} />
+        <Arbol x={368} y={214} s={0.7} color={acento} />
+      </g>
+    )
+  }
+  {
+    tipo === 'loft' && (
+      <g>
+        <rect x="100" y="90" width="200" height="156" fill={muro} />
+        <path d="M100 90 L140 62 L180 90 L220 62 L260 90 L300 62 V90 Z" fill={sombra} opacity=".85" />
+        {[0, 1, 2].map(c =>
+          [0, 1].map(r => <rect x={118 + c * 60} y={106 + r * 52} width="44" height="40" fill={`url(#${uid}-vidrio)`} stroke={sombra} stroke-width="3" />),
+        )}
+        <rect x="180" y="210" width="40" height="36" fill={acento} />
+        <Arbol x={54} y={210} s={0.8} color={acento} />
+      </g>
+    )
+  }
+</svg>
