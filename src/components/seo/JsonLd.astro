@@ -1,0 +1,13 @@
+---
+/**
+ * Inserta datos estructurados JSON-LD. Es un bloque de datos (no se ejecuta),
+ * así que no choca con la CSP. Se escapa "<" para que nunca pueda cerrar el <script>.
+ */
+interface Props {
+  data: Record<string, unknown>[];
+}
+const { data } = Astro.props;
+const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': data }).replace(/</g, '\\u003c');
+---
+
+<script type="application/ld+json" is:inline set:html={json} />

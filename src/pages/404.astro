@@ -1,0 +1,18 @@
+---
+import Page from '@/layouts/Page.astro';
+---
+
+<Page title="Página no encontrada" description="La página que buscás no existe o cambió de dirección." noindex>
+  <section class="glow-gold grid min-h-[80dvh] place-items-center px-4 pt-28 pb-20 text-center">
+    <div>
+      <p class="font-display text-[clamp(6rem,20vw,12rem)] leading-none font-extrabold text-gold-gradient" aria-hidden="true">404</p>
+      <h1 class="mt-4 font-display text-h2 font-extrabold">Esta página no existe.</h1>
+      <p class="mx-auto mt-4 max-w-md text-lead text-soft">Puede que haya cambiado de dirección. Te dejamos algunos caminos para seguir.</p>
+      <div class="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+        <a href="/" class="btn btn-primary">Volver al inicio</a>
+        <a href="/trabajos" class="btn btn-ghost">Ver trabajos</a>
+        <a href="/contacto" class="btn btn-ghost">Escribinos</a>
+      </div>
+    </div>
+  </section>
+</Page>

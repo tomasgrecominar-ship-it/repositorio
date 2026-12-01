@@ -8,11 +8,13 @@ import SectionHeading from '@/components/ui/SectionHeading.astro';
 import Faq from '@/components/home/Faq.astro';
 import CtaFinal from '@/components/home/CtaFinal.astro';
 import { planes, formatARS, show } from '@/lib/data';
+import { servicios } from '@/lib/schema';
 
 const tc = planes.usd.tipoCambio;
 ---
 
 <Page
+  schema={servicios()}
   title="Planes y precios"
   description="Planes de diseño web a medida con precio final en ARS: Presencia, Profesional y Empresa / E-commerce. Hosting, SSL y dominio a tu nombre."
 >

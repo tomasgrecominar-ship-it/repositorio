@@ -22,7 +22,7 @@ const layout = [
   />
   <section class="pb-24 md:pb-36">
     <div class="container-site grid gap-x-10 gap-y-16 md:grid-cols-12 md:gap-y-20">
-      {trabajos.map((t, i) => <WorkCard trabajo={t} index={i} ratio={layout[i % 4]!.ratio} class={`${layout[i % 4]!.col} ${layout[i % 4]!.offset}`} />)}
+      {trabajos.map((t, i) => <WorkCard headingLevel="h2" trabajo={t} index={i} ratio={layout[i % 4]!.ratio} class={`${layout[i % 4]!.col} ${layout[i % 4]!.offset}`} />)}
     </div>
     <p class="container-site mt-20 max-w-3xl text-sm text-muted">
       <span class="text-soft">Proyecto conceptual:</span> marca y contenidos ficticios, creados para mostrar un estilo o un tipo de sitio.

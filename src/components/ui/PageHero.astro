@@ -1,5 +1,7 @@
 ---
-/** Encabezado de las páginas internas, con migas de pan. */
+/** Encabezado de las páginas internas, con migas de pan (visibles y en Schema.org). */
+import JsonLd from '@/components/seo/JsonLd.astro';
+import { migas } from '@/lib/schema';
 interface Crumb {
   label: string;
   href?: string;
@@ -14,6 +16,7 @@ const { eyebrow, title, intro, crumbs = [] } = Astro.props;
 const trail: Crumb[] = [{ label: 'Inicio', href: '/' }, ...crumbs];
 ---
 
+<JsonLd data={[migas(trail, Astro.url.pathname)]} />
 <section class="glow-gold relative overflow-hidden pt-32 pb-16 md:pt-44 md:pb-24">
   <div class="container-site">
     <nav aria-label="Migas de pan" class="mb-10">

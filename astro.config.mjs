@@ -10,7 +10,7 @@ export default defineConfig({
   // Sitio estático; solo /api/* corre como función serverless en Vercel.
   output: 'static',
   adapter: vercel(),
-  build: { format: 'file' },
+  build: { format: 'directory' },
   // Variables de entorno (se cargan en Vercel → Settings → Environment Variables).
   // Las secretas se leen en tiempo de ejecución y nunca llegan al navegador.
   env: {
@@ -25,7 +25,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       // Páginas internas que no deben indexarse.
-      filter: page => !page.includes('/design-system'),
+      filter: page => !/\/(design-system|demos|404)/.test(page),
     }),
   ],
   vite: {

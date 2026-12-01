@@ -13,9 +13,10 @@ import Testimonials from '@/components/home/Testimonials.astro';
 import Faq from '@/components/home/Faq.astro';
 import CtaFinal from '@/components/home/CtaFinal.astro';
 import { site } from '@/lib/data';
+import { servicios, preguntasFrecuentes } from '@/lib/schema';
 ---
 
-<Base title={site.nombre}>
+<Base title={site.nombre} schema={[...servicios(), preguntasFrecuentes()]}>
   <Header />
   <main id="contenido">
     <Hero />

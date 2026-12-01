@@ -14,7 +14,7 @@ export default [
   { files: ['scripts/**'], rules: { 'no-console': 'off' } },
   // El logo inyecta SVG propio (generado por scripts/generar-logo.mjs), nunca contenido de usuarios.
   {
-    files: ['src/components/brand/Logo.astro'],
+    files: ['src/components/brand/Logo.astro', 'src/components/seo/JsonLd.astro'],
     rules: { 'astro/no-set-html-directive': 'off' },
   },
 ];

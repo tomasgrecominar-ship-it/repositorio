@@ -1,0 +1,7 @@
+---
+/** Analítica sin cookies (Plausible). Se activa cargando analytics.plausibleDomain en site.json. */
+import { site } from '@/lib/data';
+const domain = site.analytics.plausibleDomain;
+---
+
+{domain && <script is:inline defer data-domain={domain} src="https://plausible.io/js/script.js" />}
