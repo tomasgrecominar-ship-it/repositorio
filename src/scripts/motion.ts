@@ -183,16 +183,22 @@ if (!reduce && finePointer && !saveData) {
 }
 
 /* 7. Botón para pausar las animaciones que se repiten solas (WCAG 2.2.2) */
+const setPausa = (pausado: boolean) => {
+  root.classList.toggle('motion-paused', pausado);
+  document.querySelectorAll('[data-pausa]').forEach(b => b.setAttribute('aria-pressed', String(pausado)));
+  try {
+    sessionStorage.setItem('kila-pausa', pausado ? '1' : '');
+  } catch {
+    /* sin almacenamiento: la pausa vale solo para esta página */
+  }
+};
+try {
+  if (sessionStorage.getItem('kila-pausa') === '1') setPausa(true);
+} catch {
+  /* nada */
+}
 document.querySelectorAll<HTMLButtonElement>('[data-pausa]').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const pausado = !root.classList.contains('motion-paused');
-    root.classList.toggle('motion-paused', pausado);
-    document.querySelectorAll('[data-pausa]').forEach(b => {
-      b.setAttribute('aria-pressed', String(pausado));
-      const l = b.querySelector('[data-pausa-label]');
-      if (l) l.textContent = pausado ? 'Reanudar animación' : 'Pausar animación';
-    });
-  });
+  btn.addEventListener('click', () => setPausa(!root.classList.contains('motion-paused')));
 });
 
 /* 8. Intro de marca: se saltea con clic, Enter, Escape o el primer Tab */
@@ -201,6 +207,7 @@ if (root.classList.contains('is-intro')) {
   document.querySelector('[data-intro]')?.addEventListener('click', skip, { once: true });
   const onKey = (e: KeyboardEvent) => {
     if (['Enter', 'Escape', ' ', 'Tab'].includes(e.key)) {
+      if ((e.key === ' ' || e.key === 'Enter') && document.activeElement === document.body) e.preventDefault();
       skip();
       removeEventListener('keydown', onKey);
     }

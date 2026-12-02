@@ -124,6 +124,7 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
 
   function setOpen(open: boolean) {
     if (!toggle || !menu) return;
+    document.querySelectorAll('main, footer').forEach(el => el.toggleAttribute('inert', open));
     toggle.setAttribute('aria-expanded', String(open));
     menu.classList.toggle('hidden', !open);
     iconOpen?.classList.toggle('hidden', open);

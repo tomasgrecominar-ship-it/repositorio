@@ -4,6 +4,8 @@
  * El título y la bajada entran por separado al hacer scroll.
  */
 interface Props {
+  /** id del título (para aria-labelledby). */
+  id?: string;
   /** Se mantiene por compatibilidad; la numeración solo se usa en secuencias reales. */
   num?: string;
   eyebrow?: string;
@@ -15,6 +17,7 @@ interface Props {
   class?: string;
 }
 const {
+  id,
   eyebrow,
   title,
   intro,
@@ -31,7 +34,7 @@ const {
       {eyebrow}
     </p>
   )}
-  <Tag class:list={['mt-4', Tag === 'h1' ? 'text-h1' : 'text-h2']} data-reveal style="--i:1">
+  <Tag id={id} class:list={['mt-4', Tag === 'h1' ? 'text-h1' : 'text-h2']} data-reveal style="--i:1">
     {title}
   </Tag>
   {intro && (

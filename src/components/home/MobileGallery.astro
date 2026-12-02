@@ -20,7 +20,7 @@ const orden = [0, 1, 2].flatMap(i => piezas.filter(p => p.i === i));
 <section class="section" aria-labelledby="galeria-titulo">
   <div class="container-site">
     <div class="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-      <SectionHeading eyebrow="En el celular" title="Pensados primero para la pantalla chica." intro="La mayoría de tus clientes te va a conocer desde el teléfono. Así se ven nuestros sitios ahí." />
+      <SectionHeading id="galeria-titulo" eyebrow="En el celular" title="Pensados primero para la pantalla chica." intro="La mayoría de tus clientes te va a conocer desde el teléfono. Así se ven nuestros sitios ahí." />
     </div>
     <ul class="masonry mt-16 md:mt-20">
       {
@@ -30,7 +30,7 @@ const orden = [0, 1, 2].flatMap(i => piezas.filter(p => p.i === i));
               <span class="block overflow-hidden rounded-[1.35rem]">
                 <Picture
                   src={p.img!}
-                  alt={`${p.t.nombre} en el celular${p.i ? ', sección interna' : ''}`}
+                  alt=""
                   formats={['avif', 'webp']}
                   fallbackFormat="jpg"
                   widths={[280, 420, 640]}
@@ -40,7 +40,7 @@ const orden = [0, 1, 2].flatMap(i => piezas.filter(p => p.i === i));
                 />
               </span>
               <span class="flex items-center justify-between px-3 pt-3 pb-1.5 text-sm">
-                <span class="font-medium text-soft group-hover:text-text">{p.t.nombre}</span>
+                <span class="font-medium text-soft group-hover:text-text">{p.t.nombre}<span class="sr-only"> en el celular</span></span>
                 <span class="text-muted">{p.t.conceptual ? 'Concepto' : 'Sitio real'}</span>
               </span>
             </a>
