@@ -39,7 +39,7 @@
   --radius: 14px;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 
-  --fs-hero: clamp(3.1rem, 0.9rem + 5.6vw, 7.75rem);
+  --fs-hero: clamp(3.1rem, 0.9rem + 5vw, 6.75rem);
   --fs-h2: clamp(2.4rem, 1.1rem + 4.4vw, 5.25rem);
   --fs-h3: clamp(1.25rem, 1.05rem + 0.6vw, 1.6rem);
   --fs-lead: clamp(1.0625rem, 0.98rem + 0.4vw, 1.3rem);
@@ -51,6 +51,7 @@
   box-sizing: border-box;
 }
 html {
+  overflow-x: clip;
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
   scroll-padding-top: 5.5rem;
@@ -124,7 +125,7 @@ select {
   position: fixed;
   left: 1rem;
   top: -4rem;
-  z-index: 200;
+  z-index: 400;
   background: var(--white);
   color: var(--carbon);
   padding: 0.75rem 1.25rem;
@@ -221,6 +222,7 @@ h3 {
   padding: 0.85rem 1.6rem;
   border-radius: 999px;
   border: 1.5px solid transparent;
+  background: transparent;
   font-weight: 700;
   font-size: 1rem;
   line-height: 1.1;
@@ -268,6 +270,7 @@ h3 {
   background: #fff;
 }
 .btn--ghost {
+  background: transparent;
   border-color: rgb(245 245 243 / 0.28);
   color: var(--white);
 }
@@ -553,10 +556,10 @@ html.is-intro-skip .intro__skip {
   background: var(--white);
   transition: transform 0.4s var(--ease);
 }
-.nav__toggle[aria-expanded='true'] .nav__bar:first-of-type {
+.nav__toggle[aria-expanded='true'] .nav__bar:nth-child(2) {
   transform: translateY(4px) rotate(45deg);
 }
-.nav__toggle[aria-expanded='true'] .nav__bar:last-of-type {
+.nav__toggle[aria-expanded='true'] .nav__bar:nth-child(3) {
   transform: translateY(-4px) rotate(-45deg);
 }
 @media (max-width: 1099.98px) {
@@ -646,7 +649,7 @@ html.is-intro-skip .intro__skip {
 }
 @media (min-width: 1024px) {
   .hero__grid {
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     gap: 2rem;
   }
 }
@@ -685,8 +688,9 @@ html.is-intro-skip .intro__skip {
 .hero__title .line > span {
   display: block;
 }
+/* Rojo Ader apenas más luminoso para que "MANOS." tenga margen de contraste */
 .hero__accent {
-  color: var(--red);
+  color: #e11d17;
   -webkit-text-stroke: 0;
 }
 .hero__lead {
@@ -720,8 +724,8 @@ html.is-intro-skip .intro__skip {
   position: relative;
   border-radius: var(--radius);
   overflow: hidden;
-  -webkit-mask-image: radial-gradient(62% 62% at 58% 50%, #000 50%, transparent 100%);
-  mask-image: radial-gradient(62% 62% at 58% 50%, #000 50%, transparent 100%);
+  -webkit-mask-image: radial-gradient(closest-side at 55% 50%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(closest-side at 55% 50%, #000 62%, transparent 100%);
 }
 .hero__img img {
   width: 100%;
@@ -950,7 +954,7 @@ html.is-intro-skip .intro__skip {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgb(13 13 14 / 0.05) 20%, rgb(13 13 14 / 0.92) 78%);
+  background: linear-gradient(180deg, rgb(13 13 14 / 0.1) 10%, rgb(13 13 14 / 0.86) 50%, rgb(13 13 14 / 0.96) 75%);
   pointer-events: none;
 }
 .card__body {
@@ -1442,6 +1446,10 @@ html.is-intro-skip .intro__skip {
   border: 0;
   filter: grayscale(0.85) invert(0.92) contrast(0.9);
 }
+.map-frame:focus-within {
+  outline: 2px solid var(--red-ink);
+  outline-offset: 3px;
+}
 .map-frame__fallback {
   position: absolute;
   inset: 0;
@@ -1542,9 +1550,13 @@ html.is-intro-skip .intro__skip {
 .field--select label {
   transform: translateY(-0.6rem) scale(0.78);
 }
+.field input:focus-visible,
+.field select:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 2px;
+}
 .field input:focus,
 .field select:focus {
-  outline: none;
   border-color: var(--red-ink);
   box-shadow: 0 0 0 4px rgb(255 90 78 / 0.18);
 }
@@ -1926,6 +1938,73 @@ html.is-intro-skip {
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* Foco visible sobre las bandas rojas */
+.trust :focus-visible,
+.cta-final :focus-visible {
+  outline-color: #fff;
+}
+/* La barra fija del celular no tapa el elemento enfocado */
+@media (max-width: 699.98px) {
+  html {
+    scroll-padding-bottom: 5.5rem;
+  }
+}
+/* Pausar animaciones (WCAG 2.2.2) */
+.pause {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -1.5rem;
+  margin-bottom: 2rem;
+}
+.pause button {
+  min-height: 2.25rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+.pause button:hover {
+  color: var(--white);
+  border-color: var(--muted);
+}
+.is-paused .ribbon__track,
+.is-paused .brands__track,
+.is-paused .dot::after {
+  animation-play-state: paused !important;
+}
+/* Sin JavaScript: menú siempre visible y sin formulario (queda el teléfono) */
+html.no-js .nav__toggle,
+html.no-js .booking__form {
+  display: none;
+}
+@media (max-width: 1099.98px) {
+  html.no-js .nav__inner {
+    flex-wrap: wrap;
+    height: auto;
+    padding-block: 1rem;
+  }
+  html.no-js .nav__menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    width: 100%;
+  }
+  html.no-js .nav__links {
+    flex-wrap: wrap;
+  }
+  html.no-js .hero {
+    padding-top: 10rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pause {
+    display: none;
   }
 }
 

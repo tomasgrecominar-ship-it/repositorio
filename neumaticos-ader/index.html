@@ -133,7 +133,7 @@
         <svg class="intro__tire" viewBox="0 0 24 24"><use href="#i-tire"/></svg>
       </div>
     </div>
-    <span class="intro__skip">Tocá para saltear</span>
+    <span class="intro__skip">Tocá o presioná Enter para saltear</span>
   </div>
 
   <div class="cursor" aria-hidden="true"></div>
@@ -145,6 +145,9 @@
       <a class="nav__logo" href="#inicio" aria-label="Neumáticos Ader, ir al inicio">
         <img src="assets/logo.svg" alt="" width="290" height="30">
       </a>
+      <button class="nav__toggle" type="button" aria-controls="nav-menu" aria-expanded="false">
+        <span class="sr-only">Abrir menú</span><span class="nav__bar"></span><span class="nav__bar"></span>
+      </button>
       <nav class="nav__menu" id="nav-menu" aria-label="Principal">
         <ul class="nav__links">
           <li><a class="nav__link" href="#servicios">Servicios</a></li>
@@ -159,9 +162,6 @@
         <svg class="icon icon--wa"><use href="#i-wa"/></svg><svg class="icon icon--tel"><use href="#i-tel"/></svg>
         <span data-wa-label="Pedí tu turno">Llamá y pedí turno</span>
       </a>
-      <button class="nav__toggle" type="button" aria-controls="nav-menu" aria-expanded="false">
-        <span class="sr-only">Abrir menú</span><span class="nav__bar"></span><span class="nav__bar"></span>
-      </button>
     </div>
   </header>
 
@@ -224,6 +224,7 @@
 
     <!-- 3. CIFRAS (cada una se muestra solo si su dato está cargado en js/site-config.js) -->
     <section class="stats" aria-label="Neumáticos Ader en números">
+      <div class="wrap pause"><button type="button" data-pause aria-pressed="false">Pausar animación</button></div>
       <ul class="stats__grid wrap">
         <li class="stat" data-if="google" hidden data-reveal>
           <strong class="stat__num"><span data-count-key="rating" data-decimals="1">0</span><span class="stat__unit">★</span></strong>
@@ -419,7 +420,7 @@
         <button class="lightbox__prev" type="button" aria-label="Foto anterior"><svg class="icon"><use href="#i-chev-l"/></svg></button>
         <img class="lightbox__img" alt="" width="800" height="1000">
         <button class="lightbox__next" type="button" aria-label="Foto siguiente"><svg class="icon"><use href="#i-chev-r"/></svg></button>
-        <p class="lightbox__caption"></p>
+        <p class="lightbox__caption" aria-live="polite"></p>
       </dialog>
     </section>
 
@@ -461,7 +462,7 @@
             <li data-day="6" data-if="sabado" hidden><span>Sábado</span><span data-fill="sabado"></span></li>
             <li data-day="0"><span>Domingo</span><span>Cerrado</span></li>
           </ul>
-          <p class="open-status"><span class="dot" aria-hidden="true"></span><span data-open-status aria-live="polite">Lunes a viernes de 8 a 18 h</span></p>
+          <p class="open-status"><span class="dot" aria-hidden="true"></span><span data-open-status>Lunes a viernes de 8 a 18 h</span></p>
           <div class="location__actions">
             <a class="btn btn--red" href="https://www.google.com/maps/dir/?api=1&amp;destination=Neum%C3%A1ticos+Ader+Av.+de+Mayo+210+Villa+Adelina" target="_blank" rel="noopener"><svg class="icon"><use href="#i-pin"/></svg><span>Cómo llegar</span></a>
             <a class="btn btn--ghost" href="tel:+541147636436"><svg class="icon"><use href="#i-tel"/></svg><span>Llamar</span></a>
@@ -486,6 +487,7 @@
         </div>
         <div class="booking__card" data-reveal>
           <noscript><p class="booking__note">Este formulario necesita JavaScript. Llamanos al <a href="tel:+541147636436">011 4763-6436</a>.</p></noscript>
+          <p class="sr-only" role="status" data-form-status></p>
           <form class="booking__form" id="booking-form" novalidate>
             <div class="field">
               <input id="f-name" name="nombre" type="text" required autocomplete="name" placeholder=" " aria-describedby="f-name-error" minlength="2">
@@ -536,9 +538,9 @@
             </button>
             <p class="booking__note">No guardamos tus datos: el formulario solo arma el mensaje.</p>
           </form>
-          <div class="booking__done" id="booking-done" hidden tabindex="-1">
+          <div class="booking__done" id="booking-done" hidden tabindex="-1" role="region" aria-labelledby="done-title">
             <span class="booking__check" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
-            <h3>¡Listo! Tu consulta está armada.</h3>
+            <h3 id="done-title">¡Listo! Tu consulta está armada.</h3>
             <p data-done-text>Revisá el resumen y envialo. Te respondemos a la brevedad para confirmar el turno.</p>
             <pre class="booking__summary" data-summary></pre>
             <div class="booking__done-actions">
@@ -595,6 +597,7 @@
           <li><a href="#servicios">Servicios</a></li>
           <li><a href="#garantia">Por qué Ader</a></li>
           <li><a href="#turno">Cómo pedir turno</a></li>
+          <li><a href="#galeria">Galería</a></li>
           <li><a href="#ubicacion">Ubicación</a></li>
           <li><a href="#reservar">Armá tu consulta</a></li>
         </ul>

@@ -128,6 +128,7 @@
   var intro = $('.intro');
   if (intro && root.classList.contains('is-intro')) {
     intro.addEventListener('click', function () { root.classList.add('is-intro-skip'); });
+    doc.addEventListener('focusin', function () { root.classList.add('is-intro-skip'); }, { once: true });
     doc.addEventListener('keydown', function onKey(e) {
       if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
         root.classList.add('is-intro-skip');
@@ -169,6 +170,15 @@
     toggle.setAttribute('aria-expanded', String(open));
     $('.sr-only', toggle).textContent = open ? 'Cerrar menú' : 'Abrir menú';
     root.style.overflow = open ? 'hidden' : '';
+    // Mientras el menú está abierto, el resto de la página no recibe foco.
+    ['main', '.footer', '.mobile-bar', '.float-cta'].forEach(function (sel) {
+      var el = $(sel);
+      if (el) el.inert = open;
+    });
+    if (open) {
+      var first = $('.nav__link');
+      if (first) first.focus();
+    }
   }
   toggle.addEventListener('click', function () { setMenu(!nav.classList.contains('is-open')); });
   $$('.nav__menu a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
@@ -377,6 +387,8 @@
       f.loading = 'lazy';
       f.referrerPolicy = 'no-referrer-when-downgrade';
       map.appendChild(f);
+      var fb = $('.map-frame__fallback', map);
+      if (fb) fb.hidden = true;
     }, { rootMargin: '400px' });
     mio.observe(map);
   }
@@ -425,7 +437,10 @@
       e.preventDefault();
       var fields = $$('input, select', form);
       var ok = fields.map(check).every(Boolean);
+      var status = $('[data-form-status]');
       if (!ok) {
+        var bad = $$('[aria-invalid="true"]', form).length;
+        if (status) status.textContent = 'Revisá ' + bad + (bad === 1 ? ' campo.' : ' campos.');
         var first = $('[aria-invalid="true"]', form);
         if (first) first.focus();
         return;
@@ -461,7 +476,17 @@
     });
   }
 
-  /* ---------- 13. Varios ---------- */
+  /* ---------- 13. Pausar animaciones ---------- */
+  $$('[data-pause]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var p = !root.classList.contains('is-paused');
+      root.classList.toggle('is-paused', p);
+      b.setAttribute('aria-pressed', String(p));
+      b.textContent = p ? 'Reanudar animación' : 'Pausar animación';
+    });
+  });
+
+  /* ---------- 14. Varios ---------- */
   var year = $('#year');
   if (year) year.textContent = String(new Date().getFullYear());
   requestAnimationFrame(onScroll);
