@@ -139,7 +139,7 @@
   /* ---------- 4. Header: fondo al scrollear, se esconde al bajar ---------- */
   var nav = $('#nav');
   var toggle = $('.nav__toggle');
-  var lastY = window.scrollY;
+  var lastY = 0;
   var ticking = false;
   var floatShown = false;
   function onScroll() {
@@ -464,5 +464,5 @@
   /* ---------- 13. Varios ---------- */
   var year = $('#year');
   if (year) year.textContent = String(new Date().getFullYear());
-  onScroll();
+  requestAnimationFrame(onScroll);
 })();
