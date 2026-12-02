@@ -33,7 +33,7 @@ TITULO = "FRÍO NEXT — Refrigeración &amp; Climatización"
 R = 200           # radio exterior total del isotipo
 RA = 172          # radio del eje del anillo
 ANILLO = 44       # grosor del anillo
-TRAZO = 24        # grosor del copo
+TRAZO = 20        # grosor del copo
 
 # ángulos en grados (0° = derecha, 90° = arriba)
 AZUL_DESDE, AZUL_HASTA = 232, 101      # recorre la izquierda, de abajo hacia arriba
@@ -71,17 +71,20 @@ def punta_flecha(cx, cy):
 
 
 def copo(cx, cy):
-    """Copo de 6 brazos con ramas en V."""
-    L = 92
-    rama_pos, rama_len = 0.56 * L, 0.33 * L
-    segs = []
+    """Copo tipo cristal de hielo: hexágono hueco al centro, 6 brazos
+    y un par de ramas por brazo (geometría a 60°, como el hielo real)."""
+    L = 98                       # largo del brazo
+    r = 25                       # radio del hexágono central
+    rama_pos, rama_len, rama_ang = 0.63 * L, 0.32 * L, 55
+    pts = [pt(cx, cy, r, 90 + 60 * k) for k in range(6)]
+    segs = ["M" + "L".join(f"{f(x)} {f(y)}" for x, y in pts) + "Z"]
     for k in range(6):
         a = math.radians(90 + 60 * k)
         ux, uy = math.cos(a), -math.sin(a)
-        segs.append(f"M{f(cx)} {f(cy)}L{f(cx+ux*L)} {f(cy+uy*L)}")
+        segs.append(f"M{f(cx+ux*r)} {f(cy+uy*r)}L{f(cx+ux*L)} {f(cy+uy*L)}")
         bx, by = cx + ux * rama_pos, cy + uy * rama_pos
         for s in (-1, 1):
-            b = a + s * math.radians(45)
+            b = a + s * math.radians(rama_ang)
             segs.append(f"M{f(bx)} {f(by)}l{f(math.cos(b)*rama_len)} {f(-math.sin(b)*rama_len)}")
     return "".join(segs)
 
