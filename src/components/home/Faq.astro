@@ -8,7 +8,7 @@ interface Props {
   num?: string;
   title?: string;
 }
-const { solo, num = '05', title = 'Lo que todos preguntan antes de empezar.' } = Astro.props;
+const { solo, title = 'Lo que todos preguntan antes de empezar.' } = Astro.props;
 
 // Las preguntas con respuesta pendiente (TODO) no se publican.
 const preguntas = faq.filter(p => show(p.respuesta) && (!solo || solo.includes(p.pregunta)));
@@ -18,7 +18,7 @@ const preguntas = faq.filter(p => show(p.respuesta) && (!solo || solo.includes(p
   preguntas.length > 0 && (
     <section id="faq" class="py-24 md:py-36">
       <div class="container-site grid gap-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
-        <SectionHeading num={num} eyebrow="Preguntas frecuentes" title={title} />
+        <SectionHeading eyebrow="Preguntas frecuentes" title={title} />
         <div class="border-t border-line">
           {preguntas.map(p => (
             <details name="faq" class="group border-b border-line">

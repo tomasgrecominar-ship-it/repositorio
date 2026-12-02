@@ -1,26 +1,31 @@
 ---
 import Logo from '@/components/brand/Logo.astro';
+import { ArrowUpRight } from '@lucide/astro';
 import { site } from '@/lib/data';
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
 ---
 
-<header class="fixed inset-x-0 top-0 z-50 border-b border-line/70 bg-bg/70 backdrop-blur-xl backdrop-saturate-150">
+<header
+  data-header
+  data-scrolled="false"
+  class="fixed inset-x-0 top-0 z-50 border-b border-transparent data-[scrolled=true]:border-line/80 data-[scrolled=true]:bg-bg/80 data-[scrolled=true]:backdrop-blur-xl"
+>
   <div class="container-site flex h-16 items-center justify-between gap-6 md:h-20">
-    <a href="/" class="group -m-2 p-2" aria-label="Kila Estudio — Inicio">
+    <a href="/" class="-m-2 p-2" aria-label="Kila Estudio, ir al inicio">
       <Logo variant="horizontal" decorative class="h-6 w-auto md:h-7" />
     </a>
 
     <nav aria-label="Principal" class="hidden md:block">
-      <ul class="flex items-center gap-8">
+      <ul class="flex items-center gap-1">
         {
           site.nav.map(item => (
             <li>
               <a
                 href={item.href}
                 aria-current={isActive(item.href) ? 'page' : undefined}
-                class="relative text-sm text-soft transition-colors hover:text-text aria-[current=page]:text-text after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 hover:after:scale-x-100 aria-[current=page]:after:scale-x-100"
+                class="relative block rounded-full px-4 py-2 text-[0.9375rem] text-soft transition-colors duration-300 hover:text-text aria-[current=page]:text-text after:absolute after:inset-x-4 after:bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-500 after:ease-[cubic-bezier(.16,1,.3,1)] hover:after:scale-x-100 aria-[current=page]:after:scale-x-100"
               >
                 {item.label}
               </a>
@@ -31,7 +36,10 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
     </nav>
 
     <div class="flex items-center gap-3">
-      <a href="/contacto" class="btn btn-primary btn-sm hidden sm:inline-flex">Pedir presupuesto</a>
+      <a href="/contacto" class="btn btn-primary btn-sm hidden sm:inline-flex">
+        Pedí tu presupuesto
+        <ArrowUpRight class="btn-icon btn-icon-move" aria-hidden="true" />
+      </a>
       <button
         type="button"
         class="grid size-11 place-items-center rounded-full border border-line-2 text-text md:hidden"
@@ -40,7 +48,7 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
         data-menu-toggle
       >
         <span class="sr-only" data-menu-label>Abrir menú</span>
-        <svg viewBox="0 0 24 24" class="size-5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+        <svg viewBox="0 0 24 24" class="size-5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
           <path data-icon-open d="M4 8h16M4 16h16"></path>
           <path data-icon-close class="hidden" d="M6 6l12 12M18 6L6 18"></path>
         </svg>
@@ -48,33 +56,48 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
     </div>
   </div>
 
-  <nav
-    id="menu-movil"
-    aria-label="Principal"
-    class="hidden border-t border-line bg-bg/95 backdrop-blur-xl md:hidden"
-    data-menu
-  >
-    <ul class="container-site flex flex-col py-4">
-      {
-        site.nav.map((item, i) => (
-          <li class="border-b border-line last:border-0">
-            <a
-              href={item.href}
-              aria-current={isActive(item.href) ? 'page' : undefined}
-              class="flex items-baseline gap-4 py-4 font-display text-2xl font-bold text-text aria-[current=page]:text-accent"
-            >
-              <span class="index-num">{String(i + 1).padStart(2, '0')}</span>
-              {item.label}
-            </a>
-          </li>
-        ))
-      }
-      <li class="pt-5">
-        <a href="/contacto" class="btn btn-primary w-full">Pedir presupuesto</a>
-      </li>
-    </ul>
-  </nav>
+  <div id="menu-movil" class="hidden h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-bg md:hidden" data-menu data-lenis-prevent>
+    <nav aria-label="Menú móvil" class="container-site flex min-h-full flex-col justify-between py-6">
+      <ul>
+        {
+          site.nav.map((item, i) => (
+            <li class="menu-item border-b border-line" style={`--i:${i}`}>
+              <a
+                href={item.href}
+                aria-current={isActive(item.href) ? 'page' : undefined}
+                class="flex items-center justify-between py-5 font-display text-[2rem] leading-none font-bold text-text aria-[current=page]:text-accent"
+              >
+                {item.label}
+                <ArrowUpRight class="size-6 text-muted" aria-hidden="true" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="menu-item space-y-4 pt-8" style={`--i:${site.nav.length}`}>
+        <a href="/contacto" class="btn btn-primary w-full">Pedí tu presupuesto</a>
+        <p class="text-center text-sm text-muted">
+          <a href={`mailto:${site.email.hola}`} class="link">{site.email.hola}</a>
+        </p>
+      </div>
+    </nav>
+  </div>
 </header>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    [data-menu]:not(.hidden) .menu-item {
+      animation: menu-in 500ms cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-delay: calc(var(--i, 0) * 55ms + 60ms);
+    }
+  }
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+</style>
 
 <script>
   const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
@@ -82,6 +105,7 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
   const label = document.querySelector<HTMLElement>('[data-menu-label]');
   const iconOpen = document.querySelector('[data-icon-open]');
   const iconClose = document.querySelector('[data-icon-close]');
+  const header = document.querySelector<HTMLElement>('[data-header]');
 
   function setOpen(open: boolean) {
     if (!toggle || !menu) return;
@@ -90,13 +114,35 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
     iconOpen?.classList.toggle('hidden', open);
     iconClose?.classList.toggle('hidden', !open);
     if (label) label.textContent = open ? 'Cerrar menú' : 'Abrir menú';
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    if (header) {
+      header.dataset['hidden'] = 'false';
+      header.dataset['scrolled'] = open ? 'true' : String(scrollY > 24);
+    }
+    if (open) menu.querySelector<HTMLElement>('a')?.focus();
   }
 
   toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+    if (!toggle || toggle.getAttribute('aria-expanded') !== 'true' || !header) return;
+    if (e.key === 'Escape') {
       setOpen(false);
       toggle.focus();
+      return;
+    }
+    // Mantiene el foco del teclado dentro del header mientras el menú está abierto.
+    if (e.key === 'Tab') {
+      const focusables = [...header.querySelectorAll<HTMLElement>('a[href], button')].filter(el => el.offsetParent !== null);
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last?.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first?.focus();
+      }
     }
   });
   matchMedia('(min-width: 48rem)').addEventListener('change', e => e.matches && setOpen(false));

@@ -33,7 +33,16 @@ const SiteSchema = z.object({
   analytics: z.object({ plausibleDomain: z.string() }),
   nav: z.array(z.object({ label: z.string(), href: z.string() })),
   garantias: z.array(z.string()),
-  hero: z.object({ antes: z.string(), palabras: z.array(z.string()).min(1), despues: z.string(), subtitulo: z.string() }),
+  hero: z.object({
+    etiqueta: z.string(),
+    lineas: z.array(z.string()).min(1),
+    subtitulo: z.string(),
+    pruebas: z.array(z.string()),
+  }),
+  servicios: z.array(z.object({ icono: z.enum(['pen', 'phone', 'search', 'chat']), titulo: z.string(), texto: z.string() })),
+  cuidado: z.object({ titulo: z.string(), texto: z.string(), cta: z.string() }),
+  carrusel: z.object({ rubros: z.array(z.string()), tecnologias: z.array(z.string()) }),
+  cifras: z.array(z.object({ valor: z.number(), sufijo: z.string(), texto: z.string() })),
   proceso: z.array(
     z.object({
       titulo: z.string(),

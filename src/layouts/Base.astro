@@ -68,5 +68,8 @@ const ogImage = new URL(image, Astro.site).href;
       >Saltar al contenido</a
     >
     <slot />
+    <script>
+      import '@/scripts/motion';
+    </script>
   </body>
 </html>

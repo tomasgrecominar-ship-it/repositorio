@@ -1,22 +1,25 @@
 ---
+/**
+ * Encabezado de sección: etiqueta corta (opcional), título y bajada.
+ * El título y la bajada entran por separado al hacer scroll.
+ */
 interface Props {
+  /** Se mantiene por compatibilidad; la numeración solo se usa en secuencias reales. */
   num?: string;
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   intro?: string;
   align?: 'left' | 'center';
   as?: 'h1' | 'h2';
+  tone?: 'dark' | 'light';
+  class?: string;
 }
-const { num, eyebrow, title, intro, align = 'left', as: Tag = 'h2' } = Astro.props;
+const { eyebrow, title, intro, align = 'left', as: Tag = 'h2', tone = 'dark', class: className = '' } = Astro.props;
 ---
 
-<div class:list={['max-w-3xl', align === 'center' && 'mx-auto text-center']} data-reveal>
-  <p class:list={['flex items-center gap-4', align === 'center' && 'justify-center']}>
-    {num && <span class="index-num">{num}</span>}
-    {num && <span class="h-px w-8 bg-accent/50" aria-hidden="true" />}
-    <span class="eyebrow">{eyebrow}</span>
-  </p>
-  <Tag class:list={['mt-5', Tag === 'h1' ? 'text-h1' : 'text-h2']}>{title}</Tag>
-  {intro && <p class="mt-5 text-lead text-soft">{intro}</p>}
+<div class:list={['max-w-3xl', align === 'center' && 'mx-auto text-center', className]}>
+  {eyebrow && <p class:list={['eyebrow', tone === 'light' && '!text-[#7a5f2c]']} data-reveal>{eyebrow}</p>}
+  <Tag class:list={['mt-4', Tag === 'h1' ? 'text-h1' : 'text-h2']} data-reveal style="--i:1">{title}</Tag>
+  {intro && <p class:list={['mt-6 max-w-2xl text-lead', tone === 'light' ? 'text-ink-soft' : 'text-soft', align === 'center' && 'mx-auto']} data-reveal style="--i:2">{intro}</p>}
   <slot />
 </div>

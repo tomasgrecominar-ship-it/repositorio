@@ -1,0 +1,46 @@
+---
+/** Qué hacemos: cuatro capacidades + la tarjeta del mantenimiento, que lleva a los planes. */
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import { PenTool, Smartphone, Search, MessageCircle, ShieldCheck, ArrowRight } from '@lucide/astro';
+import { site } from '@/lib/data';
+
+const iconos = { pen: PenTool, phone: Smartphone, search: Search, chat: MessageCircle } as const;
+---
+
+<section id="servicios" class="section">
+  <div class="container-site">
+    <SectionHeading eyebrow="Qué hacemos" title="Todo lo que tu sitio necesita para vender." intro="Diseño, programación, posicionamiento y contacto directo, resueltos por el mismo equipo." />
+
+    <div class="mt-16 grid gap-4 md:grid-cols-2 lg:grid-cols-12">
+      {
+        site.servicios.map((s, i) => {
+          const Icon = iconos[s.icono];
+          return (
+            <article class="card group p-8 lg:col-span-4" data-reveal style={`--i:${i % 3}`}>
+              <span class="grid size-12 place-items-center rounded-xl border border-line-2 text-accent transition-transform duration-500 group-hover:-translate-y-1">
+                <Icon class="size-5" aria-hidden="true" />
+              </span>
+              <h3 class="mt-8 font-display text-h3 font-bold">{s.titulo}</h3>
+              <p class="mt-3 text-soft">{s.texto}</p>
+            </article>
+          );
+        })
+      }
+      <article class="relative overflow-hidden rounded-2xl bg-bone p-8 text-ink md:col-span-2 lg:col-span-8 lg:p-10" data-reveal style="--i:1">
+        <div class="flex h-full flex-col justify-between gap-10 md:flex-row md:items-end">
+          <div class="max-w-xl">
+            <span class="grid size-12 place-items-center rounded-xl bg-ink text-accent">
+              <ShieldCheck class="size-5" aria-hidden="true" />
+            </span>
+            <h3 class="mt-8 font-display text-h2 font-bold">{site.cuidado.titulo}</h3>
+            <p class="mt-4 text-lg text-ink-soft">{site.cuidado.texto}</p>
+          </div>
+          <a href="#planes" class="btn btn-ink shrink-0 self-start md:self-auto">
+            {site.cuidado.cta}
+            <ArrowRight class="btn-icon btn-icon-move" aria-hidden="true" />
+          </a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

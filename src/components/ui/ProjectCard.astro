@@ -1,0 +1,169 @@
+---
+/**
+ * Pieza del portfolio: navegador con la captura real + celular superpuesto.
+ * Con mouse: se inclina levemente, una luz sigue al puntero y se reproduce un preview en video.
+ * Todo el bloque lleva al caso; "Abrir sitio" es un link aparte.
+ */
+import { Picture } from 'astro:assets';
+import { ArrowUpRight } from '@lucide/astro';
+import type { Trabajo } from '@/lib/data';
+import { show } from '@/lib/data';
+import { trabajoImg } from '@/lib/images';
+
+interface Props {
+  trabajo: Trabajo;
+  size?: 'lg' | 'md';
+  headingLevel?: 'h2' | 'h3';
+  class?: string;
+  /** Prioridad de carga (solo la primera pieza visible). */
+  eager?: boolean;
+}
+const { trabajo: t, size = 'lg', headingLevel: H = 'h3', class: className = '', eager = false } = Astro.props;
+const desktop = trabajoImg(t.imagenes.desktop);
+const mobile = trabajoImg(t.imagenes.mobile);
+const etiqueta = t.conceptual ? 'Concepto de diseño' : t.marcaFicticia ? 'Sitio real, con nombre cambiado' : 'Sitio real';
+const enVivo = show(t.url);
+const externo = enVivo?.startsWith('http');
+const sizes = size === 'lg' ? '(min-width: 1024px) 56vw, 92vw' : '(min-width: 1024px) 40vw, 92vw';
+---
+
+<article class:list={['project group relative', className]} data-preview data-tipo={t.conceptual ? 'concepto' : 'real'}>
+  <div class="project-stage relative" data-tilt data-reveal="media">
+    <div class="project-frame relative overflow-hidden rounded-2xl border border-line bg-bg-2 px-[6%] pt-[7%]">
+      <div class="project-glow pointer-events-none absolute inset-0" aria-hidden="true"></div>
+      <div class="project-browser browser relative">
+        <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="relative aspect-[16/10] overflow-hidden">
+          {
+            desktop && (
+              <Picture
+                src={desktop}
+                alt={`Página de inicio del sitio de ${t.nombre}`}
+                formats={['avif', 'webp']}
+                fallbackFormat="jpg"
+                widths={[480, 800, 1200]}
+                sizes={sizes}
+                class="project-shot size-full object-cover object-top"
+                loading={eager ? 'eager' : 'lazy'}
+              />
+            )
+          }
+          <video
+            class="project-video absolute inset-0 size-full object-cover object-top"
+            muted
+            playsinline
+            loop
+            preload="none"
+            aria-hidden="true"
+            tabindex="-1"
+            data-src={`/video/${t.slug}.mp4`}></video>
+        </div>
+      </div>
+      {
+        mobile && (
+          <div class="project-phone phone absolute right-[4%] bottom-[-6%] w-[22%]" aria-hidden="true">
+            <div class="aspect-[9/19.5]">
+              <Picture src={mobile} alt="" formats={['avif', 'webp']} fallbackFormat="jpg" widths={[160, 320]} sizes="(min-width: 1024px) 12vw, 22vw" class="size-full object-cover object-top" loading={eager ? 'eager' : 'lazy'} />
+            </div>
+          </div>
+        )
+      }
+      <span class="project-cta pointer-events-none absolute bottom-5 left-5 inline-flex items-center gap-2 rounded-full bg-text px-4 py-2 text-sm font-semibold text-ink" aria-hidden="true">
+        Ver el caso
+        <ArrowUpRight class="size-4" />
+      </span>
+    </div>
+  </div>
+
+  <div class="mt-6 flex flex-wrap items-start justify-between gap-x-6 gap-y-3" data-reveal style="--i:1">
+    <div>
+      <p class="text-sm text-muted">{etiqueta}</p>
+      <H class:list={['mt-1 font-display font-bold', size === 'lg' ? 'text-h3' : 'text-[1.375rem] leading-tight']}>
+        <a href={`/trabajos/${t.slug}`} class="project-link after:absolute after:inset-0 after:z-10 after:content-['']">
+          {t.nombre}
+        </a>
+      </H>
+      <p class="mt-1 text-soft">{t.rubro}</p>
+    </div>
+    {
+      enVivo && (
+        <a
+          href={enVivo}
+          class="relative z-20 inline-flex items-center gap-1.5 rounded-full border border-line-2 px-4 py-2 text-sm text-soft transition-colors hover:border-accent hover:text-text"
+          {...(externo ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+        >
+          {t.conceptual ? 'Abrir la demo' : 'Abrir el sitio'}
+          <ArrowUpRight class="size-4" aria-hidden="true" />
+          {externo && <span class="sr-only">(se abre en otra pestaña)</span>}
+        </a>
+      )
+    }
+  </div>
+</article>
+
+<style>
+  .project-frame {
+    background:
+      radial-gradient(90% 70% at 50% 0%, #1f1a12, transparent 70%),
+      var(--color-bg-2);
+    view-transition-name: var(--vt, none);
+  }
+  .project-glow {
+    z-index: 3;
+    opacity: 0;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 30%), rgb(229 211 168 / 0.12), transparent 60%);
+    transition: opacity 500ms;
+  }
+  .project-video {
+    opacity: 0;
+    transition: opacity 400ms;
+  }
+  [data-playing='true'] .project-video {
+    opacity: 1;
+  }
+  .project-cta {
+    z-index: 4;
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity 300ms,
+      transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .project-browser {
+    transform-origin: 50% 0;
+  }
+  .project-shot,
+  .project-browser,
+  .project-phone,
+  .project-stage {
+    transition: transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .project:focus-within .project-cta,
+  .project:hover .project-cta {
+    opacity: 1;
+    transform: none;
+  }
+  .project:focus-within .project-glow,
+  .project:hover .project-glow {
+    opacity: 1;
+  }
+  .project-link:focus-visible {
+    outline: none;
+  }
+  .project:has(.project-link:focus-visible) .project-frame {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .project-stage {
+      transform: perspective(1400px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    }
+    .project:hover .project-browser {
+      transform: scale(1.03);
+    }
+    .project:hover .project-phone {
+      transform: translateY(-8px);
+    }
+  }
+</style>

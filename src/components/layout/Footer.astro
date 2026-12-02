@@ -15,7 +15,7 @@ const legales = [
 <footer class="border-t border-line bg-bg">
   <div class="container-site grid gap-14 py-16 md:grid-cols-2 md:py-20 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
     <div>
-      <a href="/" aria-label="Kila Estudio — Inicio" class="inline-block">
+      <a href="/" aria-label="Kila Estudio, ir al inicio" class="inline-block">
         <Logo variant="stacked" decorative class="h-auto w-36" />
       </a>
       <p class="mt-6 max-w-xs text-sm text-muted">{site.descripcion}</p>
@@ -89,4 +89,18 @@ const legales = [
       </div>
     </div>
   </div>
+
+  <!-- Firma: KILA gigante, recortado por el borde inferior -->
+  <div class="pointer-events-none overflow-hidden select-none" aria-hidden="true">
+    <p class="footer-sign -mb-[0.2em] text-center font-display text-[31vw] leading-[0.8] font-extrabold tracking-[-0.04em]" data-parallax style="--parallax:24px">KILA</p>
+  </div>
 </footer>
+
+<style>
+  .footer-sign {
+    background: linear-gradient(180deg, rgb(200 169 106 / 0.22), rgb(200 169 106 / 0.02) 85%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+</style>

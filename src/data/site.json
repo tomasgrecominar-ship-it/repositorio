@@ -61,17 +61,18 @@
     "items": []
   },
   "hero": {
-    "antes": "Sitios web que hacen que tu",
-    "palabras": [
-      "negocio",
-      "estudio",
-      "consultorio",
-      "tienda",
-      "marca",
-      "PyME"
+    "etiqueta": "Estudio de diseño web en Buenos Aires",
+    "lineas": [
+      "Sitios web a medida",
+      "para PyMEs",
+      "y profesionales."
     ],
-    "despues": "se vea como lo que realmente es.",
-    "subtitulo": "Diseño y desarrollo web a medida para PyMEs y profesionales de Argentina."
+    "subtitulo": "Diseñamos y programamos tu sitio desde cero, y después lo cuidamos todos los meses: hosting, seguridad, cambios y soporte por WhatsApp. Vos seguís con tu negocio.",
+    "pruebas": [
+      "Respuesta en menos de 24 h hábiles",
+      "Dominio a tu nombre",
+      "Diseño a medida, sin plantillas"
+    ]
   },
   "proceso": [
     {
@@ -133,24 +134,82 @@
   ],
   "porQue": [
     {
+      "titulo": "Hecho para tu marca",
+      "texto": "Un sitio que se ve como tu negocio, no como el de al lado. Diseño, textos e imágenes pensados para quien te compra."
+    },
+    {
+      "titulo": "Rápido y seguro",
+      "texto": "Carga veloz desde el celular, conexión segura (HTTPS) y buenas prácticas de seguridad desde el primer día."
+    },
+    {
+      "titulo": "Tuyo, y cuidado",
+      "texto": "El dominio está a tu nombre y el contenido es tuyo. Si querés, nosotros nos ocupamos del resto todos los meses."
+    }
+  ],
+  "servicios": [
+    {
+      "icono": "pen",
       "titulo": "Diseño a medida",
-      "texto": "Cada sitio se diseña desde cero para tu marca. No usamos plantillas compradas."
+      "texto": "Cada sitio se diseña desde cero para tu marca y tus clientes. Nada de plantillas compradas."
     },
     {
-      "titulo": "Velocidad",
-      "texto": "Sitios estáticos que cargan en un instante, incluso con datos móviles. Google lo tiene en cuenta."
+      "icono": "phone",
+      "titulo": "Pensado para el celular",
+      "texto": "La mayoría de tus clientes te va a encontrar desde el teléfono. Diseñamos primero para esa pantalla."
     },
     {
-      "titulo": "Seguridad",
-      "texto": "HTTPS, cabeceras de seguridad y sin bases de datos ni paneles expuestos a ataques."
+      "icono": "search",
+      "titulo": "Listo para Google",
+      "texto": "Títulos, descripciones, velocidad y datos estructurados para que te encuentren cuando te buscan."
     },
     {
-      "titulo": "Contrato claro",
-      "texto": "Alcance, plazos, rondas de cambios y forma de pago por escrito antes de empezar."
+      "icono": "chat",
+      "titulo": "Consultas directas",
+      "texto": "Botón de WhatsApp y formulario que te llega al mail, para que cada visita pueda convertirse en un cliente."
+    }
+  ],
+  "cuidado": {
+    "titulo": "Y después, lo cuidamos.",
+    "texto": "Con el mantenimiento mensual nos ocupamos del hosting, la seguridad, las actualizaciones y los cambios que necesites, con soporte por WhatsApp. Vos no tenés que pensar en la parte técnica.",
+    "cta": "Mirá los planes"
+  },
+  "carrusel": {
+    "rubros": [
+      "Consultorios y clínicas",
+      "Estudios profesionales",
+      "Comercios",
+      "Gastronomía",
+      "Inmobiliarias",
+      "Tiendas online",
+      "Talleres y servicios",
+      "Emprendimientos"
+    ],
+    "tecnologias": [
+      "Astro",
+      "WordPress",
+      "WooCommerce",
+      "Mercado Pago",
+      "Tailwind CSS",
+      "TypeScript",
+      "GSAP",
+      "Google Search Console"
+    ]
+  },
+  "cifras": [
+    {
+      "valor": 7,
+      "sufijo": " días",
+      "texto": "hábiles: el plazo de entrega más corto, en el plan Presencia."
     },
     {
-      "titulo": "100% tuyo",
-      "texto": "El dominio está a tu nombre, el contenido es tuyo y el código se entrega con el pago final."
+      "valor": 100,
+      "sufijo": "/100",
+      "texto": "en Lighthouse de Google para este mismo sitio, en rendimiento, accesibilidad y SEO."
+    },
+    {
+      "valor": 24,
+      "sufijo": " h",
+      "texto": "hábiles como máximo para responder tu consulta."
     }
   ]
 }

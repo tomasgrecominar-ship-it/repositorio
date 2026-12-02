@@ -1,42 +1,84 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/bricolage-grotesque/wght.css';
 @import '@fontsource-variable/inter/wght.css';
+@import 'lenis/dist/lenis.css';
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Kila Estudio — sistema visual "galería de noche"
+   El sitio apaga las luces y los trabajos son la fuente de luz. El dorado marca
+   interacción y firma, no decoración.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Fuentes de respaldo con métricas ajustadas a Bricolage/Inter: evitan saltos de
+   diseño (CLS) mientras cargan las fuentes reales. Valores medidos con fontkit. */
+@font-face {
+  font-family: 'Bricolage Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold');
+  font-weight: 700;
+  size-adjust: 102%;
+  ascent-override: 91%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans');
+  size-adjust: 106%;
+  ascent-override: 91%;
+  descent-override: 23%;
+  line-gap-override: 0%;
+}
 
 /* ───────────────────────────── Tokens ───────────────────────────── */
 @theme {
-  --color-bg: #0a0a0a;
-  --color-bg-2: #111111;
-  --color-bg-3: #161616;
-  --color-line: #1f1f1f;
-  --color-line-2: #2c2c2c;
-  --color-text: #f5f5f2;
-  --color-soft: #c9c9c4;
-  --color-muted: #8a8a85;
-  --color-accent: #c8a96a;
-  --color-accent-2: #e8d9b5;
+  /* Color */
+  --color-bg: #0a0a0a; /* tinta */
+  --color-bg-2: #141414; /* carbón: superficies */
+  --color-bg-3: #1b1b1b;
+  --color-line: #242424; /* grafito: bordes */
+  --color-line-2: #333333;
+  --color-text: #f2efe8; /* hueso */
+  --color-soft: #cfcbc3;
+  --color-muted: #a29e96; /* piedra: 7:1 sobre carbón */
+  --color-accent: #c8a96a; /* champagne */
+  --color-accent-2: #e5d3a8;
   --color-accent-dark: #a3854a;
+  --color-bone: #f2efe8; /* sección clara */
+  --color-ink: #0a0a0a;
+  --color-ink-soft: #4a463f; /* texto secundario sobre hueso: 8:1 */
 
-  --font-display: 'Bricolage Grotesque Variable', 'Arial Black', system-ui, sans-serif;
-  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Tipografía: dos familias, roles claros */
+  --font-display: 'Bricolage Grotesque Variable', 'Bricolage Fallback', system-ui, sans-serif;
+  --font-sans: 'Inter Variable', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  /* Escala tipográfica fluida (375px → 1440px) */
-  --text-hero: clamp(2.5rem, 1.55rem + 3vw, 4.25rem);
-  --text-hero--line-height: 1.04;
-  --text-hero--letter-spacing: -0.03em;
-  --text-h1: clamp(2.25rem, 1.5rem + 3.4vw, 4.5rem);
+  /* Escala fluida (375 px → 1440 px), relación ~1,25 */
+  --text-display: clamp(2.75rem, 1.15rem + 6.4vw, 6.5rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.04em;
+  --text-hero: clamp(2.5rem, 1.4rem + 4.6vw, 5.25rem);
+  --text-hero--line-height: 1;
+  --text-hero--letter-spacing: -0.035em;
+  --text-h1: clamp(2.375rem, 1.45rem + 3.9vw, 4.75rem);
   --text-h1--line-height: 1.02;
   --text-h1--letter-spacing: -0.03em;
-  --text-h2: clamp(1.875rem, 1.35rem + 2.3vw, 3.25rem);
-  --text-h2--line-height: 1.08;
-  --text-h2--letter-spacing: -0.025em;
-  --text-h3: clamp(1.375rem, 1.2rem + 0.75vw, 1.75rem);
-  --text-h3--line-height: 1.2;
-  --text-h3--letter-spacing: -0.015em;
-  --text-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --text-h2: clamp(2rem, 1.35rem + 2.75vw, 3.8rem);
+  --text-h2--line-height: 1.05;
+  --text-h2--letter-spacing: -0.03em;
+  --text-h3: clamp(1.375rem, 1.18rem + 0.8vw, 1.9rem);
+  --text-h3--line-height: 1.18;
+  --text-h3--letter-spacing: -0.02em;
+  --text-lead: clamp(1.0625rem, 0.98rem + 0.4vw, 1.3rem);
   --text-lead--line-height: 1.6;
 
-  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --container-site: 76rem;
+  /* Movimiento */
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 150ms;
+  --dur-ui: 300ms;
+  --dur-reveal: 700ms;
+  --dur-hero: 900ms;
+
+  --container-site: 80rem;
 }
 
 /* ───────────────────────────── Base ───────────────────────────── */
@@ -47,8 +89,9 @@
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: 6rem;
   }
+  /* Scroll suave nativo solo si no está Lenis (que se encarga en desktop) */
   @media (prefers-reduced-motion: no-preference) {
-    html {
+    html:not(.lenis) {
       scroll-behavior: smooth;
     }
   }
@@ -57,8 +100,8 @@
     background: var(--color-bg);
     color: var(--color-text);
     font-family: var(--font-sans);
-    font-size: 1rem;
-    line-height: 1.65;
+    font-size: 1.0625rem;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -68,7 +111,7 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    font-weight: 750;
+    font-weight: 700;
     text-wrap: balance;
   }
   p {
@@ -78,11 +121,10 @@
     background: var(--color-accent);
     color: var(--color-bg);
   }
-  /* Foco visible dorado en todo el sitio */
+  /* Foco visible dorado que respeta el radio del elemento */
   :focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
-    border-radius: 2px;
   }
   :focus:not(:focus-visible) {
     outline: none;
@@ -92,6 +134,9 @@
   video {
     max-width: 100%;
   }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
 }
 
 /* ───────────────────────────── Componentes ───────────────────────────── */
@@ -100,115 +145,174 @@
     width: 100%;
     max-width: var(--container-site);
     margin-inline: auto;
-    padding-inline: 1rem;
+    padding-inline: 1.25rem;
     @media (width >= 48rem) {
       padding-inline: 2rem;
     }
   }
+  .section {
+    padding-block: clamp(5.5rem, 3rem + 9vw, 11rem);
+  }
+  .section-tight {
+    padding-block: clamp(3.5rem, 2rem + 5vw, 6.5rem);
+  }
 
-  /* Etiqueta en mayúsculas pequeñas con tracking amplio */
+  /* Etiqueta corta sobre un título, en caja de oración (sin mayúsculas forzadas) */
   .eyebrow {
     font-family: var(--font-sans);
-    font-size: 0.75rem;
+    font-size: 0.9375rem;
     font-weight: 500;
     line-height: 1.4;
-    letter-spacing: 0.28em;
-    text-transform: uppercase;
     color: var(--color-accent);
   }
 
-  /* Numeración 01 / 02 / 03 */
+  /* Numeración: solo para secuencias reales (proceso) */
   .index-num {
     font-family: var(--font-sans);
     font-variant-numeric: tabular-nums;
-    font-size: 0.75rem;
-    letter-spacing: 0.2em;
+    font-size: 0.875rem;
+    font-weight: 500;
     color: var(--color-accent);
   }
 
-  /* Botones */
+  /* Botones: el relleno se expande desde la izquierda al pasar el mouse */
   .btn {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.625rem;
-    min-height: 3rem;
-    padding: 0.75rem 1.5rem;
+    min-height: 3.25rem;
+    padding: 0.8rem 1.6rem;
     font-family: var(--font-sans);
-    font-size: 0.9375rem;
+    font-size: 1rem;
     font-weight: 600;
     line-height: 1.2;
-    letter-spacing: 0.01em;
     border: 1px solid transparent;
     border-radius: 999px;
-    transition:
-      background-color 0.25s var(--ease-out-soft),
-      color 0.25s var(--ease-out-soft),
-      border-color 0.25s var(--ease-out-soft),
-      transform 0.25s var(--ease-out-soft);
     white-space: nowrap;
     cursor: pointer;
+    transition:
+      color var(--dur-ui) var(--ease-out-soft),
+      border-color var(--dur-ui) var(--ease-out-soft),
+      transform var(--dur-micro) var(--ease-out-soft);
+  }
+  .btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 450ms var(--ease-out-soft);
+  }
+  .btn:hover::before {
+    transform: scaleX(1);
   }
   .btn:active {
-    transform: translateY(1px);
+    transform: scale(0.98);
+  }
+  .btn-icon {
+    width: 1.125rem;
+    height: 1.125rem;
+    flex: none;
+    transition: transform var(--dur-ui) var(--ease-out-soft);
+  }
+  .btn:hover .btn-icon-move {
+    transform: translateX(4px);
   }
   .btn-primary {
     background: var(--color-accent);
     color: var(--color-bg);
   }
-  .btn-primary:hover {
+  .btn-primary::before {
     background: var(--color-accent-2);
   }
   .btn-secondary {
     border-color: var(--color-accent);
     color: var(--color-accent);
   }
-  .btn-secondary:hover {
+  .btn-secondary::before {
     background: var(--color-accent);
+  }
+  .btn-secondary:hover {
     color: var(--color-bg);
   }
   .btn-ghost {
     color: var(--color-text);
     border-color: var(--color-line-2);
   }
+  .btn-ghost::before {
+    background: var(--color-text);
+  }
   .btn-ghost:hover {
+    color: var(--color-bg);
     border-color: var(--color-text);
   }
+  /* Versión para fondo claro */
+  .btn-ink {
+    background: var(--color-ink);
+    color: var(--color-bone);
+  }
+  .btn-ink::before {
+    background: var(--color-accent);
+  }
+  .btn-ink:hover {
+    color: var(--color-ink);
+  }
+  .btn-outline-ink {
+    border-color: rgb(10 10 10 / 0.25);
+    color: var(--color-ink);
+  }
+  .btn-outline-ink::before {
+    background: var(--color-ink);
+  }
+  .btn-outline-ink:hover {
+    color: var(--color-bone);
+  }
   .btn-sm {
-    min-height: 2.5rem;
-    padding: 0.5rem 1.125rem;
-    font-size: 0.875rem;
-  }
-  .btn .arrow {
-    transition: transform 0.25s var(--ease-out-soft);
-  }
-  .btn:hover .arrow {
-    transform: translateX(3px);
+    min-height: 2.75rem;
+    padding: 0.55rem 1.15rem;
+    font-size: 0.9375rem;
   }
 
-  /* Link subrayado dorado animado */
+  /* Links: subrayado que crece desde la izquierda */
   .link {
     color: var(--color-text);
-    text-decoration: underline;
-    text-decoration-color: var(--color-accent);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.3em;
+    text-decoration: none;
+    background-image: linear-gradient(currentColor, currentColor), linear-gradient(var(--color-accent), var(--color-accent));
+    background-size:
+      0% 1px,
+      100% 1px;
+    background-position:
+      0 100%,
+      0 100%;
+    background-repeat: no-repeat;
+    padding-bottom: 2px;
     transition:
-      color 0.2s,
-      text-decoration-color 0.2s;
+      background-size 450ms var(--ease-out-soft),
+      color var(--dur-ui);
   }
   .link:hover {
-    color: var(--color-accent-2);
+    background-size:
+      100% 1px,
+      100% 1px;
   }
   /* Links sueltos (fuera de un párrafo): área táctil de al menos 24 px (WCAG 2.2). */
   .link.inline-block {
     padding-block: 0.125rem;
   }
 
-  /* Card */
+  /* Card: borde de 1 px con luz cenital (borde superior más claro), sin sombra gris */
   .card {
+    position: relative;
     background: var(--color-bg-2);
     border: 1px solid var(--color-line);
+    border-radius: 1rem;
+    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.035), transparent 40%);
   }
 
   /* Separador de 1px */
@@ -222,27 +326,28 @@
   .field-label {
     display: block;
     margin-bottom: 0.5rem;
-    font-size: 0.75rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--color-muted);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-soft);
   }
   .field {
     width: 100%;
-    min-height: 3rem;
-    padding: 0.75rem 1rem;
-    background: var(--color-bg-2);
+    min-height: 3.25rem;
+    padding: 0.8rem 1rem;
+    background: var(--color-bg);
     color: var(--color-text);
     border: 1px solid var(--color-line-2);
-    border-radius: 0.375rem;
+    border-radius: 0.75rem;
     font: inherit;
-    transition: border-color 0.2s;
+    transition:
+      border-color var(--dur-ui),
+      background-color var(--dur-ui);
   }
   .field::placeholder {
-    color: #6f6f6b;
+    color: #85817a;
   }
   .field:hover {
-    border-color: #3a3a3a;
+    border-color: #4a4a4a;
   }
   .field:focus-visible {
     outline: 2px solid var(--color-accent);
@@ -252,29 +357,66 @@
   .field[aria-invalid='true'] {
     border-color: #e0806b;
   }
+
+  /* Marco de navegador mínimo para los mockups */
+  .browser {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--color-line-2);
+    border-radius: 0.75rem;
+    background: #161616;
+    box-shadow: 0 40px 80px -40px rgb(0 0 0 / 0.9);
+  }
+  .browser-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    padding-inline: 12px;
+    border-bottom: 1px solid var(--color-line);
+    background: #121212;
+  }
+  .browser-bar i {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: #2e2e2e;
+  }
+  .phone {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #2e2e2e;
+    border-radius: 1.4rem;
+    background: #121212;
+    padding: 4px;
+    box-shadow: 0 30px 60px -25px rgb(0 0 0 / 0.95);
+  }
+  .phone > div {
+    overflow: hidden;
+    border-radius: 1.15rem;
+  }
 }
 
-/* ───────────────────────────── Efectos premium ───────────────────────────── */
+/* ───────────────────────────── Utilidades ───────────────────────────── */
 @layer utilities {
-  /* Grano sutil sobre el negro */
+  /* Grano sutil sobre el negro (estático) */
   .grain {
     position: relative;
     isolation: isolate;
   }
   .grain::after {
     content: '';
-    position: absolute;
+    position: fixed;
     inset: 0;
-    z-index: -1;
+    z-index: 60;
     pointer-events: none;
-    opacity: 0.055;
+    opacity: 0.035;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
-  /* Degradado radial dorado casi invisible */
+  /* Luz dorada difusa (solo hero y CTA final) */
   .glow-gold {
-    background-image: radial-gradient(55% 60% at 50% 35%, rgb(200 169 106 / 0.09), transparent 70%);
+    background-image: radial-gradient(55% 60% at 50% 35%, rgb(200 169 106 / 0.08), transparent 70%);
   }
-  /* Texto dorado metálico */
   .text-gold-gradient {
     background: linear-gradient(180deg, #ebddb8 0%, #c8a96a 55%, #a3854a 100%);
     -webkit-background-clip: text;
@@ -283,29 +425,150 @@
   }
 }
 
-/* ───────────────────────────── Animación al hacer scroll ─────────────────────────────
-   Los elementos con [data-reveal] aparecen suavemente al entrar en pantalla.
-   CSS puro (scroll-driven animations): sin JavaScript, compatible con una CSP estricta.
-   En navegadores sin soporte o con "reducir movimiento" se ven directamente. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
+/* ═══════════════════════════ MOVIMIENTO ═══════════════════════════
+   Solo transform y opacity. Todo se desactiva con "reducir movimiento".
+   1) Entradas al hacer scroll: CSS scroll-driven (sin JS). En navegadores sin
+      soporte, src/scripts/motion.ts agrega .reveal-io y usa IntersectionObserver.
+   2) Cada tipo de contenido tiene su entrada: textos suben (up), imágenes suben
+      y escalan (media), listas se escalonan con --i. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
     [data-reveal] {
-      animation: reveal linear both;
+      animation: reveal-up linear both;
       animation-timeline: view();
-      animation-range: entry 5% entry 55%;
+      animation-range: entry calc(4% + var(--i, 0) * 5%) entry calc(48% + var(--i, 0) * 5%);
+    }
+    [data-reveal='media'] {
+      animation-name: reveal-media;
+    }
+    [data-reveal='fade'] {
+      animation-name: reveal-fade;
+    }
+    /* Parallax suave atado al scroll (solo translate) */
+    [data-parallax] {
+      animation: parallax linear both;
+      animation-timeline: view();
     }
   }
+  /* Respaldo con IntersectionObserver */
+  .reveal-io [data-reveal] {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity var(--dur-reveal) var(--ease-out-soft),
+      transform var(--dur-reveal) var(--ease-out-soft);
+    transition-delay: calc(var(--i, 0) * 70ms);
+  }
+  .reveal-io [data-reveal='media'] {
+    transform: translateY(48px) scale(0.96);
+  }
+  .reveal-io [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
 }
-@keyframes reveal {
+@keyframes reveal-up {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(28px);
   }
   to {
     opacity: 1;
     transform: none;
   }
 }
+@keyframes reveal-media {
+  from {
+    opacity: 0;
+    transform: translateY(56px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes reveal-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes parallax {
+  from {
+    transform: translateY(var(--parallax, 40px));
+  }
+  to {
+    transform: translateY(calc(var(--parallax, 40px) * -1));
+  }
+}
+
+/* Carrusel infinito (lista duplicada con aria-hidden) */
+.marquee {
+  --marquee-dur: 45s;
+  display: flex;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track {
+  display: flex;
+  flex: none;
+  gap: 3rem;
+  padding-right: 3rem;
+  animation: marquee var(--marquee-dur) linear infinite;
+}
+.marquee[data-dir='rev'] .marquee-track {
+  animation-direction: reverse;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* Header inteligente: se esconde al bajar y vuelve al subir */
+[data-header] {
+  transition:
+    transform 400ms var(--ease-out-soft),
+    background-color var(--dur-ui),
+    border-color var(--dur-ui);
+}
+[data-header][data-hidden='true'] {
+  transform: translateY(-100%);
+}
+
+/* Transiciones entre páginas (View Transitions nativas entre documentos) */
+@view-transition {
+  navigation: auto;
+}
+[data-header] {
+  view-transition-name: site-header;
+}
+::view-transition-old(root) {
+  animation: vt-out 220ms var(--ease-io) both;
+}
+::view-transition-new(root) {
+  animation: vt-in 420ms var(--ease-out-soft) both;
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* Interruptor global: "reducir movimiento" apaga todo */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -313,6 +576,18 @@
     animation-duration: 1ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+  .marquee-track {
+    animation: none !important;
+  }
+  @view-transition {
+    navigation: none;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }
 

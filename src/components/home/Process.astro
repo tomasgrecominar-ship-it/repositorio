@@ -1,27 +1,57 @@
 ---
+/** Proceso: secuencia real de 4 pasos, con una línea que se completa al hacer scroll. */
 import SectionHeading from '@/components/ui/SectionHeading.astro';
+import { ArrowRight } from '@lucide/astro';
 import { site } from '@/lib/data';
 ---
 
-<section id="proceso" class="py-24 md:py-36">
+<section id="proceso" class="section border-t border-line">
   <div class="container-site">
-    <SectionHeading num="03" eyebrow="Proceso" title="Cuatro pasos, sin sorpresas." intro="Sabés en todo momento en qué etapa está tu sitio y qué sigue." />
-    <ol class="mt-16 grid border-t border-line md:grid-cols-2 lg:grid-cols-4">
-      {
-        site.proceso.map((paso, i) => (
-          <li class="relative border-b border-line py-10 md:px-8 md:odd:border-r lg:border-r lg:border-b-0 lg:last:border-r-0 lg:first:pl-0" data-reveal style={`--reveal-i:${i}`}>
-            <span class="font-display text-[4rem] leading-none font-extrabold text-transparent [-webkit-text-stroke:1px_var(--color-accent)]" aria-hidden="true">
-              {String(i + 1).padStart(2, '0')}
-            </span>
-            <h3 class="mt-8 font-display text-h3 font-bold">
-              <span class="sr-only">Paso {i + 1}: </span>
-              {paso.titulo}
-            </h3>
-            <p class="mt-3 text-soft">{paso.texto}</p>
-          </li>
-        ))
-      }
-    </ol>
-    <a href="/proceso" class="link mt-10 inline-block">Cómo trabajamos, en detalle</a>
+    <SectionHeading eyebrow="Cómo trabajamos" title="Cuatro pasos, sin sorpresas." intro="Sabés en todo momento en qué etapa está tu sitio y qué sigue." />
+    <div class="process relative mt-16 md:mt-20">
+      <div class="absolute top-[1.375rem] right-0 left-0 hidden h-px bg-line lg:block" aria-hidden="true">
+        <div class="process-line h-full origin-left bg-accent"></div>
+      </div>
+      <ol class="grid gap-12 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+        {
+          site.proceso.map((paso, i) => (
+            <li class="relative" data-reveal style={`--i:${i}`}>
+              <span class="relative grid size-11 place-items-center rounded-full border border-accent/60 bg-bg font-display text-sm font-bold text-accent">
+                <span class="sr-only">Paso </span>
+                {i + 1}
+              </span>
+              <h3 class="mt-8 font-display text-h3 font-bold">{paso.titulo}</h3>
+              <p class="mt-3 text-soft">{paso.texto}</p>
+              <p class="mt-5 text-sm text-muted">
+                Te llevás: <span class="text-soft">{paso.entregable}</span>
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+    <a href="/proceso" class="link mt-14 inline-flex items-center gap-2">
+      Cómo trabajamos, en detalle <ArrowRight class="size-4" aria-hidden="true" />
+    </a>
   </div>
 </section>
+
+<style>
+  .process-line {
+    transform: scaleX(1);
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .process-line {
+        animation: process-line linear both;
+        animation-timeline: view();
+        animation-range: entry 20% cover 55%;
+      }
+    }
+  }
+  @keyframes process-line {
+    from {
+      transform: scaleX(0);
+    }
+  }
+</style>
