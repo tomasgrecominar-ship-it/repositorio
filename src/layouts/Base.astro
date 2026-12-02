@@ -5,6 +5,7 @@ import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff
 import JsonLd from '@/components/seo/JsonLd.astro';
 import Analytics from '@/components/seo/Analytics.astro';
 import Intro from '@/components/layout/Intro.astro';
+import introUrl from '@/scripts/intro.js?url';
 import { site } from '@/lib/data';
 import { organizacion, sitioWeb } from '@/lib/schema';
 
@@ -15,11 +16,15 @@ interface Props {
   image?: string;
   noindex?: boolean;
   bodyClass?: string;
+  /** Intro de marca (solo la home). */
+  intro?: boolean;
+  /** Texto alternativo de la imagen para redes. */
+  imageAlt?: string;
   /** Datos estructurados extra de la página (Schema.org). */
   schema?: Record<string, unknown>[];
 }
 
-const { title, description = site.descripcion, image = '/og/kila-og.png', noindex = false, bodyClass = '', schema = [] } = Astro.props;
+const { title, description = site.descripcion, image = '/og/kila-og.png', noindex = false, bodyClass = '', schema = [], intro = false, imageAlt = 'Kila Estudio, diseño web a medida para PyMEs' } = Astro.props;
 const fullTitle = title === site.nombre ? `${site.nombre} — Sitios web a medida` : `${title} · ${site.nombre}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(image, Astro.site).href;
@@ -30,7 +35,7 @@ const ogImage = new URL(image, Astro.site).href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <script is:inline src="/scripts/intro.js"></script>
+    {intro && <script is:inline src={introUrl} />}
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex, nofollow" /> : <link rel="canonical" href={canonical} />}
@@ -52,7 +57,7 @@ const ogImage = new URL(image, Astro.site).href;
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Kila Estudio — Sitios web a medida" />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
@@ -69,7 +74,7 @@ const ogImage = new URL(image, Astro.site).href;
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-accent focus:px-5 focus:py-3 focus:text-bg focus:font-semibold"
       >Saltar al contenido</a
     >
-    <Intro />
+    {intro && <Intro />}
     <slot />
     <script>
       import '@/scripts/motion';

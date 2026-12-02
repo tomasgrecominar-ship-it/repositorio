@@ -40,7 +40,7 @@ const filtros = [
 
       <div class="mt-14 grid gap-x-10 gap-y-20 md:grid-cols-2" data-grilla>
         {trabajos.map((t, i) => (
-          <ProjectCard trabajo={t} headingLevel="h2" size={i === 0 ? 'lg' : 'md'} eager={i < 2} />
+          <ProjectCard trabajo={t} headingLevel="h2" size={i === 0 ? 'lg' : 'md'} eager={i === 0} />
         ))}
       </div>
 

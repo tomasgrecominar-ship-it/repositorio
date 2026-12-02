@@ -27,12 +27,11 @@ export default defineConfig({
     sitemap({
       // Páginas internas que no deben indexarse.
       filter: page => !/\/(design-system|demos|404)/.test(page),
-      lastmod: new Date(),
     }),
   ],
   vite: {
     plugins: [tailwindcss()],
     // Nunca inlinear scripts: la CSP no permite 'unsafe-inline' en scripts.
-    build: { assetsInlineLimit: 0 },
+    build: { assetsInlineLimit: (file) => (file.endsWith('.css') ? undefined : false) },
   },
 });

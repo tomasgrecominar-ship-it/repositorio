@@ -58,7 +58,7 @@ if (header) {
     { passive: true },
   );
   header.addEventListener('focusin', () => (header.dataset['hidden'] = 'false'));
-  update();
+  requestAnimationFrame(update);
 }
 
 /* 4. Contadores: animan solo la cifra visible; el valor real está en el DOM para lectores */

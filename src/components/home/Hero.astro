@@ -94,10 +94,10 @@ const ciclo = piezas.length * 5; // segundos
                   formats={['avif', 'webp']}
                   fallbackFormat="jpg"
                   widths={[640, 960, 1280]}
-                  sizes="(min-width: 1024px) 48vw, 90vw"
+                  sizes="(min-width: 1280px) 440px, (min-width: 1024px) 34vw, 76vw"
                   class="size-full object-cover object-top"
                   loading={i === 0 ? 'eager' : 'lazy'}
-                  fetchpriority={i === 0 ? 'high' : 'auto'}
+                  fetchpriority={i === 0 ? 'high' : 'low'}
                 />
               </div>
             ))}
@@ -113,7 +113,7 @@ const ciclo = piezas.length * 5; // segundos
                   formats={['avif', 'webp']}
                   fallbackFormat="jpg"
                   widths={[200, 400]}
-                  sizes="120px"
+                  sizes="(min-width: 1024px) 150px, 26vw"
                   class="size-full object-cover object-top"
                   loading={i === 0 ? 'eager' : 'lazy'}
                 />
@@ -159,12 +159,10 @@ const ciclo = piezas.length * 5; // segundos
       animation-delay: calc(var(--d) + var(--intro-delay, 0ms));
     }
     .hero-stage {
-      opacity: 0;
-      transform: translateY(40px) scale(0.96);
+      transform: translateY(24px);
       animation: hero-in 1000ms cubic-bezier(0.16, 1, 0.3, 1) calc(300ms + var(--intro-delay, 0ms)) forwards;
     }
     .hero-device .phone {
-      opacity: 0;
       animation: hero-phone 900ms cubic-bezier(0.16, 1, 0.3, 1) calc(650ms + var(--intro-delay, 0ms)) forwards;
     }
     /* Las pantallas se alternan con un fundido cada 5 s */
@@ -194,7 +192,6 @@ const ciclo = piezas.length * 5; // segundos
   }
   @keyframes hero-phone {
     from {
-      opacity: 0;
       transform: translateY(30px);
     }
     to {
@@ -222,5 +219,14 @@ const ciclo = piezas.length * 5; // segundos
     to {
       transform: translate3d(-18vw, 14vh, 0) scale(1.15);
     }
+  }
+  /* Con la intro, el hero ya está armado detrás de la cortina: se ve completo al abrirse. */
+  :global(html.is-intro) .hero-line > span,
+  :global(html.is-intro) .hero-in,
+  :global(html.is-intro) .hero-stage,
+  :global(html.is-intro) .hero-device .phone {
+    animation: none;
+    opacity: 1;
+    transform: none;
   }
 </style>

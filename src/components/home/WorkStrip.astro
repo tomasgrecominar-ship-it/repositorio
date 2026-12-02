@@ -10,8 +10,8 @@ import { trabajoImg } from '@/lib/images';
 
 const desktop = trabajos.map(t => ({ t, img: trabajoImg(t.imagenes.desktop) })).filter(x => x.img);
 const filas = [
-  { items: desktop, dir: undefined, ratio: 'aspect-[16/10] w-[clamp(16rem,30vw,30rem)]' },
-  { items: [...desktop].reverse(), dir: 'rev', ratio: 'aspect-[16/10] w-[clamp(14rem,24vw,24rem)]' },
+  { items: desktop, dir: undefined, ratio: 'aspect-[16/10] w-[clamp(16rem,30vw,30rem)]', sizes: '(max-width: 853px) 16rem, (max-width: 1600px) 30vw, 30rem' },
+  { items: [...desktop].reverse(), dir: 'rev', ratio: 'aspect-[16/10] w-[clamp(14rem,24vw,24rem)]', sizes: '(max-width: 933px) 14rem, (max-width: 1600px) 24vw, 24rem' },
 ];
 ---
 
@@ -23,9 +23,9 @@ const filas = [
         <div class="marquee [--marquee-dur:70s]" data-dir={f.dir}>
           {[0, 1].map(() => (
             <ul class="marquee-track items-center !gap-5 !pr-5 md:!gap-6 md:!pr-6">
-              {[...f.items, ...f.items].map(({ img }) => (
+              {f.items.map(({ img }) => (
                 <li class:list={['shrink-0 overflow-hidden rounded-xl border border-line bg-bg-3', f.ratio]}>
-                  <Picture src={img!} alt="" formats={['avif', 'webp']} fallbackFormat="jpg" widths={[400, 640]} sizes="30vw" class="size-full object-cover object-top" loading="lazy" />
+                  <Picture src={img!} alt="" formats={['avif', 'webp']} fallbackFormat="jpg" widths={[320, 480, 640, 960]} sizes={f.sizes} class="size-full object-cover object-top" loading="lazy" />
                 </li>
               ))}
             </ul>

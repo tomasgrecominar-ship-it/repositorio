@@ -56,9 +56,10 @@ const titulo = t.conceptual
 ---
 
 <Page
-  title={`${titulo} · Caso de estudio`}
-  description={`${solucion ? solucion.slice(0, 120).replace(/\s+\S*$/, '') + '…' : `Caso de estudio de ${t.nombre}.`} Diseñado y programado a medida por Kila Estudio.`}
+  title={titulo}
+  description={`${solucion ? solucion.slice(0, 95).replace(/\s+\S*$/, '') + '…' : `Caso de estudio de ${t.nombre}.`} Diseñado y programado a medida por Kila Estudio.`}
   image={`/og/trabajos/${t.slug}.png`}
+  imageAlt={`${t.nombre}, ${t.conceptual ? 'concepto de diseño' : 'sitio web'} de Kila Estudio`}
   schema={[casoDeEstudio(t)]}
 >
   <PageHero
@@ -109,7 +110,7 @@ const titulo = t.conceptual
               />
             )}
             <video
-              class="absolute inset-0 size-full object-cover object-top opacity-0 transition-opacity duration-700 data-[playing=true]:opacity-100"
+              class="absolute inset-px object-cover object-top opacity-0 transition-opacity duration-700 data-[playing=true]:opacity-100"
               muted
               playsinline
               loop
