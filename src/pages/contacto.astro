@@ -5,7 +5,7 @@ import Turnstile from '@/components/ui/Turnstile.astro';
 import { site, planes, trabajos, whatsappUrl } from '@/lib/data';
 
 const wa = whatsappUrl();
-const opcionesPlan = [...planes.planes.map(p => ({ id: p.id, nombre: p.nombre })), { id: 'no-se', nombre: 'Todavía no sé' }];
+const opcionesPlan = [{ id: 'no-se', nombre: 'Todavía no sé, quiero asesoramiento' }, ...planes.planes.map(p => ({ id: p.id, nombre: p.nombre }))];
 // Para precargar el mensaje cuando se llega desde un caso ("Quiero algo así").
 const refs = Object.fromEntries(trabajos.map(t => [t.slug, t.nombre]));
 ---

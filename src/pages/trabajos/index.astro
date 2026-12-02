@@ -80,8 +80,11 @@ const filtros = [
     b.addEventListener('click', () => {
       const f = b.dataset['filtro'] ?? 'todos';
       const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
-      if (doc.startViewTransition && !reduce) doc.startViewTransition(() => aplicar(f));
-      else aplicar(f);
+      if (doc.startViewTransition && !reduce) {
+        document.documentElement.dataset['vt'] = 'filtro';
+        const vt = doc.startViewTransition(() => aplicar(f)) as { finished?: Promise<unknown> };
+        vt.finished?.finally(() => delete document.documentElement.dataset['vt']);
+      } else aplicar(f);
     }),
   );
 </script>

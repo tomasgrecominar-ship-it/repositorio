@@ -204,7 +204,7 @@
     {
       "valor": 100,
       "sufijo": "/100",
-      "texto": "en Lighthouse de Google para este mismo sitio, en rendimiento, accesibilidad y SEO."
+      "texto": "en accesibilidad, buenas prácticas y SEO según Lighthouse de Google, medido en este mismo sitio."
     },
     {
       "valor": 24,

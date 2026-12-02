@@ -173,11 +173,24 @@ if (!reduce && finePointer && !saveData) {
       if (!video.src) video.src = video.dataset['src'] ?? '';
       video.currentTime = 0;
       video.play().catch(() => {});
-      card.dataset['playing'] = 'true';
     });
+    video.addEventListener('playing', () => (card.dataset['playing'] = 'true'));
     card.addEventListener('pointerleave', () => {
       video.pause();
       card.dataset['playing'] = 'false';
     });
   });
 }
+
+/* 7. Botón para pausar las animaciones que se repiten solas (WCAG 2.2.2) */
+document.querySelectorAll<HTMLButtonElement>('[data-pausa]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const pausado = !root.classList.contains('motion-paused');
+    root.classList.toggle('motion-paused', pausado);
+    document.querySelectorAll('[data-pausa]').forEach(b => {
+      b.setAttribute('aria-pressed', String(pausado));
+      const l = b.querySelector('[data-pausa-label]');
+      if (l) l.textContent = pausado ? 'Reanudar animación' : 'Pausar animación';
+    });
+  });
+});

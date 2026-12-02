@@ -45,7 +45,10 @@ import { site } from '@/lib/data';
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
       .process-line {
-        animation: process-line linear both;
+        animation-name: process-line;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-duration: auto;
         animation-timeline: view();
         animation-range: entry 20% cover 55%;
       }

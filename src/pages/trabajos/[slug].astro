@@ -352,7 +352,10 @@ const titulo = t.conceptual
         overflow: hidden;
       }
       .scroller-img {
-        animation: recorrer linear both;
+        animation-name: recorrer;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-duration: auto;
         animation-timeline: --pagina;
         animation-range: contain 0% contain 100%;
       }
