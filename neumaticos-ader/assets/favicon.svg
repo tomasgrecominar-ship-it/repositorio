@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs><radialGradient id="r" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#E3141B"/><stop offset="1" stop-color="#8E0B08"/></radialGradient></defs>
+<rect width="64" height="64" rx="14" fill="url(#r)"/>
+<path d="M25.26 48.73L14.75 48.73L31.15 15.27L43.54 15.27L49.25 48.73L39.32 48.73L38.47 42.31L28.16 42.31L25.26 48.73ZM31.24 35.53L37.57 35.53Q37.03 31.42 36.69 26.97L36.69 26.97Q36.51 24.81 36.38 22.68L36.38 22.68Q35.57 24.81 34.76 26.97L34.76 26.97Q33.08 31.42 31.24 35.53L31.24 35.53Z" transform="translate(2.5 2.5)" fill="#0B0B0B" stroke="#0B0B0B" stroke-width="4" stroke-linejoin="round"/>
+<path d="M25.26 48.73L14.75 48.73L31.15 15.27L43.54 15.27L49.25 48.73L39.32 48.73L38.47 42.31L28.16 42.31L25.26 48.73ZM31.24 35.53L37.57 35.53Q37.03 31.42 36.69 26.97L36.69 26.97Q36.51 24.81 36.38 22.68L36.38 22.68Q35.57 24.81 34.76 26.97L34.76 26.97Q33.08 31.42 31.24 35.53L31.24 35.53Z" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="3" stroke-linejoin="round" paint-order="stroke"/>
+</svg>

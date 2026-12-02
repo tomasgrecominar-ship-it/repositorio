@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dancing-tartufo-98a76d.netlify.app/sitemap.xml
