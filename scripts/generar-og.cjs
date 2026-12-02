@@ -14,9 +14,9 @@ body{margin:0;width:1200px;height:630px;background:#0A0A0A;font-family:Inter;col
 .wrap{position:relative;text-align:center}
 img{width:520px;display:block;margin:0 auto}
 p{margin:44px 0 0;font-size:26px;letter-spacing:.02em;color:#C9C9C4}
-.url{position:absolute;bottom:40px;left:0;right:0;text-align:center;font-size:18px;letter-spacing:.3em;text-transform:uppercase;color:#C8A96A}
+.url{position:absolute;bottom:40px;left:0;right:0;text-align:center;font-size:18px;letter-spacing:.02em;color:#C8A96A}
 .frame{position:absolute;inset:28px;border:1px solid #1F1F1F}
-</style></head><body><div class="glow"></div><div class="frame"></div><div class="wrap"><img src="${brand('kila-logo-gold.svg')}"><p>Sitios web a medida para PyMEs y profesionales</p></div><div class="url">kilaestudio.com.ar</div></body></html>`;
+</style></head><body><div class="glow"></div><div class="frame"></div><div class="wrap"><img src="${brand('kila-logo-gold.svg')}"><p>Sitios web a medida para PyMEs y profesionales</p></div><div class="url">Estudio de diseño web en Buenos Aires</div></body></html>`;
 
 (async () => {
   const b = await chromium.launch();

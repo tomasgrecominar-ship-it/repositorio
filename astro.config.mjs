@@ -5,7 +5,8 @@ import tailwindcss from '@tailwindcss/vite';
 import vercel from '@astrojs/vercel';
 
 export default defineConfig({
-  site: 'https://kilaestudio.com.ar',
+  // Cambiar al dominio propio cuando esté activo (también en src/data/site.json y security.txt).
+  site: 'https://kila-estudio.vercel.app',
   trailingSlash: 'never',
   // Sitio estático; solo /api/* corre como función serverless en Vercel.
   output: 'static',
@@ -26,6 +27,7 @@ export default defineConfig({
     sitemap({
       // Páginas internas que no deben indexarse.
       filter: page => !/\/(design-system|demos|404)/.test(page),
+      lastmod: new Date(),
     }),
   ],
   vite: {

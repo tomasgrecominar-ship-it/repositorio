@@ -1,4 +1,4 @@
 Contact: mailto:soporte@kilaestudio.com.ar
 Expires: 2027-12-01T03:00:00.000Z
 Preferred-Languages: es, en
-Canonical: https://kilaestudio.com.ar/.well-known/security.txt
+Canonical: https://kila-estudio.vercel.app/.well-known/security.txt

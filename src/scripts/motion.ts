@@ -155,7 +155,15 @@ if (!reduce && !saveData) {
       else v.pause();
     }
   });
-  document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]').forEach(v => vio.observe(v));
+  // Se cargan después del evento load para no competir con la imagen principal.
+  const iniciar = () =>
+    document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]').forEach(v => {
+      v.src = v.dataset['src'] ?? '';
+      v.addEventListener('playing', () => (v.dataset['playing'] = 'true'), { once: true });
+      vio.observe(v);
+    });
+  if (document.readyState === 'complete') setTimeout(iniciar, 600);
+  else addEventListener('load', () => setTimeout(iniciar, 600), { once: true });
 }
 if (!reduce && finePointer && !saveData) {
   document.querySelectorAll<HTMLElement>('[data-preview]').forEach(card => {

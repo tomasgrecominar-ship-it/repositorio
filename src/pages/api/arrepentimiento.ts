@@ -67,7 +67,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
         preheader: `${codigo} · ${d.nombre}`,
         eyebrow: 'Botón de arrepentimiento',
         cuerpo: parrafo('Llegó una solicitud de revocación desde el sitio. Hay que confirmarla y gestionar la devolución según la Ley 24.240.') + tabla(datos),
-        pie: 'Aviso automático de kilaestudio.com.ar.',
+        pie: 'Aviso automático del sitio de Kila Estudio.',
       },
       { html: true, raw: ['cuerpo'] },
     ),

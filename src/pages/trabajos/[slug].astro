@@ -86,7 +86,6 @@ const titulo = t.conceptual
       <div
         class="caso-frame overflow-hidden rounded-3xl border border-line px-[5%] pt-[5%]"
         style={`view-transition-name:obra-${t.slug}`}
-        data-reveal="media"
       >
         <div class="browser">
           <div class="browser-bar" aria-hidden="true">
@@ -101,7 +100,8 @@ const titulo = t.conceptual
                 alt={`Página de inicio del sitio de ${t.nombre} en computadora`}
                 formats={['avif', 'webp']}
                 fallbackFormat="jpg"
-                widths={[800, 1280, 1920]}
+                widths={[640, 960, 1440, 1920]}
+                quality={60}
                 sizes="(min-width: 1280px) 72rem, 92vw"
                 class="size-full object-cover object-top"
                 loading="eager"
@@ -109,18 +109,16 @@ const titulo = t.conceptual
               />
             )}
             <video
-              class="absolute inset-0 size-full object-cover object-top"
+              class="absolute inset-0 size-full object-cover object-top opacity-0 transition-opacity duration-700 data-[playing=true]:opacity-100"
               muted
               playsinline
               loop
               preload="none"
-              poster={`/video/${t.slug}.jpg`}
               aria-hidden="true"
               tabindex="-1"
               data-autoplay
-            >
-              <source src={`/video/${t.slug}.mp4`} type="video/mp4" />
-            </video>
+              data-src={`/video/${t.slug}.mp4`}
+            ></video>
           </div>
         </div>
       </div>
