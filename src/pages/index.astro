@@ -6,7 +6,9 @@ import WhatsAppFab from '@/components/ui/WhatsAppFab.astro';
 import Hero from '@/components/home/Hero.astro';
 import FeaturedWork from '@/components/home/FeaturedWork.astro';
 import PlansSection from '@/components/home/PlansSection.astro';
-import Marquee from '@/components/home/Marquee.astro';
+import WorkStrip from '@/components/home/WorkStrip.astro';
+import MobileGallery from '@/components/home/MobileGallery.astro';
+import Trust from '@/components/home/Trust.astro';
 import Services from '@/components/home/Services.astro';
 import Process from '@/components/home/Process.astro';
 import WhyKila from '@/components/home/WhyKila.astro';
@@ -22,10 +24,12 @@ import { servicios, preguntasFrecuentes } from '@/lib/schema';
   <main id="contenido">
     <Hero />
     <FeaturedWork />
-    <Marquee />
+    <WorkStrip />
     <Services />
+    <Trust />
     <PlansSection />
     <Process />
+    <MobileGallery />
     <WhyKila />
     <Testimonials />
     <Faq />

@@ -1,0 +1,22 @@
+---
+/**
+ * Intro de marca (≈2,3 s): el logo sube desde una máscara, una línea dorada se dibuja
+ * debajo, un brillo lo cruza y una cortina se abre hacia el sitio.
+ * Solo existe visualmente con html.is-intro (lo pone /scripts/intro.js en el <head>).
+ */
+import Logo from '@/components/brand/Logo.astro';
+---
+
+<div class="intro" aria-hidden="true" data-intro>
+  <div class="intro__panel intro__panel--top"></div>
+  <div class="intro__panel intro__panel--bottom"></div>
+  <div class="intro__stage">
+    <div class="intro__mark">
+      <div class="intro__logo"><Logo variant="stacked" decorative class="h-auto w-full" /></div>
+      <span class="intro__line"></span>
+      <span class="intro__shine"></span>
+    </div>
+    <p class="intro__claim">Sitios web a medida</p>
+  </div>
+  <span class="intro__skip">Tocá o presioná Enter para saltear</span>
+</div>

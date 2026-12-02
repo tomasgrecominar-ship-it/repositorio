@@ -78,7 +78,7 @@
   --dur-reveal: 700ms;
   --dur-hero: 900ms;
 
-  --container-site: 80rem;
+  --container-site: 90rem;
 }
 
 /* ───────────────────────────── Base ───────────────────────────── */
@@ -689,4 +689,187 @@
 html[data-vt='filtro']::view-transition-old(root),
 html[data-vt='filtro']::view-transition-new(root) {
   animation: none;
+}
+
+/* ==========================================================================
+   Intro de marca (solo con html.is-intro). La salida es 100 % CSS:
+   aunque falle el JavaScript, a los ~2,4 s deja de existir.
+   ========================================================================== */
+.intro {
+  display: none;
+}
+html.is-intro .intro {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  cursor: pointer;
+  animation: intro-out 0.01s linear 2.4s forwards;
+}
+html.is-intro .intro__panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.5%;
+  background: var(--color-bg);
+  animation: intro-panel 0.8s var(--ease-out-soft) 1.6s forwards;
+}
+.intro__panel--top {
+  top: 0;
+  --to: -100%;
+}
+.intro__panel--bottom {
+  bottom: 0;
+  --to: 100%;
+}
+html.is-intro .intro__stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.5rem;
+  animation: intro-stage 0.6s var(--ease-out-soft) 1.45s forwards;
+}
+.intro__mark {
+  position: relative;
+  width: min(46vw, 230px);
+  padding-bottom: 1.25rem;
+  overflow: hidden;
+}
+.intro__logo {
+  transform: translateY(105%);
+  animation: intro-up 0.9s var(--ease-out-soft) 0.15s forwards;
+}
+.intro__line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-accent), var(--color-accent-2), var(--color-accent), transparent);
+  transform: scaleX(0);
+  animation: intro-line 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.3s forwards;
+}
+.intro__shine {
+  position: absolute;
+  inset: -20% auto -20% 0;
+  width: 35%;
+  background: linear-gradient(100deg, transparent, rgb(255 246 223 / 0.55), transparent);
+  transform: translateX(-120%) skewX(-12deg);
+  mix-blend-mode: overlay;
+  animation: intro-shine 0.9s cubic-bezier(0.4, 0, 0.2, 1) 0.85s forwards;
+}
+.intro__claim {
+  font-size: 0.9375rem;
+  color: var(--color-muted);
+  opacity: 0;
+  animation: intro-fade-in 0.6s ease 0.6s forwards;
+}
+.intro .intro__skip {
+  display: none;
+}
+html.is-intro .intro__skip {
+  display: block;
+  position: absolute;
+  bottom: 2rem;
+  width: 100%;
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+  animation: intro-fade 0.3s ease 1.45s forwards;
+}
+/* Saltear: clic, Enter, Escape o el primer foco del teclado */
+html.is-intro-skip .intro {
+  animation: intro-out 0.01s linear 0.5s forwards;
+}
+html.is-intro-skip .intro__panel {
+  animation: intro-panel 0.5s var(--ease-out-soft) forwards;
+}
+html.is-intro-skip .intro__stage,
+html.is-intro-skip .intro__skip {
+  animation: intro-fade 0.2s ease forwards;
+}
+/* El hero espera a que se abra la cortina */
+html.is-intro {
+  --intro-delay: 1750ms;
+}
+html.is-intro-skip {
+  --intro-delay: 300ms;
+}
+@keyframes intro-up {
+  to {
+    transform: none;
+  }
+}
+@keyframes intro-line {
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes intro-shine {
+  to {
+    transform: translateX(380%) skewX(-12deg);
+  }
+}
+@keyframes intro-stage {
+  to {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+}
+@keyframes intro-panel {
+  to {
+    transform: translateY(var(--to));
+  }
+}
+@keyframes intro-fade {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes intro-fade-in {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes intro-out {
+  to {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    display: none !important;
+  }
+}
+
+/* Cursor de anillo (solo mouse; el cursor del sistema sigue visible) */
+.cursor-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 70;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: -1.125rem 0 0 -1.125rem;
+  border: 1px solid rgb(200 169 106 / 0.6);
+  border-radius: 50%;
+  pointer-events: none;
+  transition:
+    scale 0.35s var(--ease-out-soft),
+    background-color 0.3s,
+    border-color 0.3s,
+    opacity 0.3s;
+}
+.cursor-ring[data-hover='true'] {
+  scale: 1.8;
+  background: rgb(200 169 106 / 0.08);
+  border-color: transparent;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cursor-ring {
+    display: none;
+  }
 }

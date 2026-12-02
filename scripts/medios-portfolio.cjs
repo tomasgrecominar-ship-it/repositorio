@@ -54,7 +54,7 @@ async function precargar(page) {
 
     // 1. Página completa (desktop)
     {
-      const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+      const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
       await abrir(page, url, t);
       await precargar(page);
       const alto = Math.min(MAX_ALTO, await page.evaluate(() => document.documentElement.scrollHeight));
@@ -65,7 +65,7 @@ async function precargar(page) {
 
     // 2. Serie mobile: pantallas a ~1/3 y ~2/3 de la página
     {
-      const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+      const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
       await abrir(page, url, t);
       await precargar(page);
       const alto = await page.evaluate(() => document.documentElement.scrollHeight);
@@ -82,6 +82,12 @@ async function precargar(page) {
     {
       const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'kila-video-'));
       const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, recordVideo: { dir: tmp, size: { width: 1280, height: 800 } } });
+      // Sin intro de marca en el video (los sitios que la tienen usan sessionStorage).
+      await ctx.addInitScript(() => {
+        try {
+          sessionStorage.setItem('ader-intro', '1');
+        } catch {}
+      });
       const page = await ctx.newPage();
       const inicio = Date.now();
       await abrir(page, url, t);

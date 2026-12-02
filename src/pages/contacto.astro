@@ -8,6 +8,7 @@ const wa = whatsappUrl();
 const opcionesPlan = [{ id: 'no-se', nombre: 'Todavía no sé, quiero asesoramiento' }, ...planes.planes.map(p => ({ id: p.id, nombre: p.nombre }))];
 // Para precargar el mensaje cuando se llega desde un caso ("Quiero algo así").
 const refs = Object.fromEntries(trabajos.map(t => [t.slug, t.nombre]));
+const MAX_MENSAJE = 3000;
 ---
 
 <Page title="Contacto y presupuesto" description="Pedí el presupuesto de tu sitio web a medida. Contanos sobre tu negocio y te respondemos en menos de 24 h hábiles.">
@@ -20,70 +21,129 @@ const refs = Object.fromEntries(trabajos.map(t => [t.slug, t.nombre]));
 
   <section class="pb-24 md:pb-36">
     <div class="container-site grid gap-16 lg:grid-cols-[1.35fr_0.65fr] lg:gap-20">
-      <form
-        id="form-contacto"
-        class="card grid gap-6 p-6 sm:grid-cols-2 md:p-10"
-        method="post"
-        action="/api/contacto"
-        novalidate
-        data-refs={JSON.stringify(refs)}
-      >
-        <div>
-          <label for="f-nombre" class="field-label">Nombre <span class="text-accent" aria-hidden="true">*</span></label>
-          <input id="f-nombre" name="nombre" class="field" required maxlength="80" autocomplete="name" aria-describedby="e-nombre" />
-          <p id="e-nombre" class="mt-2 hidden text-sm text-[#e8a594]" data-error>Contanos tu nombre.</p>
-        </div>
-        <div>
-          <label for="f-email" class="field-label">Email <span class="text-accent" aria-hidden="true">*</span></label>
-          <input id="f-email" name="email" type="email" class="field" required maxlength="120" autocomplete="email" inputmode="email" aria-describedby="e-email" />
-          <p id="e-email" class="mt-2 hidden text-sm text-[#e8a594]" data-error>Revisá el email: parece incompleto.</p>
-        </div>
-        <div>
-          <label for="f-telefono" class="field-label">WhatsApp o teléfono</label>
-          <input id="f-telefono" name="telefono" type="tel" class="field" maxlength="30" autocomplete="tel" inputmode="tel" placeholder="+54 9 11 …" />
-        </div>
-        <div>
-          <label for="f-negocio" class="field-label">Negocio o empresa</label>
-          <input id="f-negocio" name="negocio" class="field" maxlength="100" autocomplete="organization" />
-        </div>
-        <div class="sm:col-span-2">
-          <label for="f-plan" class="field-label">Plan de interés</label>
-          <select id="f-plan" name="plan" class="field">
-            {opcionesPlan.map(p => <option value={p.id}>{p.nombre}</option>)}
-          </select>
-        </div>
-        <div class="sm:col-span-2">
-          <label for="f-mensaje" class="field-label">¿Qué necesitás? <span class="text-accent" aria-hidden="true">*</span></label>
-          <textarea id="f-mensaje" name="mensaje" rows="6" class="field resize-y" required minlength="10" maxlength="3000" aria-describedby="e-mensaje" placeholder="A qué te dedicás, si ya tenés sitio o dominio, y qué te gustaría lograr."></textarea>
-          <p id="e-mensaje" class="mt-2 hidden text-sm text-[#e8a594]" data-error>Contanos un poco más (al menos 10 caracteres).</p>
-        </div>
+      <div class="contacto min-w-0">
+        <form
+          id="form-contacto"
+          class="card grid gap-6 p-6 sm:grid-cols-2 md:p-10"
+          method="post"
+          action="/api/contacto"
+          novalidate
+          data-refs={JSON.stringify(refs)}
+          data-email={site.email.hola}
+        >
+          <div>
+            <label for="f-nombre" class="field-label">Nombre <span class="text-accent" aria-hidden="true">*</span></label>
+            <input id="f-nombre" name="nombre" class="field" required minlength="2" maxlength="80" autocomplete="name" />
+            <p id="e-nombre" class="field-error" data-error-for="nombre" hidden></p>
+          </div>
+          <div>
+            <label for="f-email" class="field-label">Email <span class="text-accent" aria-hidden="true">*</span></label>
+            <input id="f-email" name="email" type="email" class="field" required maxlength="120" autocomplete="email" inputmode="email" spellcheck="false" />
+            <p id="e-email" class="field-error" data-error-for="email" hidden></p>
+          </div>
+          <div>
+            <label for="f-telefono" class="field-label">WhatsApp o teléfono <span class="text-muted">(opcional)</span></label>
+            <input id="f-telefono" name="telefono" type="tel" class="field" maxlength="30" autocomplete="tel" inputmode="tel" placeholder="+54 9 11 …" />
+            <p id="e-telefono" class="field-error" data-error-for="telefono" hidden></p>
+          </div>
+          <div>
+            <label for="f-negocio" class="field-label">Negocio o empresa <span class="text-muted">(opcional)</span></label>
+            <input id="f-negocio" name="negocio" class="field" maxlength="100" autocomplete="organization" />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="f-plan" class="field-label">Plan de interés</label>
+            <select id="f-plan" name="plan" class="field">
+              {opcionesPlan.map(p => <option value={p.id}>{p.nombre}</option>)}
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="f-mensaje" class="field-label">¿Qué necesitás? <span class="text-accent" aria-hidden="true">*</span></label>
+            <textarea
+              id="f-mensaje"
+              name="mensaje"
+              rows="6"
+              class="field resize-y"
+              required
+              minlength="10"
+              maxlength={MAX_MENSAJE}
+              placeholder="A qué te dedicás, si ya tenés sitio o dominio, y qué te gustaría lograr."></textarea>
+            <div class="mt-2 flex items-start justify-between gap-4">
+              <p id="e-mensaje" class="field-error is-inline" data-error-for="mensaje" hidden></p>
+              <p id="h-mensaje" class="text-sm text-muted" data-hint>Mínimo 10 caracteres.</p>
+              <p class="counter tabular ml-auto shrink-0 text-sm text-muted" aria-hidden="true" data-counter>0 / {MAX_MENSAJE}</p>
+            </div>
+            <p class="sr-only" aria-live="polite" data-counter-live></p>
+          </div>
 
-        <!-- Honeypot anti-spam: invisible para personas, los bots lo completan. -->
-        <div class="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
-          <label for="f-sitio">No completar</label>
-          <input id="f-sitio" name="sitio_web" tabindex="-1" autocomplete="off" />
+          <!-- Honeypot anti-spam: invisible para personas, los bots lo completan. -->
+          <div class="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+            <label for="f-sitio">No completar</label>
+            <input id="f-sitio" name="sitio_web" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <!-- Cloudflare Turnstile (anti-bots). -->
+          <div class="sm:col-span-2"><Turnstile /></div>
+
+          <div class="sm:col-span-2">
+            <label class="check flex cursor-pointer items-start gap-3 text-sm text-soft">
+              <input id="f-acepto" type="checkbox" name="acepto" required class="mt-0 size-6 shrink-0 accent-[var(--color-accent)]" />
+              <span>Acepto que Kila Estudio use estos datos solo para responder mi consulta, según la <a href="/legales/privacidad" class="link">política de privacidad</a>.</span>
+            </label>
+            <p id="e-acepto" class="field-error" data-error-for="acepto" hidden></p>
+          </div>
+
+          <!-- Error de envío (servidor o red): los datos quedan en el formulario. -->
+          <div class="send-error sm:col-span-2" role="alert" tabindex="-1" data-send-error hidden>
+            <svg class="mt-0.5 size-5 shrink-0" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="10" cy="10" r="8.25" stroke="currentColor" stroke-width="1.5"></circle>
+              <path d="M10 5.75v5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+              <circle cx="10" cy="14" r="1" fill="currentColor"></circle>
+            </svg>
+            <div>
+              <p class="font-semibold text-text" data-send-error-title>No pudimos enviar tu consulta.</p>
+              <p class="mt-1 text-soft" data-send-error-text></p>
+              <p class="mt-2 text-soft">
+                Tus datos siguen acá. Si preferís, escribinos a{' '}
+                <a class="link" href={`mailto:${site.email.hola}`} data-mailto>{site.email.hola}</a>.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
+            <button type="submit" class="btn btn-primary submit sm:min-w-56" data-submit>
+              <span class="spinner" aria-hidden="true"></span>
+              <span data-submit-label>Enviar consulta</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </button>
+            <p class="text-xs text-muted"><span class="text-accent" aria-hidden="true">*</span> Campos obligatorios</p>
+          </div>
+
+          <p class="sr-only" role="status" aria-live="polite" data-summary></p>
+        </form>
+
+        <!-- Confirmación: reemplaza al formulario cuando el envío sale bien. -->
+        <div id="contacto-ok" class="card ok-panel p-6 md:p-10" role="region" aria-labelledby="ok-titulo" tabindex="-1" hidden>
+          <div class="ok-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" class="size-6">
+              <path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </div>
+          <h2 id="ok-titulo" class="mt-6 font-display text-h3 font-bold">¡Listo! Recibimos tu consulta.</h2>
+          <p class="mt-3 text-lg text-soft">
+            Te respondemos en menos de 24&nbsp;h hábiles a <strong class="break-all text-text" data-ok-email></strong>.
+          </p>
+
+          <div class="mt-8 rounded-xl border border-line bg-bg/60 p-5 md:p-6">
+            <p class="eyebrow">Lo que nos enviaste</p>
+            <dl class="ok-resumen mt-4 grid gap-x-6 gap-y-4 text-sm sm:grid-cols-[auto_1fr]" data-ok-resumen></dl>
+          </div>
+
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href="/trabajos" class="btn btn-primary">Mirá los trabajos <span class="arrow" aria-hidden="true">→</span></a>
+            <button type="button" class="btn btn-ghost" data-ok-otra>Enviar otra consulta</button>
+          </div>
         </div>
-
-        <!-- Cloudflare Turnstile (anti-bots). -->
-        <div class="sm:col-span-2"><Turnstile /></div>
-
-        <div class="sm:col-span-2">
-          <label class="flex cursor-pointer items-start gap-3 text-sm text-soft">
-            <input type="checkbox" name="acepto" required class="mt-0 size-6 shrink-0 accent-[var(--color-accent)]" aria-describedby="e-acepto" />
-            <span>Acepto que Kila Estudio use estos datos solo para responder mi consulta, según la <a href="/legales/privacidad" class="link">política de privacidad</a>.</span>
-          </label>
-          <p id="e-acepto" class="mt-2 hidden text-sm text-[#e8a594]" data-error>Necesitamos tu conformidad para responderte.</p>
-        </div>
-
-        <div class="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-          <button type="submit" class="btn btn-primary sm:min-w-56" data-submit>
-            Enviar consulta <span class="arrow" aria-hidden="true">→</span>
-          </button>
-          <p class="text-xs text-muted"><span class="text-accent" aria-hidden="true">*</span> Campos obligatorios</p>
-        </div>
-
-        <div class="sm:col-span-2" role="status" aria-live="polite" data-status></div>
-      </form>
+      </div>
 
       <aside aria-label="Otras formas de contacto" class="space-y-10">
         <div>
@@ -123,90 +183,483 @@ const refs = Object.fromEntries(trabajos.map(t => [t.slug, t.nombre]));
   </section>
 </Page>
 
-<script>
-  const form = document.querySelector<HTMLFormElement>('#form-contacto');
+<style>
+  .contacto {
+    --ok: #9cc3a0;
+    --bad: #e0806b;
+    --bad-text: #eeab9b;
+  }
 
-  if (form) {
-    const status = form.querySelector<HTMLElement>('[data-status]');
-    const submit = form.querySelector<HTMLButtonElement>('[data-submit]');
-    const params = new URLSearchParams(location.search);
+  /* Campos: anillo de foco visible, bordes de estado y transiciones suaves. */
+  .contacto .field {
+    transition:
+      border-color var(--dur-ui) var(--ease-out-soft),
+      background-color var(--dur-ui) var(--ease-out-soft),
+      box-shadow var(--dur-ui) var(--ease-out-soft);
+  }
+  .contacto .field:focus,
+  .contacto .field:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 6px rgb(200 169 106 / 0.14);
+    background-color: #0d0d0d;
+  }
+  .contacto .field[data-state='valid'] {
+    border-color: rgb(156 195 160 / 0.7);
+  }
+  .contacto .field[aria-invalid='true'] {
+    border-color: var(--bad);
+  }
+  .contacto .field[aria-invalid='true']:focus,
+  .contacto .field[aria-invalid='true']:focus-visible {
+    outline-color: var(--bad);
+    box-shadow: 0 0 0 6px rgb(224 128 107 / 0.16);
+  }
+  .contacto .check input[aria-invalid='true'] {
+    outline: 2px solid var(--bad);
+    outline-offset: 2px;
+  }
+
+  /* Mensajes de error en línea */
+  .field-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--bad-text);
+    animation: aparecer 220ms var(--ease-out-soft) both;
+  }
+  .field-error.is-inline {
+    margin-top: 0;
+  }
+  .field-error[hidden] {
+    display: none;
+  }
+  .field-error::before {
+    content: '';
+    flex: none;
+    width: 0.375rem;
+    height: 0.375rem;
+    margin-top: 0.5em;
+    border-radius: 999px;
+    background: currentColor;
+  }
+  .counter {
+    transition: color var(--dur-ui);
+  }
+  .counter[data-level='warn'] {
+    color: var(--color-accent-2);
+  }
+  .counter[data-level='max'] {
+    color: var(--bad-text);
+  }
+
+  /* Error de envío */
+  .send-error {
+    display: flex;
+    gap: 0.875rem;
+    padding: 1rem 1.125rem;
+    border: 1px solid rgb(224 128 107 / 0.45);
+    border-radius: 0.75rem;
+    background: rgb(224 128 107 / 0.08);
+    color: var(--bad-text);
+    font-size: 0.9375rem;
+    animation: aparecer 260ms var(--ease-out-soft) both;
+  }
+  .send-error[hidden] {
+    display: none;
+  }
+  .send-error:focus-visible {
+    outline: 2px solid var(--bad);
+    outline-offset: 3px;
+  }
+
+  /* Botón en estado "Enviando…" */
+  .submit:disabled {
+    cursor: progress;
+    opacity: 0.85;
+  }
+  .submit:disabled::before {
+    transform: scaleX(0);
+  }
+  .spinner {
+    display: none;
+    width: 1.05rem;
+    height: 1.05rem;
+    flex: none;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 999px;
+    animation: girar 700ms linear infinite;
+  }
+  .submit[aria-busy='true'] .spinner {
+    display: inline-block;
+  }
+  .submit[aria-busy='true'] .arrow {
+    display: none;
+  }
+
+  /* Confirmación */
+  .ok-panel {
+    animation: aparecer 420ms var(--ease-out-soft) both;
+  }
+  .ok-panel[hidden] {
+    display: none;
+  }
+  .ok-panel:focus {
+    outline: none;
+  }
+  .ok-panel:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+  .ok-icon {
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border: 1px solid rgb(200 169 106 / 0.5);
+    border-radius: 999px;
+    background: rgb(200 169 106 / 0.1);
+    color: var(--color-accent);
+  }
+  .ok-resumen :global(dt) {
+    color: var(--color-muted);
+  }
+  .ok-resumen :global(dd) {
+    color: var(--color-text);
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+  }
+
+  @keyframes aparecer {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes girar {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .contacto .field,
+    .counter {
+      transition: none;
+    }
+    .field-error,
+    .send-error,
+    .ok-panel {
+      animation: none;
+    }
+    .spinner {
+      animation-duration: 2.4s;
+    }
+  }
+</style>
+
+<script>
+  type Campo = HTMLInputElement | HTMLTextAreaElement;
+
+  const formEl = document.querySelector<HTMLFormElement>('#form-contacto');
+  const okEl = document.querySelector<HTMLElement>('#contacto-ok');
+  if (formEl && okEl) iniciar(formEl, okEl);
+
+  function iniciar(form: HTMLFormElement, okPanel: HTMLElement) {
+    const q = <T extends Element>(sel: string, root: ParentNode = form) => root.querySelector<T>(sel);
+    const submit = q<HTMLButtonElement>('[data-submit]');
+    const submitLabel = q<HTMLElement>('[data-submit-label]');
+    const summary = q<HTMLElement>('[data-summary]');
+    const sendError = q<HTMLElement>('[data-send-error]');
+    const sendErrorTitle = q<HTMLElement>('[data-send-error-title]');
+    const sendErrorText = q<HTMLElement>('[data-send-error-text]');
+    const mailto = q<HTMLAnchorElement>('[data-mailto]');
+    const msg = q<HTMLTextAreaElement>('#f-mensaje');
+    const counter = q<HTMLElement>('[data-counter]');
+    const counterLive = q<HTMLElement>('[data-counter-live]');
+    const hint = q<HTMLElement>('[data-hint]');
+    const select = q<HTMLSelectElement>('#f-plan');
+    const emailEstudio = form.dataset['email'] ?? '';
+    const MAX = msg?.maxLength && msg.maxLength > 0 ? msg.maxLength : 3000;
 
     // Precarga: plan elegido en /planes y trabajo de referencia ("Quiero algo así").
+    const params = new URLSearchParams(location.search);
     const plan = params.get('plan');
-    const select = form.querySelector<HTMLSelectElement>('#f-plan');
     if (plan && select && [...select.options].some(o => o.value === plan)) select.value = plan;
     const ref = params.get('ref');
     const refs: Record<string, string> = JSON.parse(form.dataset['refs'] ?? '{}');
-    const msg = form.querySelector<HTMLTextAreaElement>('#f-mensaje');
     if (ref && refs[ref] && msg && !msg.value) msg.value = `Vi el trabajo de ${refs[ref]} y quiero algo así para mi negocio. `;
 
-    const fields = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]')];
+    /* ---------- Validación ---------- */
 
-    function validate(el: HTMLInputElement | HTMLTextAreaElement): boolean {
-      const ok = el.checkValidity();
-      el.setAttribute('aria-invalid', String(!ok));
-      const errId = el.getAttribute('aria-describedby');
-      if (errId) document.getElementById(errId)?.classList.toggle('hidden', ok);
-      return ok;
-    }
-    fields.forEach(el => el.addEventListener('blur', () => validate(el)));
-    fields.forEach(el => el.addEventListener('input', () => el.getAttribute('aria-invalid') === 'true' && validate(el)));
+    // Mismas reglas que el servidor (src/lib/server/schemas.ts).
+    const reglas: Record<string, (v: string, el: Campo) => string> = {
+      nombre: v => {
+        const t = v.trim();
+        if (!t) return 'Escribí tu nombre.';
+        if (t.length < 2) return 'El nombre parece muy corto: escribilo completo.';
+        return '';
+      },
+      email: v => {
+        const t = v.trim();
+        if (!t) return 'Escribí tu email para poder responderte.';
+        const [local = '', dominio = ''] = t.split('@');
+        if (!t.includes('@') || !local || !dominio || !/\.[^.\s]{2,}$/.test(dominio)) return 'Revisá el email: falta la @ o el dominio.';
+        if (/\s/.test(t) || t.split('@').length > 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(t)) return 'Revisá el email: parece tener un error (por ejemplo, nombre@dominio.com).';
+        return '';
+      },
+      telefono: v => (/^[0-9+()\-.\s]*$/.test(v.trim()) ? '' : 'Usá solo números, espacios y los signos + ( ) -.'),
+      mensaje: v => {
+        const t = v.trim();
+        if (!t) return 'Contanos qué necesitás.';
+        if (t.length < 10) return 'Contanos un poco más (mínimo 10 caracteres).';
+        return '';
+      },
+      acepto: (_v, el) => ((el as HTMLInputElement).checked ? '' : 'Necesitamos tu conformidad para responderte.'),
+    };
 
-    function show(type: 'ok' | 'error', text: string) {
-      if (!status) return;
-      status.className = `rounded-md border p-4 text-sm ${type === 'ok' ? 'border-accent/60 bg-accent/10 text-accent-2' : 'border-[#e8a594]/50 bg-[#e8a594]/10 text-[#f0c2b6]'}`;
-      status.textContent = text;
+    const campos = Object.keys(reglas)
+      .map(n => form.elements.namedItem(n))
+      .filter((el): el is Campo => el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement);
+
+    const errorDe = (el: Campo) => form.querySelector<HTMLElement>(`[data-error-for="${el.name}"]`);
+
+    // Arma aria-describedby: ayuda (si hay) + error (si está visible).
+    function describir(el: Campo, conError: boolean) {
+      const ids = [el.name === 'mensaje' && !conError ? 'h-mensaje' : '', conError ? `e-${el.name}` : ''].filter(Boolean);
+      if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+      else el.removeAttribute('aria-describedby');
     }
+
+    function marcar(el: Campo, error: string) {
+      const p = errorDe(el);
+      if (error) {
+        el.setAttribute('aria-invalid', 'true');
+        el.removeAttribute('data-state');
+        if (p) {
+          p.textContent = error;
+          p.hidden = false;
+        }
+      } else {
+        el.removeAttribute('aria-invalid');
+        const conValor = el instanceof HTMLInputElement && el.type === 'checkbox' ? false : el.value.trim() !== '';
+        if (conValor) el.dataset['state'] = 'valid';
+        else el.removeAttribute('data-state');
+        if (p) {
+          p.hidden = true;
+          p.textContent = '';
+        }
+      }
+      if (el.name === 'mensaje' && hint) hint.hidden = Boolean(error);
+      describir(el, Boolean(error));
+    }
+
+    function validar(el: Campo): boolean {
+      const error = reglas[el.name]?.(el.value, el) ?? '';
+      marcar(el, error);
+      return !error;
+    }
+
+    function limpiar(el: Campo) {
+      el.removeAttribute('aria-invalid');
+      el.removeAttribute('data-state');
+      const p = errorDe(el);
+      if (p) p.hidden = true;
+      if (el.name === 'mensaje' && hint) hint.hidden = false;
+      describir(el, false);
+    }
+
+    campos.forEach(el => {
+      describir(el, false);
+      const esCheck = el instanceof HTMLInputElement && el.type === 'checkbox';
+      el.addEventListener(esCheck ? 'change' : 'input', () => {
+        el.dataset['touched'] = '1';
+        // Mientras escribe, solo actualizamos si ya había un error o ya estaba validado.
+        if (esCheck || el.hasAttribute('aria-invalid') || el.dataset['state'] === 'valid') validar(el);
+      });
+      el.addEventListener('blur', () => {
+        // No marcamos error en campos vacíos que la persona solo recorrió con Tab.
+        if (el.dataset['touched'] || el.hasAttribute('aria-invalid') || form.dataset['intentado']) validar(el);
+      });
+    });
+
+    let anuncio = 0;
+    function anunciar(texto: string) {
+      if (!summary) return;
+      // Vaciar y volver a escribir para que el lector de pantalla repita el mismo texto.
+      summary.textContent = '';
+      window.clearTimeout(anuncio);
+      anuncio = window.setTimeout(() => (summary.textContent = texto), 60);
+    }
+
+    /* ---------- Contador de caracteres ---------- */
+
+    let umbral = '';
+    function contar() {
+      if (!msg || !counter) return;
+      const n = msg.value.length;
+      const quedan = MAX - n;
+      counter.textContent = `${n.toLocaleString('es-AR')} / ${MAX.toLocaleString('es-AR')}`;
+      const nivel = quedan <= 0 ? 'max' : quedan <= 200 ? 'warn' : '';
+      if (nivel) counter.dataset['level'] = nivel;
+      else counter.removeAttribute('data-level');
+      // Solo se anuncia al cruzar umbrales, para no interrumpir a cada tecla.
+      if (nivel !== umbral && counterLive) {
+        counterLive.textContent =
+          nivel === 'max' ? `Llegaste al máximo de ${MAX.toLocaleString('es-AR')} caracteres.` : nivel === 'warn' ? `Te quedan ${quedan} caracteres.` : '';
+      }
+      umbral = nivel;
+    }
+    msg?.addEventListener('input', contar);
+    contar();
+
+    /* ---------- Estados de envío ---------- */
+
+    let enviando = false;
+    function setEnviando(on: boolean) {
+      enviando = on;
+      form.setAttribute('aria-busy', String(on));
+      if (!submit) return;
+      submit.disabled = on;
+      submit.setAttribute('aria-busy', String(on));
+      if (submitLabel) submitLabel.textContent = on ? 'Enviando…' : 'Enviar consulta';
+    }
+
+    function mostrarError(titulo: string, texto: string) {
+      if (!sendError) return;
+      if (sendErrorTitle) sendErrorTitle.textContent = titulo;
+      if (sendErrorText) sendErrorText.textContent = texto;
+      if (mailto) {
+        // Fallback: el mail ya sale con lo que la persona escribió.
+        const d = new FormData(form);
+        const linea = (k: string, v: FormDataEntryValue | null) => (v && String(v).trim() ? `${k}: ${String(v).trim()}\n` : '');
+        const planNombre = select?.selectedOptions[0]?.textContent ?? '';
+        const cuerpo = `${linea('Nombre', d.get('nombre'))}${linea('Email', d.get('email'))}${linea('Teléfono', d.get('telefono'))}${linea('Negocio', d.get('negocio'))}${linea('Plan', planNombre)}\n${String(d.get('mensaje') ?? '').trim()}`;
+        mailto.href = `mailto:${emailEstudio}?subject=${encodeURIComponent('Consulta desde la web')}&body=${encodeURIComponent(cuerpo.slice(0, 1800))}`;
+      }
+      sendError.hidden = false;
+      sendError.focus();
+    }
+
+    function ocultarError() {
+      if (sendError) sendError.hidden = true;
+    }
+
+    /* ---------- Confirmación ---------- */
+
+    function mostrarConfirmacion(datos: Record<string, string>) {
+      const okEmail = q<HTMLElement>('[data-ok-email]', okPanel);
+      const resumen = q<HTMLElement>('[data-ok-resumen]', okPanel);
+      if (okEmail) okEmail.textContent = datos['email'] ?? '';
+      if (resumen) {
+        resumen.replaceChildren();
+        const planNombre = select ? ([...select.options].find(o => o.value === datos['plan'])?.textContent ?? '') : '';
+        const mensaje = (datos['mensaje'] ?? '').trim();
+        const filas: [string, string][] = [
+          ['Nombre', datos['nombre'] ?? ''],
+          ['Email', datos['email'] ?? ''],
+          ['WhatsApp o teléfono', datos['telefono'] ?? ''],
+          ['Negocio', datos['negocio'] ?? ''],
+          ['Plan', planNombre],
+          ['Mensaje', mensaje.length > 220 ? `${mensaje.slice(0, 220).trimEnd()}…` : mensaje],
+        ];
+        for (const [k, v] of filas) {
+          if (!v.trim()) continue;
+          const dt = document.createElement('dt');
+          dt.textContent = k;
+          const dd = document.createElement('dd');
+          dd.textContent = v.trim();
+          resumen.append(dt, dd);
+        }
+      }
+      form.hidden = true;
+      okPanel.hidden = false;
+      okPanel.focus({ preventScroll: true });
+      okPanel.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
+
+    q<HTMLButtonElement>('[data-ok-otra]', okPanel)?.addEventListener('click', () => {
+      form.reset();
+      delete form.dataset['intentado'];
+      campos.forEach(el => {
+        delete el.dataset['touched'];
+        limpiar(el);
+      });
+      ocultarError();
+      if (summary) summary.textContent = '';
+      contar();
+      (window as unknown as { turnstile?: { reset: () => void } }).turnstile?.reset();
+      okPanel.hidden = true;
+      form.hidden = false;
+      q<HTMLInputElement>('#f-nombre')?.focus();
+    });
+
+    /* ---------- Envío ---------- */
 
     form.addEventListener('submit', async e => {
       e.preventDefault();
-      const invalid = fields.filter(el => !validate(el));
-      if (invalid.length) {
-        invalid[0]?.focus();
+      if (enviando) return;
+      form.dataset['intentado'] = '1';
+      ocultarError();
+
+      const invalidos = campos.filter(el => !validar(el));
+      if (invalidos.length) {
+        anunciar(invalidos.length === 1 ? 'Revisá 1 campo.' : `Revisá ${invalidos.length} campos.`);
+        invalidos[0]?.focus();
         return;
       }
-      if (submit) {
-        submit.disabled = true;
-        submit.textContent = 'Enviando…';
-      }
+
+      setEnviando(true);
+      anunciar('Enviando tu consulta…');
+      const datos = Object.fromEntries([...new FormData(form).entries()].map(([k, v]) => [k, String(v)]));
+      let exito = false;
       try {
-        const data = Object.fromEntries(new FormData(form).entries());
         const res = await fetch(form.action, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ ...data, pagina: location.pathname }),
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ ...datos, pagina: location.pathname }),
         });
         const out = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; campos?: string[] };
+
         if (res.ok && out.ok) {
+          exito = true;
+          anunciar('');
           form.reset();
-          show('ok', '¡Gracias! Recibimos tu consulta y te respondemos en menos de 24 h hábiles. Te enviamos una copia por email.');
+          contar();
+          mostrarConfirmacion(datos);
         } else if (out.error === 'validacion' && out.campos?.length) {
           // El servidor rechazó algún campo: lo marcamos igual que la validación local.
-          out.campos.forEach(n => {
-            const el = form.querySelector<HTMLInputElement>(`[name="${n}"]`);
-            if (el) {
-              el.setAttribute('aria-invalid', 'true');
-              const errId = el.getAttribute('aria-describedby');
-              if (errId) document.getElementById(errId)?.classList.remove('hidden');
-            }
-          });
-          form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
-          show('error', 'Revisá los campos marcados.');
+          const marcados = out.campos
+            .map(n => campos.find(el => el.name === n))
+            .filter((el): el is Campo => Boolean(el));
+          marcados.forEach(el => marcar(el, reglas[el.name]?.(el.value, el) || 'Revisá este dato.'));
+          if (marcados.length) {
+            anunciar(marcados.length === 1 ? 'Revisá 1 campo.' : `Revisá ${marcados.length} campos.`);
+            marcados[0]?.focus();
+          } else {
+            mostrarError('Hay un dato que no pudimos procesar.', 'Revisá lo que escribiste y volvé a enviar.');
+          }
         } else if (out.error === 'turnstile') {
-          show('error', 'No pudimos verificar que no sos un robot. Esperá unos segundos y volvé a enviar.');
+          mostrarError('No pudimos verificar que no sos un robot.', 'Esperá unos segundos a que termine la verificación y volvé a enviar.');
         } else if (res.status === 429) {
-          show('error', 'Recibimos varios envíos seguidos desde tu conexión. Probá de nuevo en unos minutos.');
+          mostrarError('Recibimos varios envíos seguidos desde tu conexión.', 'Probá de nuevo en unos minutos.');
         } else {
-          throw new Error(String(res.status));
+          mostrarError('No pudimos enviar tu consulta.', 'Hubo un problema de nuestro lado. Probá de nuevo en unos minutos.');
         }
       } catch {
-        show('error', 'No pudimos enviar tu consulta. Probá de nuevo en unos minutos o escribinos a hola@kilaestudio.com.ar.');
+        mostrarError('No pudimos enviar tu consulta.', 'Parece que se cortó la conexión. Revisá tu internet y volvé a intentar.');
       } finally {
-        (window as unknown as { turnstile?: { reset: () => void } }).turnstile?.reset();
-        if (submit) {
-          submit.disabled = false;
-          submit.textContent = 'Enviar consulta →';
-        }
+        if (!exito) (window as unknown as { turnstile?: { reset: () => void } }).turnstile?.reset();
+        setEnviando(false);
       }
     });
   }

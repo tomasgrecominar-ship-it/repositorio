@@ -194,3 +194,51 @@ document.querySelectorAll<HTMLButtonElement>('[data-pausa]').forEach(btn => {
     });
   });
 });
+
+/* 8. Intro de marca: se saltea con clic, Enter, Escape o el primer Tab */
+if (root.classList.contains('is-intro')) {
+  const skip = () => root.classList.add('is-intro-skip');
+  document.querySelector('[data-intro]')?.addEventListener('click', skip, { once: true });
+  const onKey = (e: KeyboardEvent) => {
+    if (['Enter', 'Escape', ' ', 'Tab'].includes(e.key)) {
+      skip();
+      removeEventListener('keydown', onKey);
+    }
+  };
+  addEventListener('keydown', onKey);
+}
+
+/* 9. Cursor: un anillo que sigue al mouse y crece sobre lo clickeable (solo puntero fino) */
+if (!reduce && finePointer) {
+  const ring = document.createElement('div');
+  ring.className = 'cursor-ring';
+  ring.setAttribute('aria-hidden', 'true');
+  document.body.append(ring);
+  root.classList.add('has-cursor');
+  let x = -100;
+  let y = -100;
+  let cx = x;
+  let cy = y;
+  let raf = 0;
+  const loop = () => {
+    cx += (x - cx) * 0.2;
+    cy += (y - cy) * 0.2;
+    ring.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
+    raf = Math.abs(x - cx) + Math.abs(y - cy) > 0.3 ? requestAnimationFrame(loop) : 0;
+  };
+  addEventListener(
+    'pointermove',
+    e => {
+      x = e.clientX;
+      y = e.clientY;
+      if (!raf) raf = requestAnimationFrame(loop);
+    },
+    { passive: true },
+  );
+  document.addEventListener('pointerover', e => {
+    const t = e.target as Element | null;
+    ring.dataset['hover'] = String(!!t?.closest('a, button, [data-tilt], summary, label, select'));
+  });
+  document.documentElement.addEventListener('pointerleave', () => (ring.style.opacity = '0'));
+  document.documentElement.addEventListener('pointerenter', () => (ring.style.opacity = '1'));
+}

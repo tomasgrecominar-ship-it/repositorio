@@ -1,0 +1,50 @@
+---
+/**
+ * Garantía y confianza: banda clara a ancho completo con los compromisos de Kila.
+ * Solo compromisos propios y verificables (nada de clientes ni métricas inventadas).
+ */
+import { ShieldCheck, Globe, MapPin, Clock, PenTool, Handshake } from '@lucide/astro';
+
+const items = [
+  { icono: ShieldCheck, titulo: 'Hosting y SSL incluidos', texto: 'Tu sitio queda publicado en servidores rápidos, con candado de seguridad (HTTPS) desde el primer día.' },
+  { icono: Globe, titulo: 'El dominio es tuyo', texto: 'Lo registramos a tu nombre. Si algún día querés irte, te llevás el dominio y el sitio.' },
+  { icono: PenTool, titulo: 'Diseño a medida, sin plantillas', texto: 'Cada sitio se diseña desde cero para tu marca y para quien te compra.' },
+  { icono: Clock, titulo: 'Respuesta en 24 h hábiles', texto: 'Contestamos cada consulta en menos de un día hábil, con una propuesta clara.' },
+  { icono: MapPin, titulo: 'Soporte local', texto: 'Estamos en Buenos Aires. Hablás con quien diseña y programa tu sitio, sin intermediarios.' },
+  { icono: Handshake, titulo: 'Todo por escrito', texto: 'Alcance, plazos y precio en un presupuesto firmado antes de empezar. Sin sorpresas.' },
+];
+---
+
+<section id="garantia" class="relative overflow-hidden bg-bone py-24 text-ink md:py-36" aria-labelledby="garantia-titulo">
+  <div class="trust-ring pointer-events-none absolute -top-[30%] -right-[15%] size-[60vmax] rounded-full" aria-hidden="true"></div>
+  <div class="container-site relative grid gap-14 lg:grid-cols-12 lg:gap-10">
+    <div class="lg:sticky lg:top-32 lg:col-span-5 lg:self-start">
+      <p class="eyebrow !text-[#7a5f2c]" data-reveal>Garantía y confianza</p>
+      <h2 id="garantia-titulo" class="mt-4 text-h1 font-display font-bold" data-reveal style="--i:1">Tu sitio, en buenas manos.</h2>
+      <p class="mt-6 max-w-md text-lead text-ink-soft" data-reveal style="--i:2">Estos son los compromisos que firmamos con cada cliente. Están en el presupuesto, no solo en esta página.</p>
+      <a href="/contacto" class="btn btn-ink mt-10" data-magnetic data-reveal style="--i:3">Pedí tu presupuesto</a>
+    </div>
+    <ul class="grid gap-px overflow-hidden rounded-3xl border border-ink/10 bg-ink/10 sm:grid-cols-2 lg:col-span-7">
+      {
+        items.map((it, i) => {
+          const Icon = it.icono;
+          return (
+            <li class="group bg-bone p-8 transition-colors duration-500 hover:bg-[#ebe6da] md:p-10" data-reveal style={`--i:${i % 2}`}>
+              <span class="grid size-12 place-items-center rounded-full bg-ink text-accent transition-transform duration-500 group-hover:-translate-y-1 group-hover:rotate-[-6deg]">
+                <Icon class="size-5" aria-hidden="true" />
+              </span>
+              <h3 class="mt-7 font-display text-xl font-bold">{it.titulo}</h3>
+              <p class="mt-2 text-ink-soft">{it.texto}</p>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .trust-ring {
+    border: clamp(40px, 7vw, 110px) solid rgb(200 169 106 / 0.14);
+  }
+</style>

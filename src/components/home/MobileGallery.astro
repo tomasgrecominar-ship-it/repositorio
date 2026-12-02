@@ -1,0 +1,74 @@
+---
+/**
+ * Galería masonry: los trabajos vistos en el celular (capturas reales).
+ * Cada imagen lleva al caso de estudio correspondiente.
+ */
+import { Picture } from 'astro:assets';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import { trabajos } from '@/lib/data';
+import { trabajoImg } from '@/lib/images';
+
+const piezas = trabajos.flatMap(t =>
+  [t.imagenes.mobile, `${t.slug}-mobile-2.jpg`, `${t.slug}-mobile-3.jpg`]
+    .map((f, i) => ({ t, img: trabajoImg(f), i }))
+    .filter(p => p.img),
+);
+// Intercala trabajos para que no queden tres capturas iguales seguidas.
+const orden = [0, 1, 2].flatMap(i => piezas.filter(p => p.i === i));
+---
+
+<section class="section" aria-labelledby="galeria-titulo">
+  <div class="container-site">
+    <div class="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+      <SectionHeading eyebrow="En el celular" title="Pensados primero para la pantalla chica." intro="La mayoría de tus clientes te va a conocer desde el teléfono. Así se ven nuestros sitios ahí." />
+    </div>
+    <ul class="masonry mt-16 md:mt-20">
+      {
+        orden.map((p, n) => (
+          <li class="masonry-item" data-reveal style={`--i:${n % 4}`}>
+            <a href={`/trabajos/${p.t.slug}`} class="group block overflow-hidden rounded-[1.75rem] border border-line bg-bg-2 p-2">
+              <span class="block overflow-hidden rounded-[1.35rem]">
+                <Picture
+                  src={p.img!}
+                  alt={`${p.t.nombre} en el celular${p.i ? ', sección interna' : ''}`}
+                  formats={['avif', 'webp']}
+                  fallbackFormat="jpg"
+                  widths={[280, 420, 640]}
+                  sizes="(min-width: 1024px) 22vw, (min-width: 640px) 31vw, 46vw"
+                  class:list={['w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.04]', n % 3 === 1 ? 'aspect-[9/14]' : 'aspect-[9/17]']}
+                  loading="lazy"
+                />
+              </span>
+              <span class="flex items-center justify-between px-3 pt-3 pb-1.5 text-sm">
+                <span class="font-medium text-soft group-hover:text-text">{p.t.nombre}</span>
+                <span class="text-muted">{p.t.conceptual ? 'Concepto' : 'Sitio real'}</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .masonry {
+    columns: 2 10rem;
+    column-gap: 1rem;
+  }
+  @media (min-width: 640px) {
+    .masonry {
+      columns: 3;
+      column-gap: 1.25rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .masonry {
+      columns: 4;
+    }
+  }
+  .masonry-item {
+    break-inside: avoid;
+    margin-bottom: 1.25rem;
+  }
+</style>

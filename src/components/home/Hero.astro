@@ -77,7 +77,7 @@ const ciclo = piezas.length * 5; // segundos
     </div>
 
     <!-- Pantallas reales que se alternan -->
-    <div class="hero-stage relative lg:col-span-5 lg:-mr-[3vw]" data-mouse-scene>
+    <div class="hero-stage relative lg:col-span-5" data-mouse-scene>
       <div class="hero-device relative pr-[16%] pb-[12%]">
         <div class="browser" data-depth="10">
           <div class="browser-bar" aria-hidden="true">
@@ -150,22 +150,22 @@ const ciclo = piezas.length * 5; // segundos
     .hero-line > span {
       transform: translateY(105%);
       animation: hero-line 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      animation-delay: var(--d);
+      animation-delay: calc(var(--d) + var(--intro-delay, 0ms));
     }
     .hero-in {
       opacity: 0;
       transform: translateY(18px);
       animation: hero-in 800ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      animation-delay: var(--d);
+      animation-delay: calc(var(--d) + var(--intro-delay, 0ms));
     }
     .hero-stage {
       opacity: 0;
       transform: translateY(40px) scale(0.96);
-      animation: hero-in 1000ms cubic-bezier(0.16, 1, 0.3, 1) 300ms forwards;
+      animation: hero-in 1000ms cubic-bezier(0.16, 1, 0.3, 1) calc(300ms + var(--intro-delay, 0ms)) forwards;
     }
     .hero-device .phone {
       opacity: 0;
-      animation: hero-phone 900ms cubic-bezier(0.16, 1, 0.3, 1) 650ms forwards;
+      animation: hero-phone 900ms cubic-bezier(0.16, 1, 0.3, 1) calc(650ms + var(--intro-delay, 0ms)) forwards;
     }
     /* Las pantallas se alternan con un fundido cada 5 s */
     .hero-slide {

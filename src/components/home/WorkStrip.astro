@@ -1,0 +1,46 @@
+---
+/**
+ * Banda de imágenes a ancho completo: capturas reales de los trabajos de Kila
+ * desfilando en dos filas (sentidos opuestos) + las tecnologías que usamos.
+ * Se pausa con el mismo botón que el resto de las animaciones.
+ */
+import { Picture } from 'astro:assets';
+import { site, trabajos } from '@/lib/data';
+import { trabajoImg } from '@/lib/images';
+
+const desktop = trabajos.map(t => ({ t, img: trabajoImg(t.imagenes.desktop) })).filter(x => x.img);
+const filas = [
+  { items: desktop, dir: undefined, ratio: 'aspect-[16/10] w-[clamp(16rem,30vw,30rem)]' },
+  { items: [...desktop].reverse(), dir: 'rev', ratio: 'aspect-[16/10] w-[clamp(14rem,24vw,24rem)]' },
+];
+---
+
+<section class="strip relative overflow-hidden border-y border-line bg-bg-2/40 py-12 md:py-16" aria-labelledby="strip-titulo">
+  <h2 id="strip-titulo" class="sr-only">Trabajos de Kila Estudio y tecnologías que usamos</h2>
+  <div class="space-y-5 md:space-y-6" aria-hidden="true">
+    {
+      filas.map(f => (
+        <div class="marquee [--marquee-dur:70s]" data-dir={f.dir}>
+          {[0, 1].map(() => (
+            <ul class="marquee-track items-center !gap-5 !pr-5 md:!gap-6 md:!pr-6">
+              {[...f.items, ...f.items].map(({ img }) => (
+                <li class:list={['shrink-0 overflow-hidden rounded-xl border border-line bg-bg-3', f.ratio]}>
+                  <Picture src={img!} alt="" formats={['avif', 'webp']} fallbackFormat="jpg" widths={[400, 640]} sizes="30vw" class="size-full object-cover object-top" loading="lazy" />
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+  <p class="sr-only">Tecnologías: {site.carrusel.tecnologias.join(', ')}.</p>
+  <ul class="container-site mt-10 flex flex-wrap justify-center gap-x-8 gap-y-3 text-[0.9375rem] text-muted" aria-hidden="true">
+    {site.carrusel.tecnologias.map(t => <li>{t}</li>)}
+  </ul>
+  <div class="container-site mt-6 flex justify-center">
+    <button type="button" class="rounded-full border border-line-2 px-4 py-2 text-sm text-muted transition-colors hover:border-accent hover:text-text motion-reduce:hidden" data-pausa aria-pressed="false">
+      <span data-pausa-label>Pausar animación</span>
+    </button>
+  </div>
+</section>
