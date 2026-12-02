@@ -1,9 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-216 -216 432 432" width="432" height="432" role="img" aria-label="FRÍO NEXT — Refrigeración &amp; Climatización">
 <title>FRÍO NEXT — Refrigeración &amp; Climatización</title>
 <g id="isotipo">
-  <path id="arco-frio" stroke="#1C3F73" fill="none" stroke-width="44" stroke-linecap="round" d="M-105.89 135.54A172 172 0 0 1 -32.82 -168.84"/>
-  <path id="arco-calor" stroke="#E87A2E" fill="none" stroke-width="44" stroke-linecap="round" d="M32.82 -168.84A172 172 0 0 1 131.76 110.56"/>
-  <path id="flecha" fill="#E87A2E" stroke="#E87A2E" stroke-width="8" stroke-linejoin="round" d="M160.87 134.99L78.09 153.25L102.65 86.13Z"/>
-  <path id="copo" stroke="#2B95D6" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M0 -25L-21.65 -12.5L-21.65 12.5L0 25L21.65 12.5L21.65 -12.5ZM0 -25L0 -98M0 -61.74l25.69 -17.99M0 -61.74l-25.69 -17.99M-21.65 -12.5L-84.87 -49M-53.47 -30.87l-2.73 -31.24M-53.47 -30.87l-28.42 13.25M-21.65 12.5L-84.87 49M-53.47 30.87l-28.42 -13.25M-53.47 30.87l-2.73 31.24M0 25L0 98M0 61.74l-25.69 17.99M0 61.74l25.69 17.99M21.65 12.5L84.87 49M53.47 30.87l2.73 31.24M53.47 30.87l28.42 -13.25M21.65 -12.5L84.87 -49M53.47 -30.87l28.42 13.25M53.47 -30.87l2.73 -31.24"/>
+  <path id="arco-frio" stroke="#1C3F73" fill="none" stroke-width="44" stroke-linecap="round" d="M-101.1 139.15A172 172 0 0 1 -32.82 -168.84"/>
+  <path id="arco-calor" fill="#E87A2E" stroke="#E87A2E" stroke-width="8" stroke-linejoin="round" d="M37.02 -190.44A194 194 0 0 1 146.41 127.28L161.87 135.41L89.49 149.35L103 84.24L113.21 98.41A150 150 0 0 0 28.62 -147.24A22 22 0 0 1 37.02 -190.44Z"/>
+  <path id="copo" stroke="#2B95D6" stroke-width="21" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M0 -24L-20.78 -12L-20.78 12L0 24L20.78 12L20.78 -12ZM0 -24L0 -96M0 -60.48l25.16 -17.62M0 -60.48l-25.16 -17.62M-20.78 -12L-83.14 -48M-52.38 -30.24l-2.68 -30.6M-52.38 -30.24l-27.84 12.98M-20.78 12L-83.14 48M-52.38 30.24l-27.84 -12.98M-52.38 30.24l-2.68 30.6M0 24L0 96M0 60.48l-25.16 17.62M0 60.48l25.16 17.62M20.78 12L83.14 48M52.38 30.24l2.68 30.6M52.38 30.24l27.84 -12.98M20.78 -12L83.14 -48M52.38 -30.24l27.84 12.98M52.38 -30.24l2.68 -30.6"/>
 </g>
 </svg>

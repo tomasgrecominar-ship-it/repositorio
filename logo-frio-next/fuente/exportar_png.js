@@ -5,7 +5,7 @@ const fs = require('fs');
 const path = require('path');
 
 const DIR = path.resolve(__dirname, '..');
-const SVGS = ['frio-next-logo', 'frio-next-horizontal', 'frio-next-isotipo', 'frio-next-blanco'];
+const SVGS = ['frio-next-logo', 'frio-next-horizontal', 'frio-next-isotipo', 'frio-next-blanco', 'frio-next-favicon', 'frio-next-app-icon'];
 const ANCHOS = [1024, 512];
 
 (async () => {
