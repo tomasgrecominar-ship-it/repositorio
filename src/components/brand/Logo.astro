@@ -34,7 +34,9 @@ let svg: string = sources[variant][color]
   .replace(/url\(#([\w-]+)\)/g, `url(#${uid}-$1)`)
   .replace('<svg ', `<svg class="${className}" focusable="false" `);
 if (decorative) {
-  svg = svg.replace(/<title>.*?<\/title>/, '').replace('role="img" aria-label="Kila Estudio"', 'aria-hidden="true"');
+  svg = svg
+    .replace(/<title>.*?<\/title>/, '')
+    .replace('role="img" aria-label="Kila Estudio"', 'aria-hidden="true"');
 }
 ---
 

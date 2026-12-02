@@ -146,6 +146,17 @@ if (!reduce && finePointer) {
 /* 6. Preview en video al pasar el mouse: se descarga recién en el primer hover.
       Nada en celulares, con "reducir movimiento" ni con ahorro de datos. */
 const saveData = (navigator as unknown as { connection?: { saveData?: boolean } }).connection?.saveData;
+if (!reduce && !saveData) {
+  // Videos de los casos: se reproducen solos solo cuando están en pantalla.
+  const vio = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      const v = e.target as HTMLVideoElement;
+      if (e.isIntersecting) v.play().catch(() => {});
+      else v.pause();
+    }
+  });
+  document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]').forEach(v => vio.observe(v));
+}
 if (!reduce && finePointer && !saveData) {
   document.querySelectorAll<HTMLElement>('[data-preview]').forEach(card => {
     const video = card.querySelector<HTMLVideoElement>('video[data-src]');

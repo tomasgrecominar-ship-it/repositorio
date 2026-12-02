@@ -4,7 +4,7 @@ import Todo from '@/components/ui/Todo.astro';
 import { site, show, whatsappUrl } from '@/lib/data';
 
 const wa = whatsappUrl();
-const redes = site.redes.filter(r => show(r.url));
+const redes = site.redes.filter((r) => show(r.url));
 const { cuit, dataFiscalUrl, razonSocial } = site.fiscal;
 const legales = [
   { label: 'Términos y condiciones', href: '/legales/terminos' },
@@ -24,75 +24,123 @@ const legales = [
     <nav aria-label="Pie de página">
       <p class="eyebrow mb-5 text-muted">Sitio</p>
       <ul class="space-y-3 text-sm">
-        <li><a href="/" class="text-soft transition-colors hover:text-accent">Inicio</a></li>
-        {site.nav.map(i => <li><a href={i.href} class="text-soft transition-colors hover:text-accent">{i.label}</a></li>)}
+        <li>
+          <a href="/" class="text-soft transition-colors hover:text-accent">
+            Inicio
+          </a>
+        </li>
+        {site.nav.map((i) => (
+          <li>
+            <a href={i.href} class="text-soft transition-colors hover:text-accent">
+              {i.label}
+            </a>
+          </li>
+        ))}
       </ul>
     </nav>
 
     <div>
       <p class="eyebrow mb-5 text-muted">Contacto</p>
       <ul class="space-y-3 text-sm">
-        <li><a href={`mailto:${site.email.hola}`} class="text-soft transition-colors hover:text-accent">{site.email.hola}</a></li>
         <li>
-          {
-            wa ? (
-              <a href={wa} target="_blank" rel="noopener noreferrer" class="text-soft transition-colors hover:text-accent">
-                WhatsApp
-              </a>
-            ) : (
-              <Todo label="WhatsApp" />
-            )
-          }
+          <a href={`mailto:${site.email.hola}`} class="text-soft transition-colors hover:text-accent">
+            {site.email.hola}
+          </a>
         </li>
-        <li class="text-muted">{site.ciudad}, {site.pais}</li>
+        <li>
+          {wa ? (
+            <a
+              href={wa}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-soft transition-colors hover:text-accent"
+            >
+              WhatsApp
+            </a>
+          ) : (
+            <Todo label="WhatsApp" />
+          )}
+        </li>
+        <li class="text-muted">
+          {site.ciudad}, {site.pais}
+        </li>
       </ul>
-      {
-        redes.length > 0 ? (
-          <ul class="mt-6 flex gap-5 text-sm">
-            {redes.map(r => (
-              <li>
-                <a href={r.url} target="_blank" rel="noopener noreferrer" class="text-soft transition-colors hover:text-accent">
-                  {r.nombre}
-                </a>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p class="mt-6"><Todo label="redes" /></p>
-        )
-      }
+      {redes.length > 0 ? (
+        <ul class="mt-6 flex gap-5 text-sm">
+          {redes.map((r) => (
+            <li>
+              <a
+                href={r.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-soft transition-colors hover:text-accent"
+              >
+                {r.nombre}
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="mt-6">
+          <Todo label="redes" />
+        </p>
+      )}
     </div>
 
     <div>
       <p class="eyebrow mb-5 text-muted">Legales</p>
       <ul class="space-y-3 text-sm">
-        {legales.map(l => <li><a href={l.href} class="text-soft transition-colors hover:text-accent">{l.label}</a></li>)}
+        {legales.map((l) => (
+          <li>
+            <a href={l.href} class="text-soft transition-colors hover:text-accent">
+              {l.label}
+            </a>
+          </li>
+        ))}
       </ul>
-      <a href="/legales/arrepentimiento" class="btn btn-ghost btn-sm mt-6">Botón de arrepentimiento</a>
+      <a href="/legales/arrepentimiento" class="btn btn-ghost btn-sm mt-6">
+        Botón de arrepentimiento
+      </a>
     </div>
   </div>
 
   <div class="border-t border-line">
     <div class="container-site flex flex-col gap-6 py-8 text-xs text-muted md:flex-row md:items-center md:justify-between">
-      <p>© 2026 Kila Estudio. Todos los derechos reservados.<span class="mt-1 block">Kila Estudio es el nombre comercial de {site.titular}.</span></p>
+      <p>
+        © 2026 Kila Estudio. Todos los derechos reservados.
+        <span class="mt-1 block">Kila Estudio es el nombre comercial de {site.titular}.</span>
+      </p>
       <div class="flex items-center gap-5">
-        {show(cuit) && <p>{show(razonSocial) ?? site.nombre} · CUIT {cuit}</p>}
-        {
-          show(dataFiscalUrl) ? (
-            <a href={dataFiscalUrl} target="_blank" rel="noopener noreferrer" class="block">
-              <img src="https://www.afip.gob.ar/images/f960/DATAWEB.jpg" alt="Data Fiscal (ARCA)" width="44" height="60" loading="lazy" class="h-12 w-auto" />
-            </a>
-          ) : (
-            null
-          )
-        }
+        {show(cuit) && (
+          <p>
+            {show(razonSocial) ?? site.nombre} · CUIT {cuit}
+          </p>
+        )}
+        {show(dataFiscalUrl) ? (
+          <a href={dataFiscalUrl} target="_blank" rel="noopener noreferrer" class="block">
+            <img
+              src="https://www.afip.gob.ar/images/f960/DATAWEB.jpg"
+              alt="Data Fiscal (ARCA)"
+              width="44"
+              height="60"
+              loading="lazy"
+              class="h-12 w-auto"
+            />
+          </a>
+        ) : null}
       </div>
     </div>
   </div>
 
   <!-- Firma: KILA gigante, recortado por el borde inferior -->
   <div class="pointer-events-none overflow-hidden select-none" aria-hidden="true">
-    <p class="footer-sign -mb-[0.2em] text-center font-display text-[31vw] leading-[0.8] font-extrabold tracking-[-0.04em]" data-parallax style="--parallax:24px">KILA</p>
+    <p
+      class="footer-sign -mb-[0.2em] text-center font-display text-[31vw] leading-[0.8] font-extrabold tracking-[-0.04em]"
+      data-parallax
+      style="--parallax:24px"
+    >
+      KILA
+    </p>
   </div>
 </footer>
 

@@ -1,12 +1,13 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import { Picture } from 'astro:assets';
+import { ArrowUpRight, ArrowRight } from '@lucide/astro';
 import Page from '@/layouts/Page.astro';
 import PageHero from '@/components/ui/PageHero.astro';
-import DeviceLaptop from '@/components/ui/DeviceLaptop.astro';
-import DevicePhone from '@/components/ui/DevicePhone.astro';
+import Todo from '@/components/ui/Todo.astro';
 import { trabajos, show, whatsappUrl, type Trabajo } from '@/lib/data';
 import { trabajoImg } from '@/lib/images';
+import { casoDeEstudio } from '@/lib/schema';
 
 export const getStaticPaths = (() =>
   trabajos.map((t, i) => ({
@@ -21,150 +22,347 @@ interface Props {
 const { trabajo: t, siguiente } = Astro.props;
 
 const desktop = trabajoImg(t.imagenes.desktop);
-const mobile = trabajoImg(t.imagenes.mobile);
+const pagina = trabajoImg(`${t.slug}-pagina.jpg`);
+const celulares = [t.imagenes.mobile, `${t.slug}-mobile-2.jpg`, `${t.slug}-mobile-3.jpg`]
+  .map(trabajoImg)
+  .filter(Boolean);
+const sigImg = trabajoImg(siguiente.imagenes.desktop);
 const desafio = show(t.desafio);
 const solucion = show(t.solucion);
-const resultados = t.resultados.filter(r => show(r));
+const resultados = t.resultados.filter((r) => show(r));
 const url = show(t.url);
-const esDemo = url?.startsWith('/demos/');
+const externo = url?.startsWith('http');
+const etiqueta = t.conceptual
+  ? 'Concepto de diseño'
+  : t.marcaFicticia
+    ? 'Sitio real, con nombre cambiado'
+    : 'Sitio real';
 
 const ficha = [
   { k: 'Rubro', v: show(t.rubro) },
   { k: 'Año', v: show(t.anio) },
-  { k: 'Plan', v: show(t.plan) },
-  { k: 'Tecnología', v: t.stack.length ? t.stack.join(' · ') : undefined },
-].filter(f => f.v);
+  { k: 'Tipo', v: etiqueta },
+  { k: 'Tecnología', v: t.stack.length ? t.stack.join(', ') : undefined },
+].filter((f) => f.v);
 
 const mensaje = `Hola Kila, vi el trabajo de ${t.nombre} y quiero algo así para mi negocio.`;
 const cta = whatsappUrl(mensaje) ?? `/contacto?ref=${t.slug}`;
 const ctaExterno = cta.startsWith('http');
+// En desarrollo se ven los huecos a completar; en el sitio publicado, la sección vacía no aparece.
+const dev = import.meta.env.DEV;
+const titulo = t.conceptual
+  ? `${t.nombre}: concepto de sitio web para ${t.rubro.toLowerCase()}`
+  : `${t.nombre}: sitio web para ${t.rubro.toLowerCase()}`;
 ---
 
-<Page title={`${t.nombre} — Caso`} description={`${t.nombre}${show(t.rubro) ? ` (${t.rubro})` : ''}: caso de estudio de un sitio web diseñado y desarrollado a medida por Kila Estudio en Argentina.`}>
+<Page
+  title={`${titulo} · Caso de estudio`}
+  description={`${solucion ? solucion.slice(0, 120).replace(/\s+\S*$/, '') + '…' : `Caso de estudio de ${t.nombre}.`} Diseñado y programado a medida por Kila Estudio.`}
+  image={`/og/trabajos/${t.slug}.png`}
+  schema={[casoDeEstudio(t)]}
+>
   <PageHero
-    eyebrow={[show(t.rubro), show(t.anio)].filter(Boolean).join(' · ') || 'Caso'}
+    eyebrow={etiqueta}
     title={t.nombre}
+    intro={t.rubro}
     crumbs={[{ label: 'Trabajos', href: '/trabajos' }, { label: t.nombre }]}
   >
-    <div class="mt-8 flex flex-wrap items-center gap-3">
-      {t.conceptual && <span class="rounded-full border border-accent/60 px-3 py-1 text-xs font-medium text-accent">Proyecto conceptual</span>}
-      {t.marcaFicticia && <span class="rounded-full border border-accent/60 px-3 py-1 text-xs font-medium text-accent">Nombre ficticio</span>}
-      {
-        url && (
-          <a href={url} class="btn btn-ghost btn-sm" {...(esDemo ? {} : { target: '_blank', rel: 'noopener noreferrer' })}>
-            {esDemo ? 'Ver la demo' : 'Ver el sitio'} <span class="arrow" aria-hidden="true">↗</span>
-          </a>
-        )
-      }
-    </div>
+    {url && (
+      <a
+        href={url}
+        class="btn btn-ghost mt-8"
+        {...(externo ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+      >
+        {t.conceptual ? 'Abrir la demo' : 'Abrir el sitio'}
+        <ArrowUpRight class="btn-icon btn-icon-move" aria-hidden="true" />
+        {externo && <span class="sr-only">(se abre en otra pestaña)</span>}
+      </a>
+    )}
   </PageHero>
 
-  <!-- Mockups -->
-  <section aria-label="Capturas del sitio" class="pb-20 md:pb-28">
+  <!-- Pieza principal: misma transición que la tarjeta del listado -->
+  <section aria-label="Captura del sitio" class="pb-20 md:pb-28">
     <div class="container-site">
-      <div class="relative mx-auto max-w-5xl pr-[8%] pb-[6%]">
-        <DeviceLaptop label={`Sitio de ${t.nombre} en computadora`}>
-          {
-            desktop ? (
-              <Picture src={desktop} alt={`Captura del sitio de ${t.nombre} en computadora`} formats={['avif', 'webp']} widths={[800, 1280, 1920]} sizes="(min-width: 1024px) 64rem, 92vw" class="absolute inset-0 size-full object-cover object-top" loading="eager" />
-            ) : (
-              <div class="@container absolute inset-0 grid place-items-center bg-[radial-gradient(80%_70%_at_30%_20%,#231e15,#0f0f0f_70%)]">
-                <span class="px-6 text-center font-display text-[clamp(1.5rem,10cqw,6rem)] leading-none font-extrabold text-gold-gradient">{t.nombre}</span>
-              </div>
-            )
-          }
-        </DeviceLaptop>
-        {
-          mobile && (
-            <DevicePhone class="absolute right-0 bottom-0 w-[22%]" label={`Sitio de ${t.nombre} en celular`}>
-              <Picture src={mobile} alt={`Captura del sitio de ${t.nombre} en celular`} formats={['avif', 'webp']} widths={[300, 600]} sizes="22vw" class="absolute inset-0 size-full object-cover object-top" />
-            </DevicePhone>
-          )
-        }
+      <div
+        class="caso-frame overflow-hidden rounded-3xl border border-line px-[5%] pt-[5%]"
+        style={`view-transition-name:obra-${t.slug}`}
+        data-reveal="media"
+      >
+        <div class="browser">
+          <div class="browser-bar" aria-hidden="true">
+            <i></i>
+            <i></i>
+            <i></i>
+          </div>
+          <div class="relative aspect-[16/10] overflow-hidden">
+            {desktop && (
+              <Picture
+                src={desktop}
+                alt={`Página de inicio del sitio de ${t.nombre} en computadora`}
+                formats={['avif', 'webp']}
+                fallbackFormat="jpg"
+                widths={[800, 1280, 1920]}
+                sizes="(min-width: 1280px) 72rem, 92vw"
+                class="size-full object-cover object-top"
+                loading="eager"
+                fetchpriority="high"
+              />
+            )}
+            <video
+              class="absolute inset-0 size-full object-cover object-top"
+              muted
+              playsinline
+              loop
+              preload="none"
+              poster={`/video/${t.slug}.jpg`}
+              aria-hidden="true"
+              tabindex="-1"
+              data-autoplay
+            >
+              <source src={`/video/${t.slug}.mp4`} type="video/mp4" />
+            </video>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Ficha + texto -->
+  <!-- Ficha + historia -->
   <section class="border-t border-line py-20 md:py-28">
-    <div class="container-site grid gap-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
-      <dl class="grid h-fit grid-cols-2 gap-x-8 gap-y-8 lg:sticky lg:top-32 lg:grid-cols-1">
-        {
-          ficha.map(f => (
-            <div class="border-t border-line pt-4">
-              <dt class="eyebrow text-muted">{f.k}</dt>
-              <dd class="mt-2 font-display text-lg font-bold">{f.v}</dd>
-            </div>
-          ))
-        }
+    <div class="container-site grid gap-16 lg:grid-cols-12 lg:gap-10">
+      <dl class="grid h-fit grid-cols-2 gap-x-8 gap-y-8 lg:sticky lg:top-32 lg:col-span-4 lg:grid-cols-1">
+        {ficha.map((f) => (
+          <div class="border-t border-line pt-4">
+            <dt class="text-sm text-muted">{f.k}</dt>
+            <dd class="mt-2 font-display text-lg font-bold">{f.v}</dd>
+          </div>
+        ))}
       </dl>
 
-      <div class="space-y-16">
-        {
-          desafio && (
-            <div data-reveal>
-              <p class="index-num">01 · El desafío</p>
+      <div class="space-y-16 lg:col-span-7 lg:col-start-6">
+        {(desafio || dev) && (
+          <div data-reveal>
+            <h2 class="font-display text-h3 font-bold">El problema</h2>
+            {desafio ? (
               <p class="mt-5 text-lead text-soft">{desafio}</p>
-            </div>
-          )
-        }
-        {
-          solucion && (
-            <div data-reveal>
-              <p class="index-num">{desafio ? '02' : '01'} · La solución</p>
-              <p class="mt-5 text-lead text-soft">{solucion}</p>
-            </div>
-          )
-        }
-        {
-          resultados.length > 0 && (
-            <div data-reveal>
-              <p class="index-num">03 · Resultados</p>
+            ) : (
+              <p class="mt-5">
+                <Todo label="[PROBLEMA REAL] qué necesitaba el cliente" />
+              </p>
+            )}
+          </div>
+        )}
+        <div data-reveal>
+          <h2 class="font-display text-h3 font-bold">Qué hicimos</h2>
+          {solucion ? (
+            <p class="mt-5 text-lead text-soft">{solucion}</p>
+          ) : (
+            <p class="mt-5">
+              <Todo label="[QUÉ HICIMOS]" />
+            </p>
+          )}
+        </div>
+        {!t.conceptual && (resultados.length > 0 || dev) && (
+          <div data-reveal>
+            <h2 class="font-display text-h3 font-bold">Resultado</h2>
+            {resultados.length > 0 ? (
               <ul class="mt-5 space-y-3">
-                {resultados.map(r => (
+                {resultados.map((r) => (
                   <li class="flex gap-3 text-lead text-soft">
-                    <span class="text-accent" aria-hidden="true">→</span>
+                    <span class="mt-3 size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
                     {r}
                   </li>
                 ))}
               </ul>
-            </div>
-          )
-        }
-        {
-          t.marcaFicticia && (
-            <p class="border-l-2 border-accent pl-5 text-sm text-muted">
-              Este es un sitio real diseñado y desarrollado por Kila Estudio. Por confidencialidad con el cliente lo mostramos con un nombre, un logo y datos de contacto ficticios; el diseño es el original.
-            </p>
-          )
-        }
-        {
-          t.conceptual && (
-            <p class="border-l-2 border-accent pl-5 text-sm text-muted">
-              Proyecto conceptual: la marca, los productos, los precios y los textos son ficticios. Lo creamos para mostrar un estilo y un tipo de sitio distinto al nuestro.
-            </p>
-          )
-        }
+            ) : (
+              <p class="mt-5">
+                <Todo label="[RESULTADO REAL] con datos del cliente" />
+              </p>
+            )}
+          </div>
+        )}
+        {t.marcaFicticia && (
+          <p class="border-l-2 border-accent pl-5 text-sm text-muted">
+            Este es un sitio real diseñado y programado por Kila Estudio. Por confidencialidad con el cliente
+            lo mostramos con otro nombre, otro logo y datos de contacto ficticios; el diseño es el original.
+          </p>
+        )}
+        {t.conceptual && (
+          <p class="border-l-2 border-accent pl-5 text-sm text-muted">
+            Concepto de diseño: la marca, los productos, los precios y los textos son ficticios. Lo creamos
+            para mostrar cómo resolvemos un rubro distinto.
+          </p>
+        )}
+      </div>
+    </div>
+  </section>
 
-        <div class="card glow-gold p-8 md:p-12" data-reveal>
-          <h2 class="font-display text-h2 font-extrabold">¿Te gustaría algo así para tu negocio?</h2>
-          <p class="mt-4 max-w-lg text-soft">Contanos qué hacés y qué necesitás. Te respondemos en menos de 24 h hábiles.</p>
-          <a href={cta} class="btn btn-primary mt-8" {...(ctaExterno ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
-            Quiero algo así <span class="arrow" aria-hidden="true">→</span>
-          </a>
+  <!-- Página completa, recorrida con el scroll -->
+  {pagina && (
+    <section class="border-t border-line py-20 md:py-28" aria-labelledby="pagina-completa">
+      <div class="container-site">
+        <h2 id="pagina-completa" class="max-w-2xl font-display text-h2 font-bold" data-reveal>
+          La página completa
+        </h2>
+        <p class="mt-4 max-w-xl text-soft" data-reveal style="--i:1">
+          Del primer pantallazo al pie de página, en computadora.
+        </p>
+        <div class="pagina-track mt-12">
+          <div class="pagina-sticky browser">
+            <div class="browser-bar" aria-hidden="true">
+              <i></i>
+              <i></i>
+              <i></i>
+            </div>
+            <div
+              class="scroller relative h-[70vh] overflow-y-auto"
+              data-lenis-prevent
+              tabindex="0"
+              role="region"
+              aria-label={`Captura de la página completa de ${t.nombre}`}
+            >
+              <Picture
+                src={pagina}
+                alt={`Página completa del sitio de ${t.nombre}`}
+                formats={['avif', 'webp']}
+                fallbackFormat="jpg"
+                widths={[800, 1280]}
+                sizes="(min-width: 1280px) 80rem, 92vw"
+                class="scroller-img block w-full"
+              />
+            </div>
+          </div>
         </div>
+      </div>
+    </section>
+  )}
+
+  <!-- En el celular -->
+  {celulares.length > 1 && (
+    <section class="overflow-hidden border-t border-line py-20 md:py-28" aria-labelledby="en-el-celular">
+      <div class="container-site">
+        <h2 id="en-el-celular" class="font-display text-h2 font-bold" data-reveal>
+          En el celular
+        </h2>
+        <p class="mt-4 max-w-xl text-soft" data-reveal style="--i:1">
+          Diseñado primero para la pantalla donde lo van a ver tus clientes.
+        </p>
+        <div class="mt-14 flex justify-center gap-4 sm:gap-8">
+          {celulares.map((img, i) => (
+            <div
+              class:list={['phone w-[30%] max-w-64', i === 1 && 'mt-16']}
+              data-parallax
+              style={`--parallax:${i === 1 ? 50 : 25}px`}
+            >
+              <div class="aspect-[9/19.5]">
+                <Picture
+                  src={img!}
+                  alt={i === 0 ? `Sitio de ${t.nombre} en celular` : ''}
+                  formats={['avif', 'webp']}
+                  fallbackFormat="jpg"
+                  widths={[240, 480]}
+                  sizes="(min-width: 768px) 16rem, 30vw"
+                  class="size-full object-cover object-top"
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Llamado -->
+  <section class="border-t border-line py-20 md:py-28">
+    <div class="container-site">
+      <div class="rounded-3xl bg-bone p-8 text-ink md:p-14" data-reveal>
+        <h2 class="max-w-2xl font-display text-h2 font-bold">¿Querés algo así para tu negocio?</h2>
+        <p class="mt-4 max-w-lg text-lg text-ink-soft">
+          Contanos qué hacés y qué necesitás. Te respondemos en menos de 24 h hábiles.
+        </p>
+        <a
+          href={cta}
+          class="btn btn-ink mt-8"
+          data-magnetic
+          {...(ctaExterno ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+        >
+          Pedí tu presupuesto
+          <ArrowUpRight class="btn-icon btn-icon-move" aria-hidden="true" />
+        </a>
       </div>
     </div>
   </section>
 
   <!-- Siguiente -->
   <section class="border-t border-line">
-    <a href={`/trabajos/${siguiente.slug}`} class="group container-site flex items-center justify-between gap-6 py-14 md:py-20">
+    <a
+      href={`/trabajos/${siguiente.slug}`}
+      class="group container-site grid items-center gap-10 py-16 md:grid-cols-2 md:py-24"
+    >
       <span>
-        <span class="eyebrow text-muted">Siguiente trabajo</span>
-        <span class="mt-3 block font-display text-h2 font-extrabold transition-colors group-hover:text-accent">{siguiente.nombre}</span>
+        <span class="text-sm text-muted">Siguiente trabajo</span>
+        <span class="mt-3 flex items-center gap-4 font-display text-h1 font-bold transition-colors group-hover:text-accent-2">
+          {siguiente.nombre}
+          <ArrowRight
+            class="size-8 shrink-0 text-accent transition-transform duration-500 group-hover:translate-x-2"
+            aria-hidden="true"
+          />
+        </span>
+        <span class="mt-2 block text-soft">{siguiente.rubro}</span>
       </span>
-      <span class="grid size-14 shrink-0 place-items-center rounded-full border border-line-2 text-xl text-accent transition-transform duration-300 group-hover:translate-x-1 md:size-20" aria-hidden="true">→</span>
+      {sigImg && (
+        <span
+          class="browser block transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:-translate-y-2"
+          aria-hidden="true"
+        >
+          <span class="browser-bar block">
+            <i />
+            <i />
+            <i />
+          </span>
+          <Picture
+            src={sigImg}
+            alt=""
+            formats={['avif', 'webp']}
+            fallbackFormat="jpg"
+            widths={[480, 800]}
+            sizes="(min-width: 768px) 40vw, 92vw"
+            class="aspect-[16/10] w-full object-cover object-top"
+          />
+        </span>
+      )}
     </a>
   </section>
 </Page>
+
+<style>
+  .caso-frame {
+    background: radial-gradient(80% 70% at 50% 0%, #211b12, transparent 70%), var(--color-bg-2);
+  }
+  /* Con scroll-driven animations la captura se recorre sola mientras el marco queda fijo; si no, se scrollea adentro. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+      .pagina-track {
+        height: 260vh;
+        view-timeline: --pagina block;
+      }
+      .pagina-sticky {
+        position: sticky;
+        top: 15vh;
+      }
+      .scroller {
+        overflow: hidden;
+      }
+      .scroller-img {
+        animation: recorrer linear both;
+        animation-timeline: --pagina;
+        animation-range: contain 0% contain 100%;
+      }
+    }
+  }
+  @keyframes recorrer {
+    to {
+      transform: translateY(calc(-100% + 70vh));
+    }
+  }
+</style>

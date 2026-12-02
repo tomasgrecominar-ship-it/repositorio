@@ -14,12 +14,38 @@ interface Props {
   tone?: 'dark' | 'light';
   class?: string;
 }
-const { eyebrow, title, intro, align = 'left', as: Tag = 'h2', tone = 'dark', class: className = '' } = Astro.props;
+const {
+  eyebrow,
+  title,
+  intro,
+  align = 'left',
+  as: Tag = 'h2',
+  tone = 'dark',
+  class: className = '',
+} = Astro.props;
 ---
 
 <div class:list={['max-w-3xl', align === 'center' && 'mx-auto text-center', className]}>
-  {eyebrow && <p class:list={['eyebrow', tone === 'light' && '!text-[#7a5f2c]']} data-reveal>{eyebrow}</p>}
-  <Tag class:list={['mt-4', Tag === 'h1' ? 'text-h1' : 'text-h2']} data-reveal style="--i:1">{title}</Tag>
-  {intro && <p class:list={['mt-6 max-w-2xl text-lead', tone === 'light' ? 'text-ink-soft' : 'text-soft', align === 'center' && 'mx-auto']} data-reveal style="--i:2">{intro}</p>}
+  {eyebrow && (
+    <p class:list={['eyebrow', tone === 'light' && '!text-[#7a5f2c]']} data-reveal>
+      {eyebrow}
+    </p>
+  )}
+  <Tag class:list={['mt-4', Tag === 'h1' ? 'text-h1' : 'text-h2']} data-reveal style="--i:1">
+    {title}
+  </Tag>
+  {intro && (
+    <p
+      class:list={[
+        'mt-6 max-w-2xl text-lead',
+        tone === 'light' ? 'text-ink-soft' : 'text-soft',
+        align === 'center' && 'mx-auto',
+      ]}
+      data-reveal
+      style="--i:2"
+    >
+      {intro}
+    </p>
+  )}
   <slot />
 </div>

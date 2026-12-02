@@ -13,36 +13,42 @@ const { etiqueta, lineas, subtitulo, pruebas } = site.hero;
 // Pantallas que se alternan: primero los trabajos reales, después los conceptos.
 const piezas = [...trabajos]
   .sort((a, b) => Number(a.conceptual) - Number(b.conceptual))
-  .map(t => ({ t, desktop: trabajoImg(t.imagenes.desktop), mobile: trabajoImg(t.imagenes.mobile) }))
-  .filter(p => p.desktop && p.mobile)
+  .map((t) => ({ t, desktop: trabajoImg(t.imagenes.desktop), mobile: trabajoImg(t.imagenes.mobile) }))
+  .filter((p) => p.desktop && p.mobile)
   .slice(0, 4);
 const ciclo = piezas.length * 5; // segundos
 ---
 
 <section class="hero relative overflow-hidden pt-28 pb-20 md:pt-36 md:pb-28 lg:min-h-[100svh] lg:pt-40">
   <!-- Luz dorada difusa que se desplaza lentamente -->
-  <div class="hero-light pointer-events-none absolute -top-[20%] right-[-10%] -z-10 size-[70vmax] rounded-full" aria-hidden="true"></div>
+  <div
+    class="hero-light pointer-events-none absolute -top-[20%] right-[-10%] -z-10 size-[70vmax] rounded-full"
+    aria-hidden="true"
+  ></div>
 
   <div class="container-site grid items-center gap-14 lg:grid-cols-12 lg:gap-8">
     <div class="lg:col-span-7">
       <p class="hero-in text-[0.9375rem] text-soft" style="--d:0ms">
-        <span class="mr-2 inline-block size-1.5 -translate-y-0.5 rounded-full bg-accent align-middle" aria-hidden="true"></span>
+        <span
+          class="mr-2 inline-block size-1.5 -translate-y-0.5 rounded-full bg-accent align-middle"
+          aria-hidden="true"
+        ></span>
         {etiqueta}
       </p>
 
       <h1 class="mt-6 font-display text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.02] font-bold tracking-[-0.03em]">
-        {
-          lineas.map((l, i) => (
-            <span class="hero-line block overflow-hidden pb-[0.06em]">
-              <span class="block" style={`--d:${120 + i * 90}ms`}>
-                {l}
-              </span>
+        {lineas.map((l, i) => (
+          <span class="hero-line block overflow-hidden pb-[0.06em]">
+            <span class="block" style={`--d:${120 + i * 90}ms`}>
+              {l}
             </span>
-          ))
-        }
+          </span>
+        ))}
       </h1>
 
-      <p class="hero-in mt-7 max-w-xl text-lead text-soft" style="--d:520ms">{subtitulo}</p>
+      <p class="hero-in mt-7 max-w-xl text-lead text-soft" style="--d:520ms">
+        {subtitulo}
+      </p>
 
       <div class="hero-in mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap" style="--d:640ms">
         <a href="/contacto" class="btn btn-primary" data-magnetic>
@@ -55,15 +61,16 @@ const ciclo = piezas.length * 5; // segundos
         </a>
       </div>
 
-      <ul class="hero-in mt-10 flex flex-col gap-x-6 gap-y-2 text-[0.9375rem] text-muted sm:flex-row sm:flex-wrap" style="--d:760ms">
-        {
-          pruebas.map(p => (
-            <li class="flex items-center gap-2">
-              <Check class="size-4 text-accent" aria-hidden="true" />
-              {p}
-            </li>
-          ))
-        }
+      <ul
+        class="hero-in mt-10 flex flex-col gap-x-6 gap-y-2 text-[0.9375rem] text-muted sm:flex-row sm:flex-wrap"
+        style="--d:760ms"
+      >
+        {pruebas.map((p) => (
+          <li class="flex items-center gap-2">
+            <Check class="size-4 text-accent" aria-hidden="true" />
+            {p}
+          </li>
+        ))}
       </ul>
     </div>
 
@@ -71,36 +78,45 @@ const ciclo = piezas.length * 5; // segundos
     <div class="hero-stage relative lg:col-span-5 lg:-mr-[3vw]" data-mouse-scene>
       <div class="hero-device relative pr-[16%] pb-[12%]">
         <div class="browser" data-depth="10">
-          <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="browser-bar" aria-hidden="true">
+            <i></i>
+            <i></i>
+            <i></i>
+          </div>
           <div class="relative aspect-[16/10]">
-            {
-              piezas.map((p, i) => (
-                <div class="hero-slide absolute inset-0" style={`--n:${i};--ciclo:${ciclo}s`}>
-                  <Picture
-                    src={p.desktop!}
-                    alt={i === 0 ? `Sitio de ${p.t.nombre} diseñado por Kila Estudio` : ''}
-                    formats={['avif', 'webp']}
-                    fallbackFormat="jpg"
-                    widths={[640, 960, 1280]}
-                    sizes="(min-width: 1024px) 48vw, 90vw"
-                    class="size-full object-cover object-top"
-                    loading={i === 0 ? 'eager' : 'lazy'}
-                    fetchpriority={i === 0 ? 'high' : 'auto'}
-                  />
-                </div>
-              ))
-            }
+            {piezas.map((p, i) => (
+              <div class="hero-slide absolute inset-0" style={`--n:${i};--ciclo:${ciclo}s`}>
+                <Picture
+                  src={p.desktop!}
+                  alt={i === 0 ? `Sitio de ${p.t.nombre} diseñado por Kila Estudio` : ''}
+                  formats={['avif', 'webp']}
+                  fallbackFormat="jpg"
+                  widths={[640, 960, 1280]}
+                  sizes="(min-width: 1024px) 48vw, 90vw"
+                  class="size-full object-cover object-top"
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  fetchpriority={i === 0 ? 'high' : 'auto'}
+                />
+              </div>
+            ))}
           </div>
         </div>
         <div class="phone absolute right-0 bottom-0 w-[30%]" data-depth="22" aria-hidden="true">
           <div class="relative aspect-[9/19.5]">
-            {
-              piezas.map((p, i) => (
-                <div class="hero-slide absolute inset-0" style={`--n:${i};--ciclo:${ciclo}s`}>
-                  <Picture src={p.mobile!} alt="" formats={['avif', 'webp']} fallbackFormat="jpg" widths={[200, 400]} sizes="120px" class="size-full object-cover object-top" loading={i === 0 ? 'eager' : 'lazy'} />
-                </div>
-              ))
-            }
+            {piezas.map((p, i) => (
+              <div class="hero-slide absolute inset-0" style={`--n:${i};--ciclo:${ciclo}s`}>
+                <Picture
+                  src={p.mobile!}
+                  alt=""
+                  formats={['avif', 'webp']}
+                  fallbackFormat="jpg"
+                  widths={[200, 400]}
+                  sizes="120px"
+                  class="size-full object-cover object-top"
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                />
+              </div>
+            ))}
           </div>
         </div>
       </div>
@@ -110,7 +126,12 @@ const ciclo = piezas.length * 5; // segundos
 
 <style>
   .hero-light {
-    background: radial-gradient(closest-side, rgb(200 169 106 / 0.13), rgb(200 169 106 / 0.04) 55%, transparent);
+    background: radial-gradient(
+      closest-side,
+      rgb(200 169 106 / 0.13),
+      rgb(200 169 106 / 0.04) 55%,
+      transparent
+    );
   }
   .hero-slide {
     opacity: 0;

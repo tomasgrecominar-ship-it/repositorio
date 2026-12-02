@@ -1,33 +1,87 @@
 ---
 import Page from '@/layouts/Page.astro';
 import PageHero from '@/components/ui/PageHero.astro';
-import WorkCard from '@/components/ui/WorkCard.astro';
+import ProjectCard from '@/components/ui/ProjectCard.astro';
 import CtaFinal from '@/components/home/CtaFinal.astro';
 import { trabajos } from '@/lib/data';
 
-const layout = [
-  { col: 'md:col-span-7', ratio: 'wide' as const, offset: '' },
-  { col: 'md:col-span-5', ratio: 'tall' as const, offset: 'md:mt-24' },
-  { col: 'md:col-span-5', ratio: 'tall' as const, offset: '' },
-  { col: 'md:col-span-7', ratio: 'wide' as const, offset: 'md:mt-32' },
+const filtros = [
+  { id: 'todos', label: 'Todos', n: trabajos.length },
+  { id: 'real', label: 'Sitios reales', n: trabajos.filter((t) => !t.conceptual).length },
+  { id: 'concepto', label: 'Conceptos de diseño', n: trabajos.filter((t) => t.conceptual).length },
 ];
 ---
 
-<Page title="Trabajos y casos de estudio" description="Sitios web diseñados y desarrollados por Kila Estudio: casos reales y proyectos conceptuales.">
+<Page
+  title="Trabajos: sitios web a medida y casos de estudio"
+  description="Sitios web diseñados y programados por Kila Estudio para PyMEs y profesionales de Argentina: casos reales y conceptos de diseño, con el detalle de cada proyecto."
+>
   <PageHero
     eyebrow="Trabajos"
     title="Sitios diseñados desde cero, uno por uno."
-    intro="Casos reales y proyectos conceptuales que muestran cómo trabajamos. Cada uno tiene su propia identidad: nunca usamos plantillas."
+    intro="Sitios reales y conceptos de diseño que muestran cómo trabajamos. Cada uno tiene su propia identidad: nunca usamos plantillas."
     crumbs={[{ label: 'Trabajos' }]}
   />
   <section class="pb-24 md:pb-36">
-    <div class="container-site grid gap-x-10 gap-y-16 md:grid-cols-12 md:gap-y-20">
-      {trabajos.map((t, i) => <WorkCard headingLevel="h2" trabajo={t} index={i} ratio={layout[i % 4]!.ratio} class={`${layout[i % 4]!.col} ${layout[i % 4]!.offset}`} />)}
-    </div>
-    <div class="container-site mt-20 max-w-3xl space-y-2 text-sm text-muted">
-      <p><span class="text-soft">Proyecto conceptual:</span> marca y contenidos ficticios, creados para mostrar un estilo o un tipo de sitio.</p>
-      <p><span class="text-soft">Nombre ficticio:</span> sitio real que mostramos con otro nombre y logo por confidencialidad con el cliente.</p>
+    <div class="container-site">
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar trabajos" data-filtros>
+        {filtros.map((f, i) => (
+          <button
+            type="button"
+            class="rounded-full border border-line-2 px-5 py-2.5 text-[0.9375rem] text-soft transition-colors hover:border-accent hover:text-text aria-pressed:border-text aria-pressed:bg-text aria-pressed:text-ink"
+            aria-pressed={i === 0 ? 'true' : 'false'}
+            data-filtro={f.id}
+          >
+            {f.label} <span class="ml-1 opacity-60">{f.n}</span>
+          </button>
+        ))}
+      </div>
+      <p class="sr-only" aria-live="polite" data-filtro-estado></p>
+
+      <div class="mt-14 grid gap-x-10 gap-y-20 md:grid-cols-2" data-grilla>
+        {trabajos.map((t, i) => (
+          <ProjectCard trabajo={t} headingLevel="h2" size={i === 0 ? 'lg' : 'md'} eager={i < 2} />
+        ))}
+      </div>
+
+      <div class="mt-20 max-w-3xl space-y-2 text-sm text-muted">
+        <p>
+          <span class="text-soft">Concepto de diseño:</span> marca y contenidos ficticios, creados para
+          mostrar un estilo o un tipo de sitio.
+        </p>
+        <p>
+          <span class="text-soft">Sitio real, con nombre cambiado:</span> lo mostramos con otro nombre y logo
+          por confidencialidad con el cliente; el diseño es el original.
+        </p>
+      </div>
     </div>
   </section>
   <CtaFinal />
 </Page>
+
+<script>
+  const botones = document.querySelectorAll<HTMLButtonElement>('[data-filtro]');
+  const tarjetas = document.querySelectorAll<HTMLElement>('[data-grilla] [data-tipo]');
+  const estado = document.querySelector<HTMLElement>('[data-filtro-estado]');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function aplicar(filtro: string) {
+    let visibles = 0;
+    tarjetas.forEach((t) => {
+      const ok = filtro === 'todos' || t.dataset['tipo'] === filtro;
+      t.hidden = !ok;
+      if (ok) visibles++;
+    });
+    botones.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset['filtro'] === filtro)));
+    if (estado) estado.textContent = `${visibles} ${visibles === 1 ? 'trabajo' : 'trabajos'}`;
+  }
+
+  botones.forEach((b) =>
+    b.addEventListener('click', () => {
+      const f = b.dataset['filtro'] ?? 'todos';
+      const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+      if (doc.startViewTransition && !reduce) doc.startViewTransition(() => aplicar(f));
+      else aplicar(f);
+    }),
+  );
+</script>

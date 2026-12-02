@@ -6,10 +6,8 @@ interface Props {
 const { label } = Astro.props;
 ---
 
-{
-  import.meta.env.DEV && (
-    <span class="inline-block rounded border border-dashed border-accent/70 px-2 py-0.5 font-mono text-xs text-accent">
-      TODO: {label}
-    </span>
-  )
-}
+{import.meta.env.DEV && (
+  <span class="inline-block rounded border border-dashed border-accent/70 px-2 py-0.5 font-mono text-xs text-accent">
+    TODO: {label}
+  </span>
+)}

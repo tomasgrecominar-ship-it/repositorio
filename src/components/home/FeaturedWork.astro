@@ -8,14 +8,18 @@ import ProjectCard from '@/components/ui/ProjectCard.astro';
 import { ArrowUpRight } from '@lucide/astro';
 import { trabajos } from '@/lib/data';
 
-const reales = trabajos.filter(t => !t.conceptual);
-const conceptos = trabajos.filter(t => t.conceptual);
+const reales = trabajos.filter((t) => !t.conceptual);
+const conceptos = trabajos.filter((t) => t.conceptual);
 ---
 
 <section id="trabajos" class="section scroll-mt-24">
   <div class="container-site">
     <div class="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-      <SectionHeading eyebrow="Trabajos" title="Sitios que ya están trabajando." intro="Cada sitio se diseña desde cero para su marca. Pasá el mouse para verlos en movimiento." />
+      <SectionHeading
+        eyebrow="Trabajos"
+        title="Sitios que ya están trabajando."
+        intro="Cada sitio se diseña desde cero para su marca. Pasá el mouse para verlos en movimiento."
+      />
       <a href="/trabajos" class="btn btn-ghost shrink-0 self-start md:self-auto">
         Ver todos los trabajos
         <ArrowUpRight class="btn-icon btn-icon-move" aria-hidden="true" />
@@ -23,21 +27,29 @@ const conceptos = trabajos.filter(t => t.conceptual);
     </div>
 
     <div class="mt-16 grid gap-x-10 gap-y-20 md:mt-20 lg:grid-cols-12">
-      {reales.map((t, i) => <ProjectCard trabajo={t} size={i === 0 ? 'lg' : 'md'} class={i % 2 === 0 ? 'lg:col-span-7' : 'lg:col-span-5 lg:mt-32'} />)}
+      {reales.map((t, i) => (
+        <ProjectCard
+          trabajo={t}
+          size={i === 0 ? 'lg' : 'md'}
+          class={i % 2 === 0 ? 'lg:col-span-7' : 'lg:col-span-5 lg:mt-32'}
+        />
+      ))}
     </div>
 
-    {
-      conceptos.length > 0 && (
-        <div class="mt-24 border-t border-line pt-14 md:mt-32">
-          <div class="max-w-2xl" data-reveal>
-            <h3 class="font-display text-h3 font-bold">Conceptos de diseño</h3>
-            <p class="mt-3 text-soft">Sitios demo que diseñamos para mostrar cómo trabajamos rubros distintos. No son clientes reales.</p>
-          </div>
-          <div class="mt-12 grid gap-x-10 gap-y-16 md:grid-cols-2">
-            {conceptos.map(t => <ProjectCard trabajo={t} size="md" />)}
-          </div>
+    {conceptos.length > 0 && (
+      <div class="mt-24 border-t border-line pt-14 md:mt-32">
+        <div class="max-w-2xl" data-reveal>
+          <h3 class="font-display text-h3 font-bold">Conceptos de diseño</h3>
+          <p class="mt-3 text-soft">
+            Sitios demo que diseñamos para mostrar cómo trabajamos rubros distintos. No son clientes reales.
+          </p>
         </div>
-      )
-    }
+        <div class="mt-12 grid gap-x-10 gap-y-16 md:grid-cols-2">
+          {conceptos.map((t) => (
+            <ProjectCard trabajo={t} size="md" />
+          ))}
+        </div>
+      </div>
+    )}
   </div>
 </section>

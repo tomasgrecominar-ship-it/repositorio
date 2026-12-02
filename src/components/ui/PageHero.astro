@@ -21,22 +21,20 @@ const trail: Crumb[] = [{ label: 'Inicio', href: '/' }, ...crumbs];
   <div class="container-site">
     <nav aria-label="Migas de pan" class="mb-10">
       <ol class="flex flex-wrap items-center gap-2 text-sm text-muted">
-        {
-          trail.map((c, i) => (
-            <li class="flex items-center gap-2">
-              {i > 0 && <span aria-hidden="true">/</span>}
-              {c.href && i < trail.length - 1 ? (
-                <a href={c.href} class="inline-block py-1 transition-colors hover:text-accent">
-                  {c.label}
-                </a>
-              ) : (
-                <span aria-current="page" class="text-soft">
-                  {c.label}
-                </span>
-              )}
-            </li>
-          ))
-        }
+        {trail.map((c, i) => (
+          <li class="flex items-center gap-2">
+            {i > 0 && <span aria-hidden="true">/</span>}
+            {c.href && i < trail.length - 1 ? (
+              <a href={c.href} class="inline-block py-1 transition-colors hover:text-accent">
+                {c.label}
+              </a>
+            ) : (
+              <span aria-current="page" class="text-soft">
+                {c.label}
+              </span>
+            )}
+          </li>
+        ))}
       </ol>
     </nav>
     <p class="eyebrow">{eyebrow}</p>

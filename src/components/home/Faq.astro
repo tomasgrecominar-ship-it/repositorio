@@ -11,29 +11,30 @@ interface Props {
 const { solo, title = 'Lo que todos preguntan antes de empezar.' } = Astro.props;
 
 // Las preguntas con respuesta pendiente (TODO) no se publican.
-const preguntas = faq.filter(p => show(p.respuesta) && (!solo || solo.includes(p.pregunta)));
+const preguntas = faq.filter((p) => show(p.respuesta) && (!solo || solo.includes(p.pregunta)));
 ---
 
-{
-  preguntas.length > 0 && (
-    <section id="faq" class="py-24 md:py-36">
-      <div class="container-site grid gap-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
-        <SectionHeading eyebrow="Preguntas frecuentes" title={title} />
-        <div class="border-t border-line">
-          {preguntas.map(p => (
-            <details name="faq" class="group border-b border-line">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-display text-lg font-bold transition-colors hover:text-accent-2 md:text-xl [&::-webkit-details-marker]:hidden">
-                {p.pregunta}
-                <span class="relative grid size-9 shrink-0 place-items-center rounded-full border border-line-2 transition-colors group-open:border-accent" aria-hidden="true">
-                  <span class="absolute h-px w-3.5 bg-accent" />
-                  <span class="absolute h-3.5 w-px bg-accent transition-transform duration-300 group-open:rotate-90 group-open:opacity-0" />
-                </span>
-              </summary>
-              <p class="max-w-2xl pr-12 pb-7 text-soft">{p.respuesta}</p>
-            </details>
-          ))}
-        </div>
+{preguntas.length > 0 && (
+  <section id="faq" class="py-24 md:py-36">
+    <div class="container-site grid gap-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
+      <SectionHeading eyebrow="Preguntas frecuentes" title={title} />
+      <div class="border-t border-line">
+        {preguntas.map((p) => (
+          <details name="faq" class="group border-b border-line">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-display text-lg font-bold transition-colors hover:text-accent-2 md:text-xl [&::-webkit-details-marker]:hidden">
+              {p.pregunta}
+              <span
+                class="relative grid size-9 shrink-0 place-items-center rounded-full border border-line-2 transition-colors group-open:border-accent"
+                aria-hidden="true"
+              >
+                <span class="absolute h-px w-3.5 bg-accent" />
+                <span class="absolute h-3.5 w-px bg-accent transition-transform duration-300 group-open:rotate-90 group-open:opacity-0" />
+              </span>
+            </summary>
+            <p class="max-w-2xl pr-12 pb-7 text-soft">{p.respuesta}</p>
+          </details>
+        ))}
       </div>
-    </section>
-  )
-}
+    </div>
+  </section>
+)}

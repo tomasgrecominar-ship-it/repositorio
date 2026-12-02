@@ -7,30 +7,40 @@ const wa = whatsappUrl();
 <section class="section relative overflow-hidden border-t border-line" data-tilt>
   <div class="cta-light pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
   <div class="container-site text-center">
-    <p class="eyebrow" data-reveal>Empecemos</p>
-    <h2 class="mx-auto mt-6 max-w-4xl font-display text-h1 font-bold" data-reveal style="--i:1">Tu negocio ya es bueno. Que tu sitio también lo diga.</h2>
-    <p class="mx-auto mt-6 max-w-xl text-lead text-soft" data-reveal style="--i:2">Contanos qué necesitás y te respondemos en menos de 24 h hábiles con una propuesta clara.</p>
+    <p class="eyebrow" data-reveal>
+      Empecemos
+    </p>
+    <h2 class="mx-auto mt-6 max-w-4xl font-display text-h1 font-bold" data-reveal style="--i:1">
+      Tu negocio ya es bueno. Que tu sitio también lo diga.
+    </h2>
+    <p class="mx-auto mt-6 max-w-xl text-lead text-soft" data-reveal style="--i:2">
+      Contanos qué necesitás y te respondemos en menos de 24 h hábiles con una propuesta clara.
+    </p>
     <div class="mt-10 flex flex-col justify-center gap-3 sm:flex-row" data-reveal style="--i:3">
       <a href="/contacto" class="btn btn-primary" data-magnetic>
         Pedí tu presupuesto
         <ArrowUpRight class="btn-icon btn-icon-move" aria-hidden="true" />
       </a>
-      {
-        wa && (
-          <a href={wa} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-            <MessageCircle class="btn-icon" aria-hidden="true" />
-            Escribinos por WhatsApp
-          </a>
-        )
-      }
+      {wa && (
+        <a href={wa} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+          <MessageCircle class="btn-icon" aria-hidden="true" />
+          Escribinos por WhatsApp
+        </a>
+      )}
     </div>
-    <a href={`mailto:${site.email.hola}`} class="link mt-8 inline-block text-sm">{site.email.hola}</a>
+    <a href={`mailto:${site.email.hola}`} class="link mt-8 inline-block text-sm">
+      {site.email.hola}
+    </a>
   </div>
 </section>
 
 <style>
   .cta-light {
-    background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 60%), rgb(200 169 106 / 0.12), transparent 65%);
+    background: radial-gradient(
+      600px circle at var(--mx, 50%) var(--my, 60%),
+      rgb(200 169 106 / 0.12),
+      transparent 65%
+    );
     transition: background-position 300ms;
   }
 </style>

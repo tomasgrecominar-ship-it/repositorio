@@ -1,5 +1,5 @@
 /** Datos estructurados (Schema.org) para buscadores. */
-import { site, planes, faq, show } from '@/lib/data';
+import { site, planes, faq, show, type Trabajo } from '@/lib/data';
 
 const ORG_ID = `${site.url}/#organizacion`;
 const abs = (path: string) => new URL(path, site.url).href;
@@ -75,4 +75,19 @@ export const migas = (items: { label: string; href?: string }[], actual: string)
     name: c.label,
     item: abs(c.href ?? actual),
   })),
+});
+
+/** Caso del portfolio como CreativeWork creado por Kila. */
+export const casoDeEstudio = (t: Trabajo) => ({
+  '@type': 'CreativeWork',
+  '@id': abs(`/trabajos/${t.slug}#caso`),
+  name: t.nombre,
+  url: abs(`/trabajos/${t.slug}`),
+  genre: t.conceptual ? 'Concepto de diseño web' : 'Sitio web',
+  about: t.rubro,
+  ...(show(t.anio) ? { dateCreated: t.anio } : {}),
+  ...(show(t.solucion) ? { description: t.solucion } : {}),
+  image: abs(`/og/trabajos/${t.slug}.png`),
+  creator: { '@id': ORG_ID },
+  inLanguage: 'es-AR',
 });

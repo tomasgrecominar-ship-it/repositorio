@@ -4,26 +4,45 @@ import { planes } from '@/lib/data';
 const enabled = planes.usd.tipoCambio !== null;
 ---
 
-{
-  enabled && (
-    <div class="inline-flex rounded-full border border-line-2 p-1" role="group" aria-label="Moneda" data-currency-toggle>
-      <button type="button" class="rounded-full px-4 py-1.5 text-sm font-semibold transition-colors aria-pressed:bg-accent aria-pressed:text-bg text-soft" aria-pressed="true" data-currency="ars">
-        ARS
-      </button>
-      <button type="button" class="rounded-full px-4 py-1.5 text-sm font-semibold transition-colors aria-pressed:bg-accent aria-pressed:text-bg text-soft" aria-pressed="false" data-currency="usd">
-        USD
-      </button>
-    </div>
-  )
-}
+{enabled && (
+  <div
+    class="inline-flex rounded-full border border-line-2 p-1"
+    role="group"
+    aria-label="Moneda"
+    data-currency-toggle
+  >
+    <button
+      type="button"
+      class="rounded-full px-4 py-1.5 text-sm font-semibold transition-colors aria-pressed:bg-accent aria-pressed:text-bg text-soft"
+      aria-pressed="true"
+      data-currency="ars"
+    >
+      ARS
+    </button>
+    <button
+      type="button"
+      class="rounded-full px-4 py-1.5 text-sm font-semibold transition-colors aria-pressed:bg-accent aria-pressed:text-bg text-soft"
+      aria-pressed="false"
+      data-currency="usd"
+    >
+      USD
+    </button>
+  </div>
+)}
 
 <script>
   const buttons = document.querySelectorAll<HTMLButtonElement>('[data-currency]');
   function setCurrency(cur: string) {
-    buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset['currency'] === cur)));
-    document.querySelectorAll('[data-price-ars]').forEach(el => el.classList.toggle('hidden', cur !== 'ars'));
-    document.querySelectorAll('[data-price-usd]').forEach(el => el.classList.toggle('hidden', cur !== 'usd'));
-    document.querySelectorAll('[data-usd-note]').forEach(el => el.classList.toggle('hidden', cur !== 'usd'));
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset['currency'] === cur)));
+    document
+      .querySelectorAll('[data-price-ars]')
+      .forEach((el) => el.classList.toggle('hidden', cur !== 'ars'));
+    document
+      .querySelectorAll('[data-price-usd]')
+      .forEach((el) => el.classList.toggle('hidden', cur !== 'usd'));
+    document
+      .querySelectorAll('[data-usd-note]')
+      .forEach((el) => el.classList.toggle('hidden', cur !== 'usd'));
   }
-  buttons.forEach(b => b.addEventListener('click', () => setCurrency(b.dataset['currency'] ?? 'ars')));
+  buttons.forEach((b) => b.addEventListener('click', () => setCurrency(b.dataset['currency'] ?? 'ars')));
 </script>
