@@ -8,20 +8,24 @@ Vídeos verticales de 1080x1920 a 30 fps y 38 s, en MP4 (H.264 + AAC), para Reel
 | `salida/rosa_lunas_navidad.mp4` | Hecho |
 | `salida/rosa_testimonios.mp4` | Hecho, con 5 testimonios anonimizados |
 
-Todo sale de código: el cielo, la luna, las velas, el bokeh, la nieve y la música (`musica.py`, una síntesis original sin copyright).
-Las tipografías son Playfair Display y Cinzel, con licencia libre OFL.
+Versión 2, con **fotos reales** y una estética distinta en cada vídeo (`fotovideo.py`):
 
-## Cómo se generan
+- **Testimonios:** luminoso y romántico, con rosas reales y la mesa de tarot, en crema y rosa, y "Rosa" en letra caligráfica.
+- **Luna Nueva:** cinematográfico y nocturno, con la Luna real (NASA), la Vía Láctea, velas y una luna creciente al atardecer. Lleva mayúsculas blancas y fundidos a negro.
+- **Navidad:** festivo, en rojo y oro, con luces de Navidad, la Luna llena real, un regalo y bolas doradas. Lleva nieve, destellos y etiquetas rojas.
+
+Las fotos están en `fotos/`. Sus licencias y autores están en `fotos/creditos.json` y en `CREDITOS.md`, que hay que pegar en el texto de la publicación.
+La música es una síntesis original, sin copyright (`musica.py`).
 
 ```bash
 pip install numpy scipy pillow     # y ffmpeg instalado
-python3 generar.py luna_nueva
-python3 generar.py navidad
-python3 generar.py testimonios     # cuando estén los testimonios
-python3 generar.py navidad --preview 2,14,30   # solo fotogramas PNG de control
+python3 fotovideo.py testimonios
+python3 fotovideo.py luna_nueva
+python3 fotovideo.py navidad
+python3 fotovideo.py navidad --preview 2,14,30   # solo fotogramas PNG de control
 ```
 
-El script no deja que ningún texto salga de la zona segura: si un texto pisa los 250 px de arriba o de abajo, se detiene con un error.
+`generar.py` contiene la versión anterior, toda dibujada por código. Se conserva porque `fotovideo.py` usa sus utilidades.
 
 ## Vídeo 1: testimonios
 
