@@ -1,0 +1,22 @@
+[
+  {"archivo": "t_sanar.jpg", "ancho_ref": 920, "recorte": [0, 268, 920, 1300],
+   "borrar": [[580, 1235, 705, 1290]],
+   "ocultar": [],
+   "frase": "A sanar y a tomar decisiones desde el amor y no desde el miedo"},
+  {"archivo": "t_carino.jpg", "ancho_ref": 1176, "recorte": [0, 105, 1176, 1310],
+   "borrar": [[725, 525, 880, 585], [875, 1235, 1105, 1292]],
+   "ocultar": [[312, 680, 590, 752]],
+   "frase": "Ya me dice de nuevo cariño, mi vida, mi amor"},
+  {"archivo": "t_david.jpg", "ancho_ref": 920, "recorte": [0, 815, 920, 1798],
+   "borrar": [[685, 1003, 868, 1055], [685, 1158, 868, 1210], [575, 1758, 705, 1798]],
+   "ocultar": [[648, 903, 794, 967], [401, 1513, 529, 1572]],
+   "frase": "Espero que me dure mucho"},
+  {"archivo": "t_llave.jpg", "ancho_ref": 920, "recorte": [0, 295, 920, 1305],
+   "borrar": [[585, 545, 702, 597], [562, 663, 682, 714], [515, 818, 634, 870], [570, 1040, 692, 1092], [685, 1243, 868, 1297]],
+   "ocultar": [],
+   "frase": "Me dijo que me iba a dejar una llave"},
+  {"archivo": "t_gracias.jpg", "ancho_ref": 920, "recorte": [0, 808, 920, 1790],
+   "borrar": [[505, 896, 622, 950], [505, 1013, 624, 1067], [585, 1196, 702, 1252], [685, 1466, 868, 1522], [350, 1720, 467, 1777]],
+   "ocultar": [],
+   "frase": "Muchísimas gracias, Rosa"}
+]
