@@ -1,0 +1,7 @@
+# REEMPLAZAR: cambiar el dominio cuando esté comprado
+User-agent: *
+Allow: /
+Disallow: /propuesta.html
+Disallow: /presupuesto.html
+
+Sitemap: https://palserseguridad.com.ar/sitemap.xml
