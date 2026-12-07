@@ -43,7 +43,8 @@ const PALSER = {
 
   /** Arma el link de WhatsApp con el mensaje y el origen. */
   function linkWhatsApp(mensaje, numero) {
-    const texto = (mensaje || PALSER.mensajeBase) + sufijoOrigen();
+    // el origen (UTM) solo se agrega a los mensajes que van a Palser
+    const texto = (mensaje || PALSER.mensajeBase) + (numero === undefined ? sufijoOrigen() : '');
     const num = numero === undefined ? PALSER.whatsapp : numero;
     return `https://wa.me/${num}?text=${encodeURIComponent(texto)}`;
   }
@@ -94,7 +95,8 @@ const PALSER = {
 
   /* ---------- 5. Animaciones al hacer scroll ---------- */
   const reveals = $$('.reveal');
-  if ('IntersectionObserver' in window) {
+  const enIframe = window.self !== window.top; // vista previa dentro de propuesta.html
+  if ('IntersectionObserver' in window && !enIframe) {
     const io = new IntersectionObserver((entradas) => {
       entradas.forEach((e) => {
         if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
@@ -107,7 +109,7 @@ const PALSER = {
 
   /* ---------- 6. Contadores animados ---------- */
   const contadores = $$('[data-count]');
-  if (contadores.length && 'IntersectionObserver' in window) {
+  if (contadores.length && 'IntersectionObserver' in window && !enIframe) {
     const animar = (el) => {
       const fin = Number(el.dataset.count);
       const dur = 1400;

@@ -193,7 +193,72 @@
   /* solo se ocultan si hay JavaScript (clase "js" en <html>) */
   .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
   .js .reveal.is-visible { opacity: 1; transform: none; }
+
+  /* =================== PROPUESTA =================== */
+  .frame-wrap { @apply relative overflow-hidden bg-ink; }
+  .frame-wrap iframe { @apply absolute left-0 top-0 border-0; transform-origin: 0 0; pointer-events: auto; }
+
+  .device-laptop { @apply rounded-t-2xl border border-line bg-[#1a1a1f] p-3 pb-4; box-shadow: 0 40px 80px -30px rgba(0,0,0,.8); }
+  .device-screen { @apply rounded-md; }
+  .device-laptop-base { @apply mx-auto h-4 w-[112%] -translate-x-[5.4%] rounded-b-2xl bg-gradient-to-b from-[#3a3a42] to-[#1c1c21]; }
+
+  .device-phone { @apply rounded-[2.6rem] border border-line bg-[#1a1a1f] p-2.5; box-shadow: 0 40px 80px -30px rgba(0,0,0,.8), inset 0 0 0 2px #2c2c33; }
+  .device-phone-screen { @apply rounded-[2rem]; }
+
+  .feature { @apply flex items-start gap-3 rounded-xl border border-line bg-ink/60 p-4 text-fg/90; }
+  .feature .ico { @apply text-red-light; }
+
+  .funnel { @apply relative rounded-2xl border border-line bg-surface p-6; }
+  .funnel .ico { @apply h-8 w-8 text-red-light; }
+  .funnel h3 { @apply mt-4 font-display text-lg font-bold; }
+  .funnel p { @apply mt-1 text-sm text-muted; }
+  .funnel-n { @apply absolute right-5 top-4 grid h-8 w-8 place-items-center rounded-full bg-red font-display text-sm font-bold text-white; }
+
+  .tag { @apply inline-block self-start rounded-full border border-red/40 bg-red/10 px-3 py-1 text-xs font-semibold text-red-light; }
+
+  /* Mockups de anuncios */
+  .ad { @apply relative flex flex-col overflow-hidden rounded-2xl border border-line p-5 text-center;
+        background: radial-gradient(90% 60% at 50% 30%, rgba(227,16,27,.28), transparent 70%), linear-gradient(180deg, #17171b, #0A0A0B); }
+  .ad-story { width: 270px; aspect-ratio: 9 / 16; }
+  .ad-feed { width: 320px; aspect-ratio: 4 / 5; }
+  .ad-top { @apply flex items-center gap-2 text-left text-xs font-semibold; }
+  .ad-top img { @apply h-7 w-7 rounded-full bg-black p-0.5 ring-2 ring-red; }
+  .ad-top em { @apply ml-auto text-[10px] font-normal not-italic text-muted; }
+  .ad-radar { @apply relative mx-auto mt-7 h-24 w-24 shrink-0; }
+  .ad-radar span { @apply absolute inset-0 rounded-full border-2 border-red/60; animation: ripple 2.4s ease-out infinite; }
+  .ad-radar span:nth-child(2) { animation-delay: .8s; }
+  .ad-radar span:nth-child(3) { animation-delay: 1.6s; }
+  .ad-radar::after { content: ""; @apply absolute left-1/2 top-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full bg-red; box-shadow: 0 0 30px 8px rgba(227,16,27,.6); }
+  .ad-kicker { @apply mt-6 font-display text-[11px] font-bold uppercase tracking-[0.2em] text-red-light; }
+  .ad-title { @apply mt-2 font-display text-[22px] font-extrabold leading-tight; }
+  .ad-sub { @apply mt-3 text-xs leading-relaxed text-fg/75; }
+  .ad-cta { @apply mt-auto block shrink-0 whitespace-nowrap rounded-full bg-red px-4 py-2.5 font-display text-sm font-bold text-white; }
+  .ad-feed-body { @apply flex flex-1 flex-col items-center; }
+  .ad-big-ico { @apply mx-auto mt-6 h-14 w-14 shrink-0 text-silver; }
+  .ad-list { @apply mt-4 space-y-1.5 text-left text-xs text-fg/85; }
+  .ad-list li { @apply flex items-center gap-2; }
+  .ad-list .ico { @apply h-4 w-4 text-red-light; }
+  .ad-summer { background: radial-gradient(90% 55% at 50% 25%, rgba(120,180,255,.22), transparent 70%), radial-gradient(80% 50% at 50% 100%, rgba(227,16,27,.25), transparent 70%), linear-gradient(180deg, #15171c, #0A0A0B); }
+  .ad-caption { @apply mt-3 text-center text-xs text-muted; }
+
+  /* Calendario */
+  .day { @apply rounded-xl border border-line bg-surface p-4; }
+  .day-hot { @apply border-red/50; }
+  .day-name { @apply font-display text-xs font-bold uppercase tracking-widest text-muted; }
+  .day-type { @apply mt-2 font-display font-bold; }
+  .day-desc { @apply mt-1 text-sm text-muted; }
+
+  .metric { @apply rounded-2xl border border-line bg-ink/60 p-6; }
+  .metric .ico { @apply h-8 w-8 text-red-light; }
+  .metric h3 { @apply mt-4 font-display text-lg font-bold; }
+  .metric p { @apply mt-1 text-sm text-muted; }
+
+  .next { @apply flex gap-4 rounded-2xl border border-line bg-surface p-5; }
+  .next > span { @apply grid h-9 w-9 shrink-0 place-items-center rounded-full bg-red font-display font-bold text-white; }
+  .next h3 { @apply font-display font-bold; }
+  .next p { @apply mt-1 text-sm text-muted; }
 }
+
 
 @keyframes scan { 0% { transform: translateY(-160px); } 100% { transform: translateY(110vh); } }
 @keyframes blip { 0%, 100% { opacity: 0; transform: scale(.5); } 10% { opacity: 1; transform: scale(1.2); } 45% { opacity: .2; } }
