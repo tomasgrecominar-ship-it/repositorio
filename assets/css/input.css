@@ -257,8 +257,78 @@
   .next > span { @apply grid h-9 w-9 shrink-0 place-items-center rounded-full bg-red font-display font-bold text-white; }
   .next h3 { @apply font-display font-bold; }
   .next p { @apply mt-1 text-sm text-muted; }
+
+  /* =================== PRESUPUESTO (hoja blanca A4) =================== */
+  .budget-page { @apply min-h-screen bg-ink pb-16 text-fg; }
+  .budget-toolbar { @apply sticky top-0 z-30 flex flex-wrap items-center justify-center gap-3 border-b border-line bg-ink/90 px-4 py-3 backdrop-blur; }
+  .sheet { @apply mx-auto mt-8 bg-white text-[#17171b]; width: min(210mm, calc(100% - 24px)); padding: 14mm 14mm 12mm; border-radius: 6px; box-shadow: 0 30px 80px -20px rgba(0,0,0,.8); font-size: 13px; line-height: 1.45; }
+  .sheet-head { @apply flex items-start justify-between gap-6 border-b-4 border-red pb-5; }
+  .sheet-kicker { @apply font-display text-[11px] font-bold uppercase tracking-[0.3em] text-red; }
+  .sheet-title { @apply mt-1 font-display text-[26px] font-extrabold leading-tight; }
+  .sheet-muted { @apply mt-1 text-[#5b5f66]; }
+  .sheet-logo { @apply h-16 w-16 rounded-xl bg-[#0A0A0B] p-1.5; }
+  .sheet-meta { @apply mt-5 grid grid-cols-2 gap-x-6 gap-y-2 rounded-lg bg-[#f4f4f6] p-4 sm:grid-cols-3; }
+  .sheet-meta dt { @apply text-[10px] font-semibold uppercase tracking-wider text-[#7a7e86]; }
+  .sheet-meta dd { @apply font-semibold; }
+  .sheet-h2 { @apply mt-7 font-display text-base font-extrabold uppercase tracking-wider; }
+
+  .plans { @apply mt-3 grid gap-3 sm:grid-cols-3; }
+  .plan { @apply relative flex flex-col rounded-xl border border-[#dedfe3] p-4; }
+  .plan-featured { @apply border-2 border-red bg-[#fff6f6]; }
+  .plan-badge { @apply absolute -top-2.5 left-4 rounded-full bg-red px-2.5 py-0.5 font-display text-[10px] font-bold uppercase tracking-wider text-white; }
+  .plan-name { @apply font-display text-lg font-extrabold; }
+  .plan-desc { @apply mt-1 min-h-[38px] text-[12px] text-[#5b5f66]; }
+  .plan-price { @apply mt-3 font-display text-[26px] font-extrabold leading-none; }
+  .plan-ars { @apply mt-1 text-[12px] font-semibold text-[#5b5f66]; }
+  .plan-ars:empty { display: none; }
+  .plan-label { @apply mt-1 text-[11px] text-[#7a7e86]; }
+  .plan-fee { @apply mt-3 border-t border-dashed border-[#dedfe3] pt-2 text-[12px] font-semibold text-red-dark; }
+  .plan-time { @apply mt-1 text-[11px] text-[#5b5f66]; }
+
+  .compare-wrap { @apply mt-4 overflow-x-auto; }
+  .compare { @apply w-full min-w-[520px] border-collapse text-[12px]; }
+  .compare th, .compare td { @apply border-b border-[#e6e7ea] px-2 py-1.5 text-center align-top; }
+  .compare thead th { @apply bg-[#17171b] font-display text-[11px] uppercase tracking-wider text-white; }
+  .compare thead th:first-child { @apply rounded-tl-md text-left; }
+  .compare thead th:last-child { @apply rounded-tr-md; }
+  .compare tbody th { @apply text-left font-medium; }
+  .compare .col-featured { @apply bg-[#fff1f1] font-semibold; }
+  .compare thead .col-featured { @apply bg-red; }
+  .compare .no { @apply text-[#a3a6ad]; }
+  .compare .row-total th, .compare .row-total td { @apply border-b-0 font-bold; }
+
+  .sheet-note { @apply mt-3 text-[12px] text-[#5b5f66]; }
+  .callout { @apply mt-4 rounded-lg border-l-4 border-red bg-[#fff1f1] px-4 py-3 text-[13px]; }
+
+  .terms { @apply mt-3 grid gap-6 sm:grid-cols-2; }
+  .terms h3 { @apply mt-3 font-display text-[13px] font-bold first:mt-0; }
+  .terms p, .terms li { @apply text-[12px] text-[#3c3f45]; }
+  .terms ul { @apply mt-1 list-disc space-y-0.5 pl-5; }
+
+  .sign { @apply mt-10 grid grid-cols-3 gap-6; }
+  .sign span { @apply block h-8 border-b border-[#9a9da4]; }
+  .sign p { @apply mt-1 text-center text-[10px] uppercase tracking-wider text-[#7a7e86]; }
+  .sheet-foot { @apply mt-8 border-t border-[#e6e7ea] pt-3 text-center text-[10px] text-[#7a7e86]; }
 }
 
+@media (max-width: 640px) { .sheet { padding: 20px 16px; } }
+
+/* Impresión / "Descargar PDF": hoja A4 blanca, sin barra de herramientas */
+@media print {
+  @page { size: A4; margin: 10mm; }
+  html, body.budget-page { background: #fff !important; padding: 0 !important; }
+  .no-print { display: none !important; }
+  .compare-wrap { overflow: visible; }
+  .compare { min-width: 0; }
+  .sheet { width: auto; margin: 0; padding: 0; box-shadow: none; border-radius: 0; font-size: 12px; }
+  .plans { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sheet-meta { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .terms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plan, .compare tr, .callout, .terms > div, .sign { break-inside: avoid; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+
+}
 
 @keyframes scan { 0% { transform: translateY(-160px); } 100% { transform: translateY(110vh); } }
 @keyframes blip { 0%, 100% { opacity: 0; transform: scale(.5); } 10% { opacity: 1; transform: scale(1.2); } 45% { opacity: .2; } }
