@@ -1,0 +1,208 @@
+/* =====================================================================
+   Palser Seguridad — estilos fuente (Tailwind)
+   Este archivo se compila a styles.css con:  npm run build:css
+   Si solo cambiás textos en los HTML NO hace falta recompilar.
+   ===================================================================== */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { -webkit-tap-highlight-color: transparent; }
+  ::selection { background: #E3101B; color: #fff; }
+  :focus-visible { outline: 2px solid #FF4A52; outline-offset: 3px; border-radius: 6px; }
+  [hidden] { display: none !important; }
+}
+
+@layer components {
+  /* ---------- Generales ---------- */
+  .ico { @apply h-6 w-6 shrink-0; }
+  .skip-link { @apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-red focus:px-4 focus:py-2 focus:text-white; }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 font-display text-[15px] font-bold tracking-wide transition duration-200;
+  }
+  .btn-lg { @apply px-7 py-4 text-base; }
+  .btn-primary {
+    @apply bg-red text-white hover:bg-red-light;
+    box-shadow: 0 10px 30px -10px rgba(227, 16, 27, .7);
+  }
+  .btn-primary:hover { transform: translateY(-1px); }
+  .btn-ghost { @apply border border-line bg-white/5 text-fg hover:border-silver/50 hover:bg-white/10; }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.25em] text-red-light;
+  }
+  .live-dot { @apply relative inline-block h-2 w-2 rounded-full bg-red; }
+  .live-dot::after { content: ""; @apply absolute inset-0 rounded-full bg-red; animation: ping 1.6s cubic-bezier(0,0,.2,1) infinite; }
+
+  .section { @apply py-20 lg:py-28; }
+  .section-head { @apply mx-auto max-w-3xl px-5 text-center; }
+  .section-title { @apply mt-3 text-balance text-center font-display text-3xl font-extrabold tracking-tight sm:text-4xl; }
+  .section-sub { @apply mt-4 text-lg text-muted; }
+
+  /* ---------- Navbar ---------- */
+  .navbar { transition: background-color .3s, border-color .3s, backdrop-filter .3s; border-bottom: 1px solid transparent; }
+  .navbar.is-scrolled, .navbar.menu-open {
+    background: rgba(10, 10, 11, .88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom-color: #2A2A31;
+  }
+  .nav-link { @apply relative text-muted transition hover:text-fg; }
+  .nav-link::after { content: ""; @apply absolute -bottom-1 left-0 h-0.5 w-0 bg-red transition-all duration-300; }
+  .nav-link:hover::after { @apply w-full; }
+  .mobile-menu { @apply border-t border-line; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    background:
+      radial-gradient(60% 60% at 80% 40%, rgba(227, 16, 27, .16), transparent 70%),
+      linear-gradient(180deg, rgba(10,10,11,.55), #0A0A0B 92%),
+      var(--hero-img, none) center / cover no-repeat,
+      #0A0A0B;
+  }
+  .hero-grid {
+    @apply absolute inset-0 -z-10;
+    background-image:
+      linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at 60% 40%, #000 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at 60% 40%, #000 30%, transparent 75%);
+  }
+  /* línea de "escaneo" que baja por el hero */
+  .scanline {
+    @apply pointer-events-none absolute inset-x-0 top-0 -z-10 h-24;
+    background: linear-gradient(180deg, transparent, rgba(227,16,27,.05) 90%, rgba(255,74,82,.30) 100%);
+    animation: scan 7s linear infinite;
+  }
+
+  /* Radar (inspirado en el logo) */
+  .radar { @apply relative h-full w-full rounded-full; background: radial-gradient(circle, rgba(227,16,27,.10), transparent 65%); }
+  .radar-ring { @apply absolute rounded-full border; border-color: rgba(199,203,209,.14); }
+  .radar-ring.r1 { inset: 0; }
+  .radar-ring.r2 { inset: 16%; border-color: rgba(227,16,27,.28); }
+  .radar-ring.r3 { inset: 32%; border-color: rgba(227,16,27,.4); }
+  .radar-sweep {
+    @apply absolute inset-0 rounded-full;
+    background: conic-gradient(from 0deg, rgba(227,16,27,.45), rgba(227,16,27,0) 70deg, transparent 360deg);
+    animation: spin 4s linear infinite;
+    mask-image: radial-gradient(circle, #000 69%, transparent 70%);
+    -webkit-mask-image: radial-gradient(circle, #000 69%, transparent 70%);
+  }
+  .radar-blip { @apply absolute h-2.5 w-2.5 rounded-full bg-red-light; box-shadow: 0 0 14px 3px rgba(255,74,82,.7); animation: blip 4s ease-out infinite; }
+  .radar-blip.b1 { top: 22%; left: 64%; animation-delay: .5s; }
+  .radar-blip.b2 { top: 68%; left: 24%; animation-delay: 2.2s; }
+  .radar-blip.b3 { top: 74%; left: 72%; animation-delay: 3.1s; }
+  .radar-logo { @apply absolute left-1/2 top-1/2 w-[38%] -translate-x-1/2 -translate-y-1/2; filter: drop-shadow(0 10px 30px rgba(0,0,0,.6)); }
+
+  /* ---------- Barra de confianza ---------- */
+  .trust-item { @apply flex items-center justify-center gap-3 bg-ink/60 px-4 py-5 text-center text-sm font-medium sm:text-base; }
+  .trust-item .ico { @apply text-red-light; }
+
+  /* ---------- Tarjetas de servicio ---------- */
+  .card {
+    @apply relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface p-7 transition duration-300;
+  }
+  .card::before { /* brillo del borde al pasar el mouse */
+    content: ""; @apply pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition duration-300;
+    padding: 1px;
+    background: linear-gradient(135deg, #FF4A52, transparent 40%, transparent 60%, #C7CBD1);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px -20px rgba(227,16,27,.45); }
+  .card:hover::before { @apply opacity-100; }
+  .card-icon { @apply grid h-14 w-14 place-items-center rounded-xl border border-red/30 bg-red/10 text-red-light; }
+  .card-icon .ico { @apply h-7 w-7; }
+  .card-title { @apply mt-6 font-display text-xl font-bold; }
+  .card-text { @apply mt-2 flex-1 text-muted; }
+  .card-cta { @apply mt-6 inline-flex items-center gap-2 self-start font-display text-sm font-bold text-red-light transition hover:gap-3; }
+
+  /* ---------- Pasos ---------- */
+  .step { @apply relative rounded-2xl border border-line bg-ink/60 p-7; }
+  .step-n { @apply absolute right-6 top-5 font-display text-4xl font-extrabold text-white/[.07]; }
+  .step-ico { @apply h-8 w-8 text-red-light; }
+  .step h3 { @apply mt-5 font-display text-lg font-bold; }
+  .step p { @apply mt-2 text-muted; }
+
+  /* ---------- Galería ---------- */
+  .gallery-item { @apply relative aspect-square overflow-hidden rounded-xl border border-line bg-surface; }
+  .gallery-item img { @apply h-full w-full object-cover transition duration-500; }
+  .gallery-item:hover img { transform: scale(1.05); }
+  .gallery-item::after { content: ""; @apply absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 transition; }
+  .gallery-item:hover::after { @apply opacity-100; }
+
+  .lightbox { @apply fixed inset-0 z-50 grid place-items-center bg-black/90 p-4; animation: fade .2s ease; }
+  .lightbox img { @apply max-h-[85vh] max-w-full rounded-xl; }
+  .lightbox-close { @apply absolute right-4 top-4 grid h-12 w-12 place-items-center rounded-full bg-white/10 hover:bg-white/20; }
+
+  /* ---------- Números ---------- */
+  .stat { @apply flex flex-col-reverse items-center justify-center rounded-2xl border border-line bg-ink/60 px-3 py-8 text-center; }
+  .stat-num { @apply font-display text-4xl font-extrabold leading-none text-fg sm:text-5xl; }
+  .stat-label { @apply mt-3 text-xs uppercase tracking-widest text-muted sm:text-sm; }
+
+  /* ---------- Para quién ---------- */
+  .audience { @apply rounded-2xl border border-line bg-surface p-6 text-center transition hover:border-red/50; }
+  .audience .ico { @apply mx-auto h-9 w-9 text-silver; }
+  .audience h3 { @apply mt-4 font-display font-bold; }
+  .audience p { @apply mt-1 text-sm text-muted; }
+
+  /* ---------- Testimonios ---------- */
+  .testimonial { @apply rounded-2xl border border-dashed border-line bg-ink/60 p-7; }
+  .testimonial blockquote { @apply text-lg italic text-fg/80; }
+  .testimonial figcaption { @apply mt-5 text-sm font-semibold text-muted; }
+
+  /* ---------- Instagram ---------- */
+  .ig-tile { @apply block aspect-square overflow-hidden rounded-lg border border-line; }
+  .ig-tile img { @apply h-full w-full object-cover transition duration-500 hover:scale-105; }
+
+  /* ---------- FAQ ---------- */
+  .faq-item { @apply rounded-2xl border border-line bg-ink/60 transition open:border-red/40; }
+  .faq-item summary { @apply flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 font-display font-semibold; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary .ico { @apply text-muted transition duration-300; }
+  .faq-item[open] summary .ico { @apply rotate-180 text-red-light; }
+  .faq-item p { @apply px-6 pb-6 text-muted; }
+
+  /* ---------- Contacto ---------- */
+  .contact-line { @apply flex items-center gap-3 text-fg/90 transition hover:text-white; }
+  .contact-line .ico { @apply text-red-light; }
+  .form-card { @apply rounded-2xl border border-line bg-surface p-6 sm:p-8; }
+  .field { @apply flex flex-col gap-2 text-sm font-medium; }
+  .field input, .field select, .field textarea {
+    @apply w-full rounded-xl border border-line bg-ink px-4 py-3 text-base text-fg placeholder:text-muted/70 focus:border-red focus:outline-none focus:ring-2 focus:ring-red/30;
+  }
+
+  /* ---------- Footer ---------- */
+  .footer-title { @apply font-display text-sm font-bold uppercase tracking-widest text-silver; }
+  .social { @apply grid h-11 w-11 place-items-center rounded-xl border border-line text-fg transition hover:border-red hover:text-red-light; }
+
+  /* ---------- WhatsApp flotante ---------- */
+  .wa-float {
+    @apply fixed bottom-5 right-5 z-40 grid h-16 w-16 place-items-center rounded-full text-white;
+    background: #25D366;
+    box-shadow: 0 10px 30px -5px rgba(37, 211, 102, .55);
+  }
+  .wa-float .ico { @apply h-8 w-8; }
+  .wa-float::before { content: ""; @apply absolute inset-0 rounded-full; border: 2px solid #25D366; animation: ripple 2s ease-out infinite; }
+
+  /* ---------- Animación de aparición ---------- */
+  /* solo se ocultan si hay JavaScript (clase "js" en <html>) */
+  .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .js .reveal.is-visible { opacity: 1; transform: none; }
+}
+
+@keyframes scan { 0% { transform: translateY(-160px); } 100% { transform: translateY(110vh); } }
+@keyframes blip { 0%, 100% { opacity: 0; transform: scale(.5); } 10% { opacity: 1; transform: scale(1.2); } 45% { opacity: .2; } }
+@keyframes ripple { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(1.6); opacity: 0; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Respeta a quien prefiere menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .reveal { opacity: 1; transform: none; }
+}
