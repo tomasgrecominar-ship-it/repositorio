@@ -6,19 +6,19 @@
   <script>document.documentElement.classList.add('js')</script>
 
   <!-- ===================== PRECIOS: editá acá =====================
-       Montos en dólares (USD). El tipo de cambio se carga en la página
-       y muestra el equivalente en pesos (ARS) debajo de cada precio. -->
+       Montos en pesos argentinos (ARS), sin puntos ni comas.
+       responsable y contacto: si quedan vacíos ('') no se muestran. -->
   <script>
     const PRESUPUESTO = {
       numero: '001',
       validezDias: 15,
-      responsable: '[Tu nombre / marca]',       // REEMPLAZAR
-      contacto: '[Tu WhatsApp o email]',         // REEMPLAZAR
-      tipoDeCambio: 0,                           // ARS por USD (0 = no mostrar pesos)
+      responsable: '',   // REEMPLAZAR: tu nombre o marca
+      contacto: '',      // REEMPLAZAR: tu WhatsApp o email
+      inversionSugerida: 'ARS 150.000 a 300.000 por mes',
       paquetes: {
-        basico:      { desarrollo: 350,  abono: 0,   plazo: 5  },
-        profesional: { desarrollo: 650,  abono: 300, plazo: 10 },
-        premium:     { desarrollo: 1100, abono: 500, plazo: 15 },
+        basico:      { desarrollo: 250000, abono: 0,      plazo: 5  },
+        profesional: { desarrollo: 450000, abono: 200000, plazo: 10 },
+        premium:     { desarrollo: 750000, abono: 350000, plazo: 15 },
       },
     };
   </script>
@@ -38,11 +38,6 @@
   <!-- Barra de herramientas (no se imprime) -->
   <div class="budget-toolbar no-print">
     <a href="propuesta.html" class="btn btn-ghost !py-2 !text-sm">← Propuesta</a>
-    <label class="flex items-center gap-2 text-sm text-muted">
-      Tipo de cambio (ARS por USD)
-      <input id="tc" type="number" min="0" step="1" inputmode="numeric" placeholder="Ej.: 1450"
-        class="w-28 rounded-lg border border-line bg-ink px-3 py-2 text-fg focus:border-red focus:outline-none">
-    </label>
     <button id="btn-pdf" class="btn btn-primary !py-2 !text-sm" type="button">
       <svg class="ico h-5 w-5"><use href="assets/icons.svg#printer"/></svg> Descargar PDF
     </button>
@@ -65,8 +60,8 @@
       <div><dt>Fecha</dt><dd data-campo="fecha">—</dd></div>
       <div><dt>Validez</dt><dd data-campo="validez">15 días</dd></div>
       <div><dt>Cliente</dt><dd>Palser Seguridad</dd></div>
-      <div><dt>Responsable</dt><dd data-campo="responsable">[Tu nombre / marca]</dd></div>
-      <div><dt>Contacto</dt><dd data-campo="contacto">[Tu WhatsApp o email]</dd></div>
+      <div><dt>Responsable</dt><dd data-campo="responsable"></dd></div>
+      <div><dt>Contacto</dt><dd data-campo="contacto"></dd></div>
     </dl>
 
     <!-- Paquetes -->
@@ -76,7 +71,6 @@
         <h3 class="plan-name">Básico</h3>
         <p class="plan-desc">Landing de 1 página para empezar a recibir consultas.</p>
         <p class="plan-price" data-precio="basico.desarrollo"></p>
-        <p class="plan-ars" data-ars="basico.desarrollo"></p>
         <p class="plan-label">pago único de desarrollo</p>
         <p class="plan-fee" data-abono="basico"></p>
         <p class="plan-time">Entrega en <span data-plazo="basico"></span> días hábiles</p>
@@ -86,7 +80,6 @@
         <h3 class="plan-name">Profesional</h3>
         <p class="plan-desc">Landing completa + propuesta de marca + publicidad y contenido.</p>
         <p class="plan-price" data-precio="profesional.desarrollo"></p>
-        <p class="plan-ars" data-ars="profesional.desarrollo"></p>
         <p class="plan-label">pago único de desarrollo</p>
         <p class="plan-fee" data-abono="profesional"></p>
         <p class="plan-time">Entrega en <span data-plazo="profesional"></span> días hábiles</p>
@@ -95,7 +88,6 @@
         <h3 class="plan-name">Premium</h3>
         <p class="plan-desc">Sitio completo con blog/novedades + Meta y Google Ads.</p>
         <p class="plan-price" data-precio="premium.desarrollo"></p>
-        <p class="plan-ars" data-ars="premium.desarrollo"></p>
         <p class="plan-label">pago único de desarrollo</p>
         <p class="plan-fee" data-abono="premium"></p>
         <p class="plan-time">Entrega en <span data-plazo="premium"></span> días hábiles</p>
@@ -125,7 +117,7 @@
     <!-- Aclaración destacada -->
     <div class="callout">
       <strong>La inversión en publicidad (lo que se le paga a Meta/Google) es aparte y la define el cliente.</strong>
-      Sugerido para empezar: <strong>USD 150–300 por mes</strong>.
+      Sugerido para empezar: <strong data-campo="inversion">ARS 150.000 a 300.000 por mes</strong>.
     </div>
 
     <!-- Condiciones -->
@@ -153,14 +145,13 @@
     </div>
 
     <footer class="sheet-foot">
-      Presupuesto N° <span data-campo="numero">001</span> · Valores en dólares estadounidenses (USD)<span data-campo="tc-nota"></span>.
+      Presupuesto N° <span data-campo="numero">001</span> · Valores en pesos argentinos (ARS) · Válido por <span data-campo="validez-corta">15 días</span>.
     </footer>
   </main>
 
   <script>
     (function () {
       const P = PRESUPUESTO;
-      const usd = (n) => 'USD ' + n.toLocaleString('es-AR');
       const ars = (n) => 'ARS ' + Math.round(n).toLocaleString('es-AR');
       const get = (ruta) => ruta.split('.').reduce((o, k) => o[k], P.paquetes);
       const fecha = (d) => d.toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit', year: 'numeric' });
@@ -171,40 +162,32 @@
       const campos = {
         numero: P.numero, fecha: fecha(hoy), responsable: P.responsable, contacto: P.contacto,
         validez: `${P.validezDias} días (hasta el ${fecha(vence)})`,
+        'validez-corta': `${P.validezDias} días`, inversion: P.inversionSugerida,
       };
       document.querySelectorAll('[data-campo]').forEach((el) => {
-        if (campos[el.dataset.campo] !== undefined) el.textContent = campos[el.dataset.campo];
+        const v = campos[el.dataset.campo];
+        if (v === undefined) return;
+        // si responsable o contacto están vacíos, se oculta ese dato
+        if (v === '') { el.parentElement.hidden = true; return; }
+        el.textContent = v;
       });
       document.title = `Presupuesto N° ${P.numero} · Palser Seguridad`;
 
       // Precios, abonos y plazos
-      document.querySelectorAll('[data-precio]').forEach((el) => { el.textContent = usd(get(el.dataset.precio)); });
+      document.querySelectorAll('[data-precio]').forEach((el) => { el.textContent = ars(get(el.dataset.precio)); });
       document.querySelectorAll('[data-plazo]').forEach((el) => { el.textContent = P.paquetes[el.dataset.plazo].plazo; });
-
-      const tcInput = document.getElementById('tc');
-      function pintarPesos() {
-        const tc = Number(tcInput.value) || 0;
-        document.querySelectorAll('[data-ars]').forEach((el) => {
-          el.textContent = tc > 0 ? '≈ ' + ars(get(el.dataset.ars) * tc) : '';
-        });
-        document.querySelectorAll('[data-abono]').forEach((el) => {
-          const a = P.paquetes[el.dataset.abono].abono;
-          el.textContent = a > 0 ? `+ ${usd(a)} / mes de marketing` + (tc > 0 ? ` (≈ ${ars(a * tc)})` : '') : 'Sin abono mensual';
-        });
-        document.querySelectorAll('[data-abono-corto]').forEach((el) => {
-          const a = P.paquetes[el.dataset.abonoCorto].abono;
-          el.textContent = a > 0 ? `${usd(a)} / mes` : 'Sin abono';
-        });
-        document.querySelectorAll('[data-campo="tc-nota"]').forEach((el) => {
-          el.textContent = tc > 0 ? `. Equivalencia en pesos al tipo de cambio de ARS ${tc.toLocaleString('es-AR')} por USD del ${fecha(hoy)}` : '';
-        });
-      }
-      if (P.tipoDeCambio > 0) tcInput.value = P.tipoDeCambio;
-      tcInput.addEventListener('input', pintarPesos);
-      pintarPesos();
+      document.querySelectorAll('[data-abono]').forEach((el) => {
+        const a = P.paquetes[el.dataset.abono].abono;
+        el.textContent = a > 0 ? `+ ${ars(a)} / mes de marketing` : 'Sin abono mensual';
+      });
+      document.querySelectorAll('[data-abono-corto]').forEach((el) => {
+        const a = P.paquetes[el.dataset.abonoCorto].abono;
+        el.textContent = a > 0 ? `${ars(a)} / mes` : 'Sin abono';
+      });
 
       // Descargar PDF = imprimir y elegir "Guardar como PDF"
-      document.getElementById('btn-pdf').addEventListener('click', () => window.print());
+      const btn = document.getElementById('btn-pdf');
+      if (btn) btn.addEventListener('click', () => window.print());
     })();
   </script>
 </body>

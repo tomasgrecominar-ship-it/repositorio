@@ -31,7 +31,7 @@ Abrir `http://localhost:3000` (o `:8080`).
 
 **Mensaje de cada servicio:** en `index.html`, cada botón "Consultar" tiene `data-wa="Hola Palser, quiero consultar por..."`.
 
-**Precios del presupuesto:** al principio de `presupuesto.html`, en el objeto `PRESUPUESTO` (USD, plazos, número de presupuesto, tu nombre). El tipo de cambio se carga en la misma página y muestra el equivalente en pesos.
+**Precios del presupuesto:** al principio de `presupuesto.html`, en el objeto `PRESUPUESTO`: montos en pesos (sin puntos), plazos, número de presupuesto, inversión sugerida, tu nombre y contacto. Si nombre o contacto quedan vacíos, no se muestran.
 
 **Fotos de trabajos:**
 1. Copiá las fotos a `public/fotos/` (JPG de unos 1200 px de ancho, idealmente menos de 300 KB).
@@ -105,5 +105,5 @@ Buscá `REEMPLAZAR` en los archivos para encontrar cada uno.
 - [ ] Revisar el diagnóstico después de mirar a fondo el Instagram del cliente
 
 **Presupuesto (`presupuesto.html`)**
-- [ ] Tu nombre o marca y tu contacto en el objeto `PRESUPUESTO`
-- [ ] Revisar los precios y el número de presupuesto
+- [ ] Tu nombre o marca y tu contacto en el objeto `PRESUPUESTO` (hoy vacíos, no se muestran)
+- [ ] Revisar los precios en pesos y el número de presupuesto
