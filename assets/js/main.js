@@ -167,7 +167,10 @@ const PALSER = {
         `• Servicio: ${d.servicio}\n• Zona: ${d.zona}\n• Teléfono: ${d.telefono.trim()}`;
       if (d.mensaje.trim()) msg += `\n• Consulta: ${d.mensaje.trim()}`;
       registrarLead('Formulario');
-      window.open(linkWhatsApp(msg), '_blank', 'noopener');
+      const url = linkWhatsApp(msg);
+      const respaldo = $('#form-wa');
+      if (respaldo) { respaldo.href = url; respaldo.classList.remove('hidden'); }
+      try { window.open(url, '_blank', 'noopener'); } catch (err) { /* queda el botón de respaldo */ }
     });
   }
 })();
