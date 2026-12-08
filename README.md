@@ -107,3 +107,7 @@ Buscá `REEMPLAZAR` en los archivos para encontrar cada uno.
 **Presupuesto (`presupuesto.html`)**
 - [ ] Tu nombre o marca y tu contacto en el objeto `PRESUPUESTO` (hoy vacíos, no se muestran)
 - [ ] Revisar los precios en pesos y el número de presupuesto
+
+## Entrega al cliente (diciembre 2026)
+Ver `entrega-cliente/NOTAS-TECNICAS.md` (stack, cómo correrlo, deploy y cambios) y `entrega-cliente/RESUMEN-CLIENTE.md` (resumen para el cliente).
+Para regenerar la home: `npm run build` (compila CSS, arma `assets/css/sitio.css` y `index.html` desde `parts/`).

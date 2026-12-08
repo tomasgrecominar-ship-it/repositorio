@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Presentación del sitio · Palser Seguridad</title>
+  <meta name="description" content="Presentación del nuevo sitio web de Palser Seguridad: capturas, video demo, funcionalidades y resultados de calidad.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="../public/favicon.png">
+  <link rel="preload" href="../assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    /* Página de presentación para el cliente. Autocontenida: solo usa las fuentes y el logo del sitio. */
+    @font-face { font-family: 'Inter'; font-weight: 100 900; font-display: swap; src: url('../assets/fonts/inter.woff2') format('woff2'); }
+    @font-face { font-family: 'Montserrat'; font-weight: 100 900; font-display: swap; src: url('../assets/fonts/montserrat.woff2') format('woff2'); }
+    :root { --ink: #0A0A0B; --surface: #141417; --line: #2A2A31; --fg: #ECEDEF; --muted: #9DA3AB; --silver: #C7CBD1; --red: #E3101B; --red-l: #FF4A52; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--ink); color: var(--fg); font: 16px/1.6 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: var(--red-l); }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--red-l); outline-offset: 3px; }
+    .wrap { max-width: 72rem; margin: 0 auto; padding: 0 1.25rem; }
+    h1, h2, h3 { font-family: Montserrat, Inter, sans-serif; letter-spacing: -.02em; line-height: 1.15; margin: 0; }
+    .eyebrow { font: 700 .72rem Montserrat, sans-serif; letter-spacing: .28em; text-transform: uppercase; color: var(--red-l); margin: 0 0 .8rem; }
+    section { padding: 4.5rem 0; border-top: 1px solid rgba(255,255,255,.05); }
+    .sub { color: var(--muted); max-width: 40rem; }
+
+    /* Portada */
+    .hero { position: relative; overflow: hidden; padding: 4rem 0 5rem; border: 0;
+      background: radial-gradient(60% 70% at 85% 0%, rgba(227,16,27,.25), transparent 70%), radial-gradient(40% 50% at 0% 100%, rgba(199,203,209,.06), transparent 70%); }
+    .marca { display: flex; align-items: center; gap: .8rem; margin-bottom: 3rem; }
+    .marca img { width: 48px; height: auto; }
+    .marca b { display: block; font: 800 1.1rem Montserrat, sans-serif; letter-spacing: .35em; color: var(--silver); }
+    .marca small { display: block; font: 600 .62rem Montserrat, sans-serif; letter-spacing: .18em; color: var(--muted); }
+    .hero h1 { font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 800; max-width: 46rem; }
+    .hero h1 span { color: var(--red); }
+    .hero p { font-size: 1.15rem; color: var(--silver); max-width: 38rem; margin: 1.2rem 0 2rem; }
+    .btns { display: flex; flex-wrap: wrap; gap: .8rem; }
+    .btn { display: inline-flex; align-items: center; gap: .5rem; min-height: 50px; padding: .8rem 1.5rem; border-radius: 999px; font: 700 .95rem Montserrat, sans-serif; text-decoration: none; transition: transform .2s, background .2s, box-shadow .2s; }
+    .btn-rojo { background: var(--red); color: #fff; box-shadow: 0 12px 30px -12px rgba(227,16,27,.8); }
+    .btn-rojo:hover { background: var(--red-l); transform: translateY(-2px); }
+    .btn-borde { border: 1px solid rgba(255,255,255,.16); color: var(--fg); }
+    .btn-borde:hover { border-color: var(--red-l); }
+    .nota { font-size: .85rem; color: var(--muted); margin-top: 1rem; }
+
+    /* Mockups: laptop y celular dibujados con CSS */
+    .mock { display: grid; gap: 2.5rem; align-items: end; margin-top: 3.5rem; }
+    @media (min-width: 900px) { .mock { grid-template-columns: 1fr auto; } }
+    .laptop { position: relative; }
+    .laptop-pantalla { border: 10px solid #1d1e23; border-bottom-width: 14px; border-radius: 18px 18px 6px 6px; background: #000; box-shadow: 0 40px 80px -30px rgba(0,0,0,.9), 0 0 0 1px #2c2d33; overflow: hidden; aspect-ratio: 16/10; }
+    .laptop-pantalla img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+    .laptop-base { height: 16px; margin: 0 -4%; border-radius: 0 0 14px 14px; background: linear-gradient(180deg, #34353c, #1b1c20); }
+    .celu { width: 270px; margin: 0 auto; border: 9px solid #1d1e23; border-radius: 38px; background: #000; overflow: hidden; box-shadow: 0 40px 80px -30px rgba(0,0,0,.9), 0 0 0 1px #2c2d33; aspect-ratio: 390/664; }
+    .celu img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+
+    /* Video */
+    video { width: 100%; border-radius: 1rem; border: 1px solid var(--line); background: #000; margin-top: 2rem; display: block; }
+
+    /* Funcionalidades */
+    .grid { display: grid; gap: 1rem; margin-top: 2rem; }
+    @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1000px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+    .card { padding: 1.4rem; border-radius: 1rem; background: var(--surface); border: 1px solid var(--line); }
+    .card h3 { font-size: 1.05rem; margin-bottom: .4rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .card i { display: inline-grid; place-items: center; width: 2.4rem; height: 2.4rem; margin-bottom: .9rem; border-radius: .7rem; background: rgba(227,16,27,.12); border: 1px solid rgba(227,16,27,.3); color: var(--red-l); font-style: normal; font-weight: 800; }
+
+    /* Galería de capturas */
+    .capturas { display: grid; gap: 1rem; margin-top: 2rem; grid-template-columns: repeat(2, 1fr); }
+    @media (min-width: 900px) { .capturas { grid-template-columns: repeat(4, 1fr); } }
+    .capturas figure { margin: 0; }
+    .capturas img { width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: top; border-radius: .7rem; border: 1px solid var(--line); display: block; }
+    .capturas figcaption { font-size: .8rem; color: var(--muted); margin-top: .4rem; }
+    .capturas-celu { grid-template-columns: repeat(3, 1fr); }
+    @media (min-width: 900px) { .capturas-celu { grid-template-columns: repeat(6, 1fr); } }
+    .capturas-celu img { aspect-ratio: 390/664; }
+
+    /* Puntajes */
+    .puntajes { display: grid; gap: 1rem; margin-top: 2rem; grid-template-columns: repeat(2, 1fr); }
+    @media (min-width: 800px) { .puntajes { grid-template-columns: repeat(4, 1fr); } }
+    .puntaje { text-align: center; padding: 1.5rem 1rem; border-radius: 1rem; background: var(--surface); border: 1px solid var(--line); }
+    .aro { --v: 100; width: 96px; height: 96px; margin: 0 auto .8rem; border-radius: 50%; display: grid; place-items: center;
+      background: conic-gradient(#22c55e calc(var(--v) * 1%), #26272d 0); }
+    .aro b { display: grid; place-items: center; width: 78px; height: 78px; border-radius: 50%; background: var(--surface); font: 800 1.6rem Montserrat, sans-serif; color: #4ade80; }
+    .puntaje span { font-size: .9rem; color: var(--silver); }
+    table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; font-size: .9rem; }
+    th, td { padding: .65rem .8rem; border-bottom: 1px solid var(--line); text-align: center; }
+    th:first-child, td:first-child { text-align: left; }
+    th { color: var(--muted); font-weight: 600; }
+    .tabla { overflow-x: auto; }
+    footer { padding: 2.5rem 0 3.5rem; color: var(--muted); font-size: .85rem; border-top: 1px solid rgba(255,255,255,.05); }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- PORTADA -->
+    <header class="hero">
+      <div class="wrap">
+        <div class="marca">
+          <img src="../public/logo-icono.png" alt="" width="48" height="48">
+          <span><b>PALSER</b><small>SERVICIOS INTEGRALES</small></span>
+        </div>
+        <p class="eyebrow">Nuevo sitio web · Diciembre 2026</p>
+        <h1>Tu sitio está listo para <span>recibir consultas</span></h1>
+        <p>Un sitio rápido, pensado para el celular, que muestra tus servicios y lleva a cada visitante directo a WhatsApp con su consulta ya escrita.</p>
+        <div class="btns">
+          <!-- REEMPLAZAR por el link definitivo cuando el sitio se publique en el dominio -->
+          <a class="btn btn-rojo" href="https://kila-estudio-git-entrega-cliente-kila-estudio.vercel.app/" target="_blank" rel="noopener">Ver el sitio →</a>
+          <a class="btn btn-borde" href="#video">Ver el video demo</a>
+        </div>
+        <p class="nota">Versión de prueba. La dirección definitiva será palserseguridad.com.ar.</p>
+
+        <div class="mock" aria-label="El sitio en computadora y en celular">
+          <div class="laptop">
+            <div class="laptop-pantalla"><img src="capturas/01-inicio-portada-escritorio.jpg" alt="Portada del sitio en una computadora" width="2880" height="1800"></div>
+            <div class="laptop-base" aria-hidden="true"></div>
+          </div>
+          <div class="celu"><img src="capturas/01-inicio-portada-celular.jpg" alt="Portada del sitio en un celular" width="1170" height="1992"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- VIDEO -->
+    <section id="video">
+      <div class="wrap">
+        <p class="eyebrow">Video demo</p>
+        <h2>Un recorrido de 2 minutos</h2>
+        <p class="sub">Así navega el sitio una persona que llega desde Instagram: mira los servicios, filtra los trabajos, arma su kit en el cotizador y manda su consulta por WhatsApp.</p>
+        <video src="demo.mp4" controls preload="metadata" poster="capturas/01-inicio-portada-escritorio.jpg" playsinline></video>
+      </div>
+    </section>
+
+    <!-- FUNCIONALIDADES -->
+    <section>
+      <div class="wrap">
+        <p class="eyebrow">Qué incluye</p>
+        <h2>Todo lo que hace el sitio</h2>
+        <div class="grid">
+          <div class="card"><i>1</i><h3>Todo termina en WhatsApp</h3><p>Cada botón abre WhatsApp con un mensaje ya escrito según el servicio que se está mirando.</p></div>
+          <div class="card"><i>2</i><h3>6 servicios bien explicados</h3><p>Cámaras, alarmas, control de acceso, aire acondicionado, refrigeración y electricidad, cada uno con lo que incluye.</p></div>
+          <div class="card"><i>3</i><h3>Cotizador "Armá tu kit"</h3><p>El cliente elige lugar, cantidad de cámaras y alarma, y te llega el resumen listo para presupuestar.</p></div>
+          <div class="card"><i>4</i><h3>Galería de trabajos</h3><p>Fotos con filtros por rubro y tipo de cliente, que se agrandan con un toque y se deslizan con el dedo.</p></div>
+          <div class="card"><i>5</i><h3>Formulario de contacto</h3><p>Avisa si falta algún dato y confirma el envío. La consulta llega ordenada a tu WhatsApp.</p></div>
+          <div class="card"><i>6</i><h3>Zona de cobertura</h3><p>Mapa de Zona Norte con las localidades donde trabajan.</p></div>
+          <div class="card"><i>7</i><h3>Preguntas frecuentes</h3><p>Responde las dudas más comunes antes de que escriban.</p></div>
+          <div class="card"><i>8</i><h3>Listo para Google</h3><p>Título, descripción, datos del negocio para buscadores e imagen para cuando se comparte el link.</p></div>
+          <div class="card"><i>9</i><h3>Listo para medir anuncios</h3><p>Preparado para conectar Meta Pixel y Google Analytics y saber qué anuncio trae cada consulta.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAPTURAS -->
+    <section>
+      <div class="wrap">
+        <p class="eyebrow">Capturas</p>
+        <h2>En computadora</h2>
+        <div class="capturas">
+          <figure><a href="capturas/02-inicio-servicios-escritorio.jpg"><img src="capturas/02-inicio-servicios-escritorio.jpg" alt="Sección de servicios" loading="lazy"></a><figcaption>Servicios</figcaption></figure>
+          <figure><a href="capturas/04-inicio-trabajos-escritorio.jpg"><img src="capturas/04-inicio-trabajos-escritorio.jpg" alt="Galería de trabajos con filtros" loading="lazy"></a><figcaption>Trabajos realizados</figcaption></figure>
+          <figure><a href="capturas/05-inicio-cotizador-escritorio.jpg"><img src="capturas/05-inicio-cotizador-escritorio.jpg" alt="Cotizador Armá tu kit" loading="lazy"></a><figcaption>Cotizador</figcaption></figure>
+          <figure><a href="capturas/07-inicio-contacto-escritorio.jpg"><img src="capturas/07-inicio-contacto-escritorio.jpg" alt="Formulario de contacto" loading="lazy"></a><figcaption>Contacto</figcaption></figure>
+        </div>
+        <h2 style="margin-top:3rem">En el celular</h2>
+        <div class="capturas capturas-celu">
+          <figure><a href="capturas/01-inicio-portada-celular.jpg"><img src="capturas/01-inicio-portada-celular.jpg" alt="Portada en el celular" loading="lazy"></a><figcaption>Portada</figcaption></figure>
+          <figure><a href="capturas/08-inicio-menu-celular.jpg"><img src="capturas/08-inicio-menu-celular.jpg" alt="Menú en el celular" loading="lazy"></a><figcaption>Menú</figcaption></figure>
+          <figure><a href="capturas/02-inicio-servicios-celular.jpg"><img src="capturas/02-inicio-servicios-celular.jpg" alt="Servicios en el celular" loading="lazy"></a><figcaption>Servicios</figcaption></figure>
+          <figure><a href="capturas/04-inicio-trabajos-celular.jpg"><img src="capturas/04-inicio-trabajos-celular.jpg" alt="Trabajos en el celular" loading="lazy"></a><figcaption>Trabajos</figcaption></figure>
+          <figure><a href="capturas/05-inicio-cotizador-celular.jpg"><img src="capturas/05-inicio-cotizador-celular.jpg" alt="Cotizador en el celular" loading="lazy"></a><figcaption>Cotizador</figcaption></figure>
+          <figure><a href="capturas/07-inicio-contacto-celular.jpg"><img src="capturas/07-inicio-contacto-celular.jpg" alt="Contacto en el celular" loading="lazy"></a><figcaption>Contacto</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALIDAD -->
+    <section>
+      <div class="wrap">
+        <p class="eyebrow">Calidad medida</p>
+        <h2>Puntajes de Google Lighthouse</h2>
+        <p class="sub">Lighthouse es la herramienta de Google que mide velocidad, accesibilidad, buenas prácticas y preparación para buscadores. Medido en celular, que es la prueba más exigente.</p>
+        <div class="puntajes">
+          <div class="puntaje"><div class="aro" style="--v:98"><b>98</b></div><span>Velocidad</span></div>
+          <div class="puntaje"><div class="aro" style="--v:100"><b>100</b></div><span>Accesibilidad</span></div>
+          <div class="puntaje"><div class="aro" style="--v:100"><b>100</b></div><span>Buenas prácticas</span></div>
+          <div class="puntaje"><div class="aro" style="--v:100"><b>100</b></div><span>Google (SEO)</span></div>
+        </div>
+        <div class="tabla">
+          <table>
+            <thead><tr><th scope="col">Página</th><th scope="col">Velocidad celular</th><th scope="col">Velocidad computadora</th><th scope="col">Accesibilidad</th><th scope="col">Buenas prácticas</th><th scope="col">SEO</th></tr></thead>
+            <tbody>
+              <tr><td>Inicio</td><td>98</td><td>100</td><td>100</td><td>100</td><td>100</td></tr>
+              <tr><td>Propuesta</td><td>98</td><td>100</td><td>100</td><td>100</td><td>66*</td></tr>
+              <tr><td>Presupuesto</td><td>100</td><td>100</td><td>100</td><td>100</td><td>66*</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="nota">* La propuesta y el presupuesto están ocultos para Google a propósito: son privados, solo para vos.</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">Palser Seguridad · Servicios Integrales · Zona Norte, Gran Buenos Aires</div>
+  </footer>
+</body>
+</html>
