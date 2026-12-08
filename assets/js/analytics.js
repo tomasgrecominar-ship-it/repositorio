@@ -73,9 +73,10 @@
     return ' (vía ' + fuente + camp + ')';
   }
 
-  /** Link de WhatsApp. Si "numero" es otro destinatario (no el de Palser) no se agrega el origen. */
+  /** Link de WhatsApp. numero vacío ('') = sin destinatario. Si "numero" es otro destinatario (no el de Palser) no se agrega el origen. */
   function linkWhatsApp(mensaje, numero) {
-    var num = (numero === undefined || numero === null || numero === '') ? (C.whatsapp || '') : String(numero);
+    // numero === '' (data-wa-numero vacío) = sin destinatario: WhatsApp deja elegir el contacto
+    var num = (numero === undefined || numero === null) ? (C.whatsapp || '') : String(numero);
     var esPalser = num === String(C.whatsapp || '');
     var texto = (mensaje || C.mensajeBase || '') + (esPalser ? sufijoOrigen() : '');
     return 'https://wa.me/' + num + '?text=' + encodeURIComponent(texto);
