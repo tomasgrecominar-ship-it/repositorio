@@ -1,0 +1,91 @@
+    <!-- ===================== COTIZADOR "ARMÁ TU KIT" (agente 3) =====================
+         Sin precios: arma un mensaje de WhatsApp con lo que eligió la persona.
+         Opciones desde PALSER_CONFIG.cotizador (lugares, cámaras mín/máx/por defecto)
+         y PALSER_CONFIG.zona.localidades. Lógica en assets/js/cotizador.js · bloque COTIZADOR. -->
+    <section id="cotizador" class="section sx-coti" aria-labelledby="sx-coti-titulo">
+      <div class="section-head reveal">
+        <p class="eyebrow">Cotizador sin vueltas</p>
+        <h2 id="sx-coti-titulo" class="section-title">Armá tu kit de seguridad en 30 segundos</h2>
+        <p class="section-sub">Elegí qué necesitás y mandanos el resumen por WhatsApp. Te respondemos con un presupuesto a medida, sin compromiso.</p>
+      </div>
+
+      <div class="sx-wrap sx-coti-layout">
+        <form id="sx-coti-form" class="sx-coti-form sx-glass reveal" novalidate>
+          <!-- 1. Tipo de lugar -->
+          <fieldset class="sx-coti-paso">
+            <legend class="sx-coti-legend"><span class="sx-coti-n">1</span> ¿Qué querés proteger?</legend>
+            <div class="sx-chips" id="sx-coti-lugares" data-sx-lugares>
+              <!-- chips generados desde config.cotizador.lugares -->
+            </div>
+          </fieldset>
+
+          <!-- 2. Cantidad de cámaras -->
+          <div class="sx-coti-paso">
+            <label for="sx-coti-camaras" class="sx-coti-legend"><span class="sx-coti-n">2</span> ¿Cuántas cámaras?</label>
+            <div class="sx-slider-wrap">
+              <output id="sx-coti-camaras-num" class="sx-slider-num" for="sx-coti-camaras" aria-hidden="true">4</output>
+              <input id="sx-coti-camaras" name="camaras" type="range" min="1" max="16" step="1" value="4" class="sx-slider" aria-valuetext="4 cámaras">
+              <div class="sx-slider-escala" aria-hidden="true"><span id="sx-coti-min">1</span><span id="sx-coti-max">16</span></div>
+            </div>
+            <p class="sx-coti-ayuda">¿No sabés cuántas? Elegí un número aproximado: en el relevamiento lo ajustamos.</p>
+          </div>
+
+          <!-- 3. Alarma -->
+          <fieldset class="sx-coti-paso">
+            <legend class="sx-coti-legend"><span class="sx-coti-n">3</span> ¿Sumamos alarma?</legend>
+            <div class="sx-chips sx-chips--2">
+              <label class="sx-chip"><input type="radio" name="alarma" value="Sí" checked><span><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#bell-ring"/></svg>Sí, con alarma</span></label>
+              <label class="sx-chip"><input type="radio" name="alarma" value="No"><span>Solo cámaras</span></label>
+            </div>
+          </fieldset>
+
+          <!-- 4. Celular -->
+          <fieldset class="sx-coti-paso">
+            <legend class="sx-coti-legend"><span class="sx-coti-n">4</span> ¿Querés verlo desde el celular?</legend>
+            <div class="sx-chips sx-chips--2">
+              <label class="sx-chip"><input type="radio" name="celular" value="Sí" checked><span><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#smartphone"/></svg>Sí, en la app</span></label>
+              <label class="sx-chip"><input type="radio" name="celular" value="No"><span>No hace falta</span></label>
+            </div>
+          </fieldset>
+
+          <!-- 5. Localidad (opcional) -->
+          <div class="sx-coti-paso">
+            <label for="sx-coti-localidad" class="sx-coti-legend"><span class="sx-coti-n">5</span> Localidad <span class="sx-opcional">(opcional)</span></label>
+            <div class="sx-select-wrap">
+              <select id="sx-coti-localidad" name="localidad" class="sx-input">
+                <option value="">Elegí tu localidad</option>
+                <!-- opciones desde config.zona.localidades + "Otra" -->
+              </select>
+              <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#chevron-down"/></svg>
+            </div>
+            <label for="sx-coti-otra" class="sr-only">Escribí tu localidad</label>
+            <input id="sx-coti-otra" name="otra" type="text" class="sx-input mt-3" placeholder="Escribí tu localidad" autocomplete="address-level2" maxlength="60" hidden>
+          </div>
+        </form>
+
+        <!-- Resumen en vivo -->
+        <aside class="sx-coti-resumen reveal" aria-labelledby="sx-coti-res-titulo">
+          <div class="sx-coti-res-card">
+            <p class="sx-coti-res-eyebrow"><span class="sx-dot-online" aria-hidden="true"></span> Resumen en vivo</p>
+            <h3 id="sx-coti-res-titulo" class="sx-coti-res-titulo">Tu kit Palser</h3>
+            <div class="sx-coti-camgrid" id="sx-coti-camgrid" aria-hidden="true"></div>
+            <dl class="sx-coti-res-lista" id="sx-coti-resumen" aria-live="polite">
+              <div><dt>Lugar</dt><dd data-r="lugar">Casa</dd></div>
+              <div><dt>Cámaras</dt><dd data-r="camaras">4</dd></div>
+              <div><dt>Alarma</dt><dd data-r="alarma">Sí</dd></div>
+              <div><dt>Ver desde el celular</dt><dd data-r="celular">Sí</dd></div>
+              <div><dt>Localidad</dt><dd data-r="localidad">A definir</dd></div>
+            </dl>
+            <p class="sx-coti-nota">Sin precios acá: cada lugar es distinto. Te pasamos un presupuesto claro antes de empezar.</p>
+            <a id="sx-coti-enviar" href="https://wa.me/5491165870522" class="btn btn-primary btn-lg sx-coti-btn" target="_blank" rel="noopener">
+              <svg class="ico h-5 w-5" aria-hidden="true"><use href="assets/icons.svg#whatsapp"/></svg>
+              Enviar mi kit por WhatsApp
+            </a>
+            <p id="sx-coti-respaldo" class="sx-coti-respaldo" hidden>
+              ¿No se abrió WhatsApp? <a id="sx-coti-respaldo-link" href="https://wa.me/5491165870522" target="_blank" rel="noopener">Tocá acá para enviar tu kit</a>
+            </p>
+          </div>
+        </aside>
+      </div>
+      <noscript><p class="sx-wrap sx-noscript">Para usar el cotizador activá JavaScript, o escribinos directo por WhatsApp al 11 6587-0522.</p></noscript>
+    </section>

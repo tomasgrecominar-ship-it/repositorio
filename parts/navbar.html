@@ -1,0 +1,59 @@
+  <!-- ===================== NAVBAR (agente 4) =====================
+       Fija, con efecto vidrio. Se ubica debajo de la barra de alerta usando --alerta-h.
+       El menú de celular (#menu-movil) va FUERA del <header> a propósito: el blur del
+       header haría que un hijo "fixed" no ocupe toda la pantalla. -->
+  <header id="navbar" class="navbar dx-nav fixed inset-x-0 z-50">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 lg:px-8" aria-label="Principal">
+      <a href="#top" class="dx-nav-logo flex items-center gap-3" aria-label="PALSER Servicios Integrales, ir al inicio">
+        <img src="public/logo-icono.png" alt="" width="44" height="44" class="h-11 w-11" decoding="async">
+        <span class="leading-none">
+          <span class="block font-display text-lg font-extrabold tracking-[0.35em] text-silver">PALSER</span>
+          <span class="mt-1 block font-display text-[10px] font-semibold tracking-[0.18em] text-muted">SERVICIOS INTEGRALES</span>
+        </span>
+      </a>
+
+      <ul class="hidden items-center gap-1 text-sm font-medium lg:flex">
+        <li><a class="dx-nav-link" href="#servicios">Servicios</a></li>
+        <li><a class="dx-nav-link" href="#trabajos">Trabajos</a></li>
+        <li><a class="dx-nav-link" href="#cotizador">Cotizador</a></li>
+        <li><a class="dx-nav-link" href="#nosotros">Nosotros</a></li>
+        <li><a class="dx-nav-link" href="#contacto">Contacto</a></li>
+      </ul>
+
+      <div class="flex items-center gap-2">
+        <a href="https://wa.me/5491165870522" data-wa data-wa-label="Navbar" class="btn btn-primary hidden !py-2.5 !text-sm sm:inline-flex">
+          <svg class="ico h-4 w-4" aria-hidden="true"><use href="assets/icons.svg#whatsapp"/></svg>
+          Cotizar ahora
+        </a>
+        <button id="menu-btn" type="button" class="dx-menu-btn lg:hidden" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil">
+          <svg class="ico dx-ico-menu" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg>
+          <svg class="ico dx-ico-cerrar" aria-hidden="true"><use href="assets/icons.svg#x"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Menú de celular a pantalla completa -->
+  <div id="menu-movil" class="dx-menu lg:hidden" hidden>
+    <div class="dx-menu-fondo" aria-hidden="true"></div>
+    <nav class="dx-menu-cuerpo" aria-label="Menú celular">
+      <p class="eyebrow"><span class="live-dot"></span> Menú</p>
+      <ul class="dx-menu-lista">
+        <li style="--i:0"><a href="#servicios"><span class="dx-menu-n" aria-hidden="true">01</span>Servicios</a></li>
+        <li style="--i:1"><a href="#trabajos"><span class="dx-menu-n" aria-hidden="true">02</span>Trabajos</a></li>
+        <li style="--i:2"><a href="#cotizador"><span class="dx-menu-n" aria-hidden="true">03</span>Cotizador</a></li>
+        <li style="--i:3"><a href="#nosotros"><span class="dx-menu-n" aria-hidden="true">04</span>Nosotros</a></li>
+        <li style="--i:4"><a href="#contacto"><span class="dx-menu-n" aria-hidden="true">05</span>Contacto</a></li>
+      </ul>
+      <div class="dx-menu-pie" style="--i:5">
+        <a href="https://wa.me/5491165870522" data-wa data-wa-label="Menú celular" class="btn btn-primary btn-lg w-full">
+          <svg class="ico h-5 w-5" aria-hidden="true"><use href="assets/icons.svg#whatsapp"/></svg>
+          Cotizar ahora
+        </a>
+        <div class="mt-5 flex items-center justify-between gap-3 text-sm text-muted">
+          <span class="inline-flex items-center gap-2"><svg class="ico h-4 w-4 text-red-light" aria-hidden="true"><use href="assets/icons.svg#map-pin"/></svg>Zona Norte · GBA</span>
+          <a href="https://www.instagram.com/palserseguridad" target="_blank" rel="noopener" class="social" aria-label="Instagram de Palser (se abre en otra pestaña)"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#instagram"/></svg></a>
+        </div>
+      </div>
+    </nav>
+  </div>

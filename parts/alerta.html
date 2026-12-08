@@ -1,0 +1,37 @@
+  <!-- ===================== BARRA DE ALERTA SUPERIOR (agente 3) =====================
+       Texto, botón y mensaje salen de PALSER_CONFIG.alerta (config.js).
+       Su altura se publica en la variable CSS --alerta-h (el navbar la usa para su "top").
+       Al cerrarla queda cerrada durante la sesión. -->
+  <div id="sx-alerta" class="sx-alerta" role="region" aria-label="Aviso destacado">
+    <div class="sx-alerta-in">
+      <span class="sx-alerta-dot" aria-hidden="true"></span>
+      <p class="sx-alerta-txt">
+        <!-- REEMPLAZAR: confirmar que el relevamiento es sin cargo (texto en config.alerta) -->
+        <span id="sx-alerta-texto">Relevamiento sin cargo en Zona Norte</span>
+        <a id="sx-alerta-cta" class="sx-alerta-cta" href="https://wa.me/5491165870522" data-wa="Hola Palser, quiero pedir un relevamiento sin cargo" data-wa-label="Barra de alerta"><span id="sx-alerta-cta-txt">Pedilo por WhatsApp</span> <span aria-hidden="true">&rarr;</span></a>
+      </p>
+      <button type="button" id="sx-alerta-cerrar" class="sx-alerta-x" aria-label="Cerrar aviso">
+        <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#x"/></svg>
+      </button>
+    </div>
+  </div>
+  <script>
+    /* Arranque inmediato de la alerta (antes de pintar, para que el navbar no salte).
+       El resto (cerrar, ocultar al bajar) está en assets/js/cotizador.js */
+    (function () {
+      'use strict';
+      var raiz = document.documentElement, el = document.getElementById('sx-alerta');
+      var A = (window.PALSER_CONFIG || {}).alerta || {};
+      var cerrada = false;
+      try { cerrada = sessionStorage.getItem('palser_alerta_cerrada') === '1'; } catch (e) {}
+      if (!el || A.mostrar === false || cerrada) {
+        if (el) el.parentNode.removeChild(el);
+        raiz.style.setProperty('--alerta-h', '0px');
+        return;
+      }
+      if (A.texto) document.getElementById('sx-alerta-texto').textContent = A.texto;
+      if (A.cta) document.getElementById('sx-alerta-cta-txt').textContent = A.cta;
+      if (A.mensaje) document.getElementById('sx-alerta-cta').setAttribute('data-wa', A.mensaje);
+      raiz.style.setProperty('--alerta-h', el.offsetHeight + 'px');
+    })();
+  </script>

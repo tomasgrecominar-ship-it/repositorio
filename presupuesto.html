@@ -7,6 +7,7 @@
 
   <!-- ===================== PRECIOS: editá acá =====================
        Montos en pesos argentinos (ARS), sin puntos ni comas.
+       abono: 0 = sin abono mensual.
        responsable y contacto: si quedan vacíos ('') no se muestran. -->
   <script>
     const PRESUPUESTO = {
@@ -24,6 +25,7 @@
   </script>
 
   <title>Presupuesto N° 001 · Palser Seguridad</title>
+  <!-- Página interna: que no aparezca en Google -->
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#0A0A0B">
   <link rel="icon" type="image/png" href="public/favicon.png">
@@ -31,31 +33,37 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/propuesta.css">
+  <script src="assets/js/propuesta.js" defer></script>
 </head>
 
-<body class="budget-page font-sans antialiased">
+<body class="pz-page font-sans antialiased">
 
   <!-- Barra de herramientas (no se imprime) -->
-  <div class="budget-toolbar no-print">
-    <a href="propuesta.html" class="btn btn-ghost !py-2 !text-sm">← Propuesta</a>
-    <button id="btn-pdf" class="btn btn-primary !py-2 !text-sm" type="button">
-      <svg class="ico h-5 w-5"><use href="assets/icons.svg#printer"/></svg> Descargar PDF
+  <div class="pz-toolbar no-print">
+    <a href="propuesta.html" class="btn btn-ghost"><svg class="ico" style="transform:rotate(180deg)"><use href="assets/icons.svg#arrow-right"/></svg> Propuesta</a>
+    <div class="pz-toggle" role="radiogroup" aria-label="Precio a destacar en los paquetes" id="pz-toggle">
+      <button type="button" role="radio" aria-checked="true" data-modo="unico">Pago único</button>
+      <button type="button" role="radio" aria-checked="false" data-modo="mensual" tabindex="-1">Mensual</button>
+    </div>
+    <button id="btn-pdf" class="btn btn-primary" type="button">
+      <svg class="ico"><use href="assets/icons.svg#printer"/></svg> Descargar PDF
     </button>
   </div>
 
   <!-- ===================== HOJA DEL PRESUPUESTO ===================== -->
-  <main class="sheet">
+  <main class="pz-sheet" id="pz-sheet" data-modo="unico">
     <!-- Encabezado -->
-    <header class="sheet-head">
+    <header class="pz-head">
       <div>
-        <p class="sheet-kicker">Presupuesto</p>
-        <h1 class="sheet-title">Sitio web y marketing digital</h1>
-        <p class="sheet-muted">Propuesta para Palser Seguridad · Servicios Integrales</p>
+        <p class="pz-kicker">Presupuesto</p>
+        <h1 class="pz-title">Sitio web y marketing digital</h1>
+        <p class="pz-muted">Propuesta para Palser Seguridad · Servicios Integrales</p>
       </div>
-      <img src="public/logo-icono.png" alt="" width="64" height="64" class="sheet-logo">
+      <img src="public/logo-icono.png" alt="Palser" width="64" height="64" class="pz-logo">
     </header>
 
-    <dl class="sheet-meta">
+    <dl class="pz-meta">
       <div><dt>Presupuesto N°</dt><dd data-campo="numero">001</dd></div>
       <div><dt>Fecha</dt><dd data-campo="fecha">—</dd></div>
       <div><dt>Validez</dt><dd data-campo="validez">15 días</dd></div>
@@ -64,70 +72,91 @@
       <div><dt>Contacto</dt><dd data-campo="contacto"></dd></div>
     </dl>
 
-    <!-- Paquetes -->
-    <h2 class="sheet-h2">Paquetes</h2>
-    <div class="plans">
-      <article class="plan">
-        <h3 class="plan-name">Básico</h3>
-        <p class="plan-desc">Landing de 1 página para empezar a recibir consultas.</p>
-        <p class="plan-price" data-precio="basico.desarrollo"></p>
-        <p class="plan-label">pago único de desarrollo</p>
-        <p class="plan-fee" data-abono="basico"></p>
-        <p class="plan-time">Entrega en <span data-plazo="basico"></span> días hábiles</p>
+    <!-- Paquetes: cada tarjeta muestra SIEMPRE los dos precios; el selector solo cambia cuál se destaca -->
+    <h2 class="pz-h2">Paquetes</h2>
+    <div class="pz-plans">
+      <article class="pz-plan" data-paquete="basico">
+        <span class="pz-plan-ico"><svg class="ico"><use href="assets/icons.svg#rocket"/></svg></span>
+        <h3 class="pz-plan-name">Básico</h3>
+        <p class="pz-plan-desc">Landing de 1 página para empezar a recibir consultas.</p>
+        <div class="pz-prices">
+          <p class="pz-price pz-price-dev"><span class="pz-price-val" data-precio="desarrollo"></span><span class="pz-price-lab">pago único de desarrollo</span></p>
+          <p class="pz-price pz-price-mes"><span class="pz-price-val" data-precio="abono"></span><span class="pz-price-lab" data-precio-lab="abono">abono mensual de marketing</span></p>
+        </div>
+        <ul>
+          <li><svg class="ico"><use href="assets/icons.svg#check"/></svg>WhatsApp + formulario</li>
+          <li><svg class="ico"><use href="assets/icons.svg#check"/></svg>SEO básico + Google Business</li>
+        </ul>
+        <p class="pz-plan-time"><svg class="ico"><use href="assets/icons.svg#clock"/></svg>Entrega en <span data-plazo></span> días hábiles</p>
       </article>
-      <article class="plan plan-featured">
-        <span class="plan-badge">Recomendado</span>
-        <h3 class="plan-name">Profesional</h3>
-        <p class="plan-desc">Landing completa + propuesta de marca + publicidad y contenido.</p>
-        <p class="plan-price" data-precio="profesional.desarrollo"></p>
-        <p class="plan-label">pago único de desarrollo</p>
-        <p class="plan-fee" data-abono="profesional"></p>
-        <p class="plan-time">Entrega en <span data-plazo="profesional"></span> días hábiles</p>
+
+      <article class="pz-plan pz-featured" data-paquete="profesional">
+        <span class="pz-badge"><svg class="ico"><use href="assets/icons.svg#sparkles"/></svg>Recomendado</span>
+        <span class="pz-plan-ico"><svg class="ico"><use href="assets/icons.svg#target"/></svg></span>
+        <h3 class="pz-plan-name">Profesional</h3>
+        <p class="pz-plan-desc">Landing completa + propuesta de marca + publicidad y contenido.</p>
+        <div class="pz-prices">
+          <p class="pz-price pz-price-dev"><span class="pz-price-val" data-precio="desarrollo"></span><span class="pz-price-lab">pago único de desarrollo</span></p>
+          <p class="pz-price pz-price-mes"><span class="pz-price-val" data-precio="abono"></span><span class="pz-price-lab" data-precio-lab="abono">abono mensual de marketing</span></p>
+        </div>
+        <ul>
+          <li><svg class="ico"><use href="assets/icons.svg#check"/></svg>Pixel de Meta + Analytics</li>
+          <li><svg class="ico"><use href="assets/icons.svg#check"/></svg>8 piezas/mes + Meta Ads</li>
+        </ul>
+        <p class="pz-plan-time"><svg class="ico"><use href="assets/icons.svg#clock"/></svg>Entrega en <span data-plazo></span> días hábiles</p>
       </article>
-      <article class="plan">
-        <h3 class="plan-name">Premium</h3>
-        <p class="plan-desc">Sitio completo con blog/novedades + Meta y Google Ads.</p>
-        <p class="plan-price" data-precio="premium.desarrollo"></p>
-        <p class="plan-label">pago único de desarrollo</p>
-        <p class="plan-fee" data-abono="premium"></p>
-        <p class="plan-time">Entrega en <span data-plazo="premium"></span> días hábiles</p>
+
+      <article class="pz-plan" data-paquete="premium">
+        <span class="pz-plan-ico"><svg class="ico"><use href="assets/icons.svg#trending-up"/></svg></span>
+        <h3 class="pz-plan-name">Premium</h3>
+        <p class="pz-plan-desc">Sitio completo con blog/novedades + Meta y Google Ads.</p>
+        <div class="pz-prices">
+          <p class="pz-price pz-price-dev"><span class="pz-price-val" data-precio="desarrollo"></span><span class="pz-price-lab">pago único de desarrollo</span></p>
+          <p class="pz-price pz-price-mes"><span class="pz-price-val" data-precio="abono"></span><span class="pz-price-lab" data-precio-lab="abono">abono mensual de marketing</span></p>
+        </div>
+        <ul>
+          <li><svg class="ico"><use href="assets/icons.svg#check"/></svg>12 piezas + 4 reels/mes</li>
+          <li><svg class="ico"><use href="assets/icons.svg#check"/></svg>Reunión mensual de resultados</li>
+        </ul>
+        <p class="pz-plan-time"><svg class="ico"><use href="assets/icons.svg#clock"/></svg>Entrega en <span data-plazo></span> días hábiles</p>
       </article>
     </div>
 
     <!-- Comparativa -->
-    <div class="compare-wrap">
-    <table class="compare">
-      <thead>
-        <tr><th scope="col">Incluye</th><th scope="col">Básico</th><th scope="col" class="col-featured">Profesional</th><th scope="col">Premium</th></tr>
-      </thead>
-      <tbody>
-        <tr><th scope="row">Sitio</th><td>Landing 1 página</td><td class="col-featured">Landing completa + propuesta de marca</td><td>Sitio completo + blog/novedades</td></tr>
-        <tr><th scope="row">WhatsApp + formulario</th><td>✓</td><td class="col-featured">✓</td><td>✓</td></tr>
-        <tr><th scope="row">SEO básico + Google Business</th><td>✓</td><td class="col-featured">✓</td><td>✓</td></tr>
-        <tr><th scope="row">Pixel de Meta + Analytics</th><td class="no">—</td><td class="col-featured">✓</td><td>✓</td></tr>
-        <tr><th scope="row">Diseño de piezas para redes</th><td class="no">—</td><td class="col-featured">8 piezas/mes</td><td>12 piezas + 4 reels/mes</td></tr>
-        <tr><th scope="row">Gestión de publicidad (Meta Ads)</th><td class="no">—</td><td class="col-featured">✓</td><td>✓ + Google Ads</td></tr>
-        <tr><th scope="row">Reporte mensual</th><td class="no">—</td><td class="col-featured">✓</td><td>✓ + reunión mensual</td></tr>
-        <tr class="row-total"><th scope="row">Abono mensual de marketing</th><td data-abono-corto="basico"></td><td class="col-featured" data-abono-corto="profesional"></td><td data-abono-corto="premium"></td></tr>
-      </tbody>
-    </table>
+    <div class="pz-compare-wrap" tabindex="0" aria-label="Tabla comparativa de paquetes (deslizable en celular)">
+      <table class="pz-compare">
+        <thead>
+          <tr><th scope="col">Incluye</th><th scope="col">Básico</th><th scope="col" class="pz-col-f">Profesional</th><th scope="col">Premium</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Sitio</th><td>Landing 1 página</td><td class="pz-col-f">Landing completa + propuesta de marca</td><td>Sitio completo + blog/novedades</td></tr>
+          <tr><th scope="row">WhatsApp + formulario</th><td>✓</td><td class="pz-col-f">✓</td><td>✓</td></tr>
+          <tr><th scope="row">SEO básico + Google Business</th><td>✓</td><td class="pz-col-f">✓</td><td>✓</td></tr>
+          <tr><th scope="row">Pixel de Meta + Analytics</th><td class="pz-no">—</td><td class="pz-col-f">✓</td><td>✓</td></tr>
+          <tr><th scope="row">Diseño de piezas para redes</th><td class="pz-no">—</td><td class="pz-col-f">8 piezas/mes</td><td>12 piezas + 4 reels/mes</td></tr>
+          <tr><th scope="row">Gestión de publicidad (Meta Ads)</th><td class="pz-no">—</td><td class="pz-col-f">✓</td><td>✓ + Google Ads</td></tr>
+          <tr><th scope="row">Reporte mensual</th><td class="pz-no">—</td><td class="pz-col-f">✓</td><td>✓ + reunión mensual</td></tr>
+          <tr class="pz-sum"><th scope="row">Desarrollo (pago único)</th><td data-tabla="basico.desarrollo"></td><td class="pz-col-f" data-tabla="profesional.desarrollo"></td><td data-tabla="premium.desarrollo"></td></tr>
+          <tr class="pz-sum"><th scope="row">Abono mensual de marketing</th><td data-tabla="basico.abono"></td><td class="pz-col-f" data-tabla="profesional.abono"></td><td data-tabla="premium.abono"></td></tr>
+        </tbody>
+      </table>
     </div>
-    <p class="sheet-note"><strong>Dominio y hosting:</strong> a cotizar según proveedor (dominio .com.ar en NIC Argentina o .com). El hosting en Vercel o Netlify es gratuito para este tipo de sitio.</p>
+    <p class="pz-note"><strong>Dominio y hosting:</strong> a cotizar según proveedor (dominio .com.ar en NIC Argentina o .com). El hosting en Vercel o Netlify es gratuito para este tipo de sitio.</p>
 
     <!-- Aclaración destacada -->
-    <div class="callout">
+    <div class="pz-callout">
       <strong>La inversión en publicidad (lo que se le paga a Meta/Google) es aparte y la define el cliente.</strong>
       Sugerido para empezar: <strong data-campo="inversion">ARS 150.000 a 300.000 por mes</strong>.
     </div>
 
     <!-- Condiciones -->
-    <h2 class="sheet-h2">Condiciones</h2>
-    <div class="terms">
+    <h2 class="pz-h2">Condiciones</h2>
+    <div class="pz-terms">
       <div>
         <h3>Forma de pago</h3>
         <p>50% al aprobar el presupuesto y 50% al publicar el sitio. El abono mensual se paga por adelantado.</p>
         <h3>Plazos</h3>
-        <p>Básico 5 días hábiles · Profesional 10 · Premium 15, contados desde que el cliente envía logo, fotos y textos.</p>
+        <p>Básico <span data-plazo-de="basico">5</span> días hábiles · Profesional <span data-plazo-de="profesional">10</span> · Premium <span data-plazo-de="premium">15</span>, contados desde que el cliente envía logo, fotos y textos.</p>
       </div>
       <div>
         <h3>Incluye</h3>
@@ -138,57 +167,15 @@
     </div>
 
     <!-- Aceptación -->
-    <div class="sign">
+    <div class="pz-sign">
       <div><span></span><p>Firma y aclaración del cliente</p></div>
       <div><span></span><p>Paquete elegido</p></div>
       <div><span></span><p>Fecha</p></div>
     </div>
 
-    <footer class="sheet-foot">
+    <footer class="pz-foot">
       Presupuesto N° <span data-campo="numero">001</span> · Valores en pesos argentinos (ARS) · Válido por <span data-campo="validez-corta">15 días</span>.
     </footer>
   </main>
-
-  <script>
-    (function () {
-      const P = PRESUPUESTO;
-      const ars = (n) => 'ARS ' + Math.round(n).toLocaleString('es-AR');
-      const get = (ruta) => ruta.split('.').reduce((o, k) => o[k], P.paquetes);
-      const fecha = (d) => d.toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit', year: 'numeric' });
-
-      // Datos de encabezado
-      const hoy = new Date();
-      const vence = new Date(hoy); vence.setDate(hoy.getDate() + P.validezDias);
-      const campos = {
-        numero: P.numero, fecha: fecha(hoy), responsable: P.responsable, contacto: P.contacto,
-        validez: `${P.validezDias} días (hasta el ${fecha(vence)})`,
-        'validez-corta': `${P.validezDias} días`, inversion: P.inversionSugerida,
-      };
-      document.querySelectorAll('[data-campo]').forEach((el) => {
-        const v = campos[el.dataset.campo];
-        if (v === undefined) return;
-        // si responsable o contacto están vacíos, se oculta ese dato
-        if (v === '') { el.parentElement.hidden = true; return; }
-        el.textContent = v;
-      });
-      document.title = `Presupuesto N° ${P.numero} · Palser Seguridad`;
-
-      // Precios, abonos y plazos
-      document.querySelectorAll('[data-precio]').forEach((el) => { el.textContent = ars(get(el.dataset.precio)); });
-      document.querySelectorAll('[data-plazo]').forEach((el) => { el.textContent = P.paquetes[el.dataset.plazo].plazo; });
-      document.querySelectorAll('[data-abono]').forEach((el) => {
-        const a = P.paquetes[el.dataset.abono].abono;
-        el.textContent = a > 0 ? `+ ${ars(a)} / mes de marketing` : 'Sin abono mensual';
-      });
-      document.querySelectorAll('[data-abono-corto]').forEach((el) => {
-        const a = P.paquetes[el.dataset.abonoCorto].abono;
-        el.textContent = a > 0 ? `${ars(a)} / mes` : 'Sin abono';
-      });
-
-      // Descargar PDF = imprimir y elegir "Guardar como PDF"
-      const btn = document.getElementById('btn-pdf');
-      if (btn) btn.addEventListener('click', () => window.print());
-    })();
-  </script>
 </body>
 </html>

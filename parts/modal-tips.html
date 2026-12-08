@@ -1,0 +1,22 @@
+  <!-- ===================== MODAL DE TIPS (agente 3) =====================
+       Lo abre cada tarjeta de #tips. Accesible: role=dialog, foco atrapado, Esc y clic afuera cierran.
+       Contenido cargado por JS desde la tarjeta elegida (assets/js/cotizador.js · bloque TIPS). -->
+  <div id="sx-modal-tips" class="sx-modal" role="dialog" aria-modal="true" aria-labelledby="sx-modal-titulo" aria-describedby="sx-modal-resumen" hidden>
+    <div class="sx-modal-fondo" data-sx-modal-cerrar></div>
+    <div class="sx-modal-panel" role="document">
+      <button type="button" class="sx-modal-x" data-sx-modal-cerrar aria-label="Cerrar tip">
+        <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#x"/></svg>
+      </button>
+      <p class="eyebrow"><svg class="ico h-4 w-4" aria-hidden="true"><use href="assets/icons.svg#lightbulb"/></svg> Tip de seguridad</p>
+      <h2 id="sx-modal-titulo" class="sx-modal-titulo" tabindex="-1">Tip</h2>
+      <p id="sx-modal-resumen" class="sx-modal-resumen"></p>
+      <ol class="sx-modal-puntos" id="sx-modal-puntos"></ol>
+      <div class="sx-modal-cta">
+        <p>¿Querés que revisemos tu casa o comercio?</p>
+        <a id="sx-modal-wa" href="https://wa.me/5491165870522" target="_blank" rel="noopener" class="btn btn-primary btn-lg">
+          <svg class="ico h-5 w-5" aria-hidden="true"><use href="assets/icons.svg#whatsapp"/></svg>
+          Consultar por WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>

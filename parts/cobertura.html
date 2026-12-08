@@ -1,0 +1,30 @@
+    <!-- ===================== ZONA DE COBERTURA (agente 3) =====================
+         Localidades desde PALSER_CONFIG.zona.localidades (REEMPLAZAR: confirmar las reales).
+         El mapa de Google NO carga de entrada: se muestra una "fachada" (mapa dibujado en SVG)
+         y recién al tocar "Ver mapa" se inserta el iframe (mejor rendimiento). -->
+    <section id="cobertura" class="section sx-cob" aria-labelledby="sx-cob-titulo">
+      <div class="sx-wrap sx-cob-layout">
+        <div class="sx-cob-texto reveal">
+          <p class="eyebrow"><svg class="ico h-4 w-4" aria-hidden="true"><use href="assets/icons.svg#map-pin"/></svg> Zona de cobertura</p>
+          <h2 id="sx-cob-titulo" class="sx-h2">Trabajamos en toda <span class="sx-txt-red" data-sx-zona-nombre>Zona Norte</span> del Gran Buenos Aires</h2>
+          <p class="sx-lead">Vamos a tu casa, comercio o empresa para hacer el relevamiento, la instalación y el service. Estas son las localidades donde más trabajamos:</p>
+          <ul class="sx-cob-lista" data-sx-localidades>
+            <li>Vicente López</li><li>San Isidro</li><li>San Fernando</li><li>Tigre</li><li>Escobar</li><li>Pilar</li><li>San Martín</li><li>Malvinas Argentinas</li><li>San Miguel</li>
+          </ul>
+          <p class="sx-cob-nota">¿No ves tu localidad? <a href="https://wa.me/5491165870522" data-wa="Hola Palser, ¿trabajan en mi localidad?" data-wa-label="Cobertura">Escribinos igual y lo vemos</a>.</p>
+        </div>
+
+        <div class="sx-cob-mapa reveal" data-sx-mapa-google>
+          <div class="sx-cob-fachada">
+            <div class="sx-cob-svg" data-sx-mapa="grande" aria-hidden="true"></div>
+            <div class="sx-cob-fachada-pie">
+              <span><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#map-pin"/></svg> Zona Norte · GBA</span>
+              <button type="button" class="btn btn-primary" data-sx-ver-mapa>
+                Ver mapa
+                <svg class="ico h-5 w-5" aria-hidden="true"><use href="assets/icons.svg#arrow-right"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>

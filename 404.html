@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acceso denegado — Página no encontrada | Palser Seguridad</title>
+  <meta name="description" content="Esta página no existe. Volvé al inicio de Palser Seguridad o escribinos por WhatsApp.">
+  <meta name="robots" content="noindex">
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Rutas absolutas: el 404 puede mostrarse en cualquier dirección del sitio -->
+  <link rel="icon" type="image/png" sizes="64x64" href="/public/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/public/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0A0A0B">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="/assets/css/detalles.css">
+
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/analytics.js" defer></script>
+
+  <style>
+    /* Estilos propios del 404 (estética de cámara de seguridad / alarma) */
+    .dx404 { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; isolation: isolate; display: grid; place-items: center; padding: 72px 20px; background: #05070D; }
+    /* luz de alarma que barre */
+    .dx404-alarma { position: absolute; inset: -20%; z-index: -3; background: radial-gradient(40% 35% at 50% 45%, rgba(227, 16, 27, .28), transparent 70%); animation: dx404-pulso 2.4s ease-in-out infinite; }
+    .dx404-barrido { position: absolute; left: 50%; top: 45%; width: 160vmax; height: 160vmax; z-index: -2; transform: translate(-50%, -50%); background: conic-gradient(from 0deg, rgba(227, 16, 27, .16), transparent 40deg, transparent 180deg, rgba(227, 16, 27, .10) 200deg, transparent 240deg); animation: dx404-gira 6s linear infinite; }
+    /* líneas de video + ruido */
+    .dx404-lineas { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: repeating-linear-gradient(180deg, rgba(255, 255, 255, .035) 0 1px, transparent 1px 3px); }
+    .dx404-ruido { position: absolute; inset: -50%; z-index: 0; pointer-events: none; opacity: .09; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); animation: dx-grano 1s steps(1) infinite; }
+    .dx404-scan { position: absolute; left: 0; right: 0; top: 0; height: 120px; z-index: 0; pointer-events: none; background: linear-gradient(180deg, transparent, rgba(255, 74, 82, .06) 85%, rgba(255, 74, 82, .25)); animation: scan 5s linear infinite; }
+    /* visor */
+    .dx404-visor { position: absolute; inset: 16px; z-index: 1; pointer-events: none; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; letter-spacing: .12em; color: #C7CBD1; text-transform: uppercase; }
+    @media (min-width: 640px) { .dx404-visor { inset: 28px; font-size: 13px; } }
+    .dx404-esq { position: absolute; width: 34px; height: 34px; border: 2px solid rgba(236, 237, 239, .7); }
+    .dx404-esq.a { top: 0; left: 0; border-right: 0; border-bottom: 0; }
+    .dx404-esq.b { top: 0; right: 0; border-left: 0; border-bottom: 0; }
+    .dx404-esq.c { bottom: 0; left: 0; border-right: 0; border-top: 0; }
+    .dx404-esq.d { bottom: 0; right: 0; border-left: 0; border-top: 0; }
+    .dx404-dato { position: absolute; display: flex; align-items: center; gap: 8px; }
+    .dx404-dato.a { top: 12px; left: 46px; } .dx404-dato.b { top: 12px; right: 46px; }
+    .dx404-dato.c { bottom: 12px; left: 46px; } .dx404-dato.d { bottom: 12px; right: 46px; }
+    .dx404-rec { color: #FF4A52; font-weight: 700; }
+    .dx404-rec i { width: 10px; height: 10px; border-radius: 50%; background: #E3101B; box-shadow: 0 0 10px #E3101B; animation: dx404-parpadeo 1s steps(1) infinite; }
+    .dx404-mira { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; transform: translate(-50%, -50%); opacity: .25; }
+    .dx404-mira::before, .dx404-mira::after { content: ""; position: absolute; background: #ECEDEF; }
+    .dx404-mira::before { left: 50%; top: 0; bottom: 0; width: 1px; } .dx404-mira::after { top: 50%; left: 0; right: 0; height: 1px; }
+    /* contenido */
+    .dx404-caja { position: relative; z-index: 2; max-width: 640px; text-align: center; }
+    .dx404-cod { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; letter-spacing: .3em; color: #FF4A52; }
+    .dx404-titulo { position: relative; margin-top: 18px; font-family: Montserrat, Inter, sans-serif; font-weight: 800; font-size: clamp(38px, 10vw, 76px); line-height: .98; letter-spacing: -.02em; color: #ECEDEF; text-transform: uppercase; }
+    .dx404-titulo span { display: block; }
+    /* glitch: dos copias desplazadas en rojo y cian */
+    .dx404-glitch { position: relative; }
+    .dx404-glitch::before, .dx404-glitch::after { content: attr(data-texto); position: absolute; inset: 0; pointer-events: none; }
+    .dx404-glitch::before { color: #FF4A52; transform: translate(-3px, 0); clip-path: inset(0 0 60% 0); mix-blend-mode: screen; animation: dx404-glitch-a 2.8s infinite steps(1); }
+    .dx404-glitch::after { color: #5CE1E6; transform: translate(3px, 0); clip-path: inset(55% 0 0 0); mix-blend-mode: screen; opacity: .7; animation: dx404-glitch-b 3.3s infinite steps(1); }
+    .dx404-sub { margin-top: 18px; font-family: Montserrat, Inter, sans-serif; font-weight: 700; font-size: clamp(18px, 4.6vw, 24px); color: #C7CBD1; }
+    .dx404-txt { margin: 14px auto 0; max-width: 460px; color: #9DA3AB; }
+    .dx404-wa .ico { color: #25D366; }
+    @keyframes dx404-pulso { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+    @keyframes dx404-gira { to { transform: translate(-50%, -50%) rotate(360deg); } }
+    @keyframes dx404-parpadeo { 50% { opacity: 0; } }
+    @keyframes dx404-glitch-a { 0%, 100% { transform: translate(-3px, 0); clip-path: inset(0 0 60% 0); } 8% { transform: translate(5px, -2px); clip-path: inset(10% 0 70% 0); } 12% { transform: translate(-6px, 1px); clip-path: inset(40% 0 30% 0); } 16% { transform: translate(-3px, 0); clip-path: inset(0 0 60% 0); } 60% { transform: translate(4px, 1px); clip-path: inset(70% 0 5% 0); } 63% { transform: translate(-3px, 0); clip-path: inset(0 0 60% 0); } }
+    @keyframes dx404-glitch-b { 0%, 100% { transform: translate(3px, 0); clip-path: inset(55% 0 0 0); } 20% { transform: translate(-5px, 2px); clip-path: inset(20% 0 50% 0); } 24% { transform: translate(3px, 0); clip-path: inset(55% 0 0 0); } 70% { transform: translate(6px, -1px); clip-path: inset(80% 0 2% 0); } 74% { transform: translate(3px, 0); clip-path: inset(55% 0 0 0); } }
+    @media (prefers-reduced-motion: reduce) { .dx404-glitch::before, .dx404-glitch::after { display: none; } }
+  </style>
+</head>
+
+<body class="bg-ink text-fg font-sans antialiased">
+  <main class="dx404" id="contenido">
+    <div class="dx404-alarma" aria-hidden="true"></div>
+    <div class="dx404-barrido" aria-hidden="true"></div>
+    <div class="dx404-lineas" aria-hidden="true"></div>
+    <div class="dx404-ruido" aria-hidden="true"></div>
+    <div class="dx404-scan" aria-hidden="true"></div>
+
+    <!-- Visor de cámara de seguridad (decorativo) -->
+    <div class="dx404-visor" aria-hidden="true">
+      <span class="dx404-esq a"></span><span class="dx404-esq b"></span><span class="dx404-esq c"></span><span class="dx404-esq d"></span>
+      <span class="dx404-dato a dx404-rec"><i></i>REC</span>
+      <span class="dx404-dato b">CAM 404</span>
+      <span class="dx404-dato c" id="dx404-hora">--/--/---- --:--:--</span>
+      <span class="dx404-dato d">Señal perdida</span>
+      <span class="dx404-mira"></span>
+    </div>
+
+    <div class="dx404-caja">
+      <a href="/" class="mx-auto inline-flex items-center gap-3" aria-label="PALSER Servicios Integrales, ir al inicio">
+        <img src="/public/logo-icono.png" alt="" width="44" height="44" class="h-11 w-11">
+        <span class="text-left leading-none">
+          <span class="block font-display text-lg font-extrabold tracking-[0.35em] text-silver">PALSER</span>
+          <span class="mt-1 block font-display text-[10px] font-semibold tracking-[0.18em] text-muted">SERVICIOS INTEGRALES</span>
+        </span>
+      </a>
+
+      <p class="dx404-cod mt-10">ERROR 404 · ZONA RESTRINGIDA</p>
+      <h1 class="dx404-titulo" aria-label="Acceso denegado">
+        <span class="dx404-glitch" data-texto="Acceso">Acceso</span>
+        <span class="dx404-glitch text-red-light" data-texto="denegado">denegado</span>
+      </h1>
+      <p class="dx404-sub">Esta zona no existe.</p>
+      <p class="dx404-txt">La página que buscás no está, cambió de dirección o nunca estuvo. Tranqui: el resto del sitio sigue vigilado y funcionando.</p>
+
+      <div class="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+        <a href="/" class="btn btn-primary btn-lg">
+          <svg class="ico h-5 w-5" aria-hidden="true"><use href="/assets/icons.svg#house"/></svg>
+          Volver al inicio
+        </a>
+        <a href="https://wa.me/5491165870522" data-wa="Hola Palser, llegué a una página que no existe en el sitio y quiero hacer una consulta" data-wa-label="Página 404" class="btn btn-ghost btn-lg dx404-wa">
+          <svg class="ico h-5 w-5" aria-hidden="true"><use href="/assets/icons.svg#whatsapp"/></svg>
+          Escribinos por WhatsApp
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    /* Reloj del visor (fecha y hora local, como en una grabación) */
+    (function () {
+      'use strict';
+      var el = document.getElementById('dx404-hora');
+      if (!el) return;
+      var dd = function (n) { return (n < 10 ? '0' : '') + n; };
+      var tic = function () {
+        var d = new Date();
+        el.textContent = dd(d.getDate()) + '/' + dd(d.getMonth() + 1) + '/' + d.getFullYear() + ' ' + dd(d.getHours()) + ':' + dd(d.getMinutes()) + ':' + dd(d.getSeconds());
+      };
+      tic();
+      setInterval(tic, 1000);
+    })();
+  </script>
+</body>
+</html>

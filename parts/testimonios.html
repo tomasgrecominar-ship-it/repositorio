@@ -1,0 +1,44 @@
+    <!-- ===================== TESTIMONIOS (agente 3) =====================
+         REEMPLAZAR con reseñas reales del cliente (con permiso), en PALSER_CONFIG.testimonios:
+         { texto: '...', nombre: 'Nombre', localidad: 'San Isidro', estrellas: 5 }
+         Mientras la lista esté vacía se ven 3 tarjetas MARCADOR con estrellas grises
+         (a propósito: no simulan ninguna calificación). NO inventar nombres ni reseñas. -->
+    <section id="testimonios" class="section sx-testi" aria-labelledby="sx-testi-titulo">
+      <svg width="0" height="0" class="sx-sprite" aria-hidden="true" focusable="false">
+        <symbol id="sx-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></symbol>
+        <symbol id="sx-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      </svg>
+      <div class="section-head reveal">
+        <p class="eyebrow">Lo que dicen nuestros clientes</p>
+        <h2 id="sx-testi-titulo" class="section-title">Opiniones de clientes</h2>
+        <p class="section-sub">Muy pronto vas a leer acá las experiencias de vecinos y comercios de Zona Norte que ya trabajaron con nosotros.</p>
+      </div>
+
+      <div class="sx-wrap sx-carrusel reveal" data-sx-carrusel>
+        <ul class="sx-car-pista" data-sx-pista tabindex="0" role="region" aria-roledescription="carrusel" aria-label="Opiniones de clientes. Usá las flechas del teclado para moverte.">
+          <!-- REEMPLAZAR con reseñas reales del cliente -->
+          <li class="sx-testi-card sx-testi-card--marcador">
+            <div class="sx-estrellas sx-estrellas--gris" role="img" aria-label="Sin calificación todavía"><svg><use href="#sx-star"/></svg><svg><use href="#sx-star"/></svg><svg><use href="#sx-star"/></svg><svg><use href="#sx-star"/></svg><svg><use href="#sx-star"/></svg></div>
+            <p class="sx-testi-texto">Acá va una reseña real de un cliente.</p>
+            <p class="sx-testi-autor"><span class="sx-testi-avatar" aria-hidden="true">?</span><span>Nombre del cliente<small>Localidad</small></span></p>
+          </li>
+          <li class="sx-testi-card sx-testi-card--marcador">
+            <div class="sx-estrellas sx-estrellas--gris" role="img" aria-label="Sin calificación todavía"><svg><use href="#sx-star"/></svg><svg><use href="#sx-star"/></svg><svg><use href="#sx-star"/></svg><svg><use href="#sx-star"/></svg><svg><use href="#sx-star"/></svg></div>
+            <p class="sx-testi-texto">Acá va una reseña real de un cliente.</p>
+            <p class="sx-testi-autor"><span class="sx-testi-avatar" aria-hidden="true">?</span><span>Nombre del cliente<small>Localidad</small></span></p>
+          </li>
+          <li class="sx-testi-card sx-testi-card--marcador">
+            <div class="sx-estrellas sx-estrellas--gris" role="img" aria-label="Sin calificación todavía"><svg><use href="#sx-star"/></svg><svg><use href="#sx-star"/></svg><svg><use href="#sx-star"/></svg><svg><use href="#sx-star"/></svg><svg><use href="#sx-star"/></svg></div>
+            <p class="sx-testi-texto">Acá va una reseña real de un cliente.</p>
+            <p class="sx-testi-autor"><span class="sx-testi-avatar" aria-hidden="true">?</span><span>Nombre del cliente<small>Localidad</small></span></p>
+          </li>
+        </ul>
+        <div class="sx-car-nav">
+          <button type="button" class="sx-car-btn sx-car-btn--prev" data-sx-prev aria-label="Opinión anterior"><svg aria-hidden="true"><use href="#sx-chev"/></svg></button>
+          <span class="sx-car-pos" data-sx-pos aria-hidden="true"></span>
+          <button type="button" class="sx-car-btn" data-sx-next aria-label="Opinión siguiente"><svg aria-hidden="true"><use href="#sx-chev"/></svg></button>
+        </div>
+      </div>
+
+      <p class="sx-testi-invita reveal">¿Ya trabajamos juntos? <a href="https://wa.me/5491165870522" data-wa="Hola Palser, quiero dejarles mi opinión sobre el trabajo que hicieron" data-wa-label="Testimonios">Contanos tu experiencia por WhatsApp</a></p>
+    </section>

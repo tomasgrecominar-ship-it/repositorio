@@ -1,0 +1,337 @@
+/* =====================================================================
+   Palser Seguridad — DETALLES (agente 4)
+   Navbar con vidrio, menú celular, footer, flotantes (progreso, cursor,
+   grano, WhatsApp), microinteracciones globales y separadores.
+   CSS plano. Prefijo dx-. Se carga después de styles.css.
+   html.dx-fx   = efectos activados por main.js (escritorio/celu potente, sin reduced-motion)
+   html.dx-lite = gama baja, reduced-motion o vista en iframe
+   ===================================================================== */
+
+/* ---------- Base ---------- */
+html { scroll-padding-top: calc(var(--alerta-h, 0px) + 84px); }
+/* Lenis maneja el scroll suave: el nativo se apaga para que no se peleen */
+html.lenis, html.lenis body { scroll-behavior: auto !important; }
+[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
+html.dx-menu-abierto, html.dx-menu-abierto body { overflow: hidden; }
+
+/* =====================================================================
+   NAVBAR
+   ===================================================================== */
+.dx-nav {
+  top: var(--alerta-h, 0px);
+  background: linear-gradient(180deg, rgba(10, 10, 11, .55), rgba(10, 10, 11, .25));
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid rgba(255, 255, 255, .05);
+  transition: top .3s ease, background-color .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+.dx-nav.is-scrolled,
+.dx-nav.menu-open {
+  background: rgba(10, 10, 11, .78);
+  border-bottom-color: rgba(255, 255, 255, .08);
+  box-shadow: 0 12px 30px -18px rgba(0, 0, 0, .9);
+}
+/* línea de brillo roja abajo cuando está sólida */
+.dx-nav::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 74, 82, .7) 50%, transparent);
+  opacity: 0; transition: opacity .4s ease; pointer-events: none;
+}
+.dx-nav.is-scrolled::after { opacity: 1; }
+
+.dx-nav-logo { border-radius: 10px; }
+.dx-nav-logo img { transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+.dx-nav-logo:hover img { transform: rotate(-8deg) scale(1.06); }
+
+.dx-nav-link {
+  position: relative; display: inline-flex; align-items: center; min-height: 44px;
+  padding: 0 14px; border-radius: 10px; color: #9DA3AB;
+  transition: color .2s ease, background-color .2s ease;
+}
+.dx-nav-link:hover { color: #ECEDEF; background: rgba(255, 255, 255, .04); }
+.dx-nav-link::after {
+  content: ""; position: absolute; left: 50%; bottom: 6px; width: 18px; height: 2px; border-radius: 2px;
+  background: #E3101B; box-shadow: 0 0 10px rgba(227, 16, 27, .8);
+  transform: translateX(-50%) scaleX(0); transition: transform .3s cubic-bezier(.2, .8, .2, 1);
+}
+.dx-nav-link:hover::after { transform: translateX(-50%) scaleX(.6); }
+.dx-nav-link.is-active { color: #ECEDEF; }
+.dx-nav-link.is-active::after { transform: translateX(-50%) scaleX(1); }
+
+.dx-menu-btn {
+  position: relative; display: grid; place-items: center; width: 44px; height: 44px;
+  border-radius: 12px; border: 1px solid #2A2A31; background: rgba(255, 255, 255, .04); color: #ECEDEF;
+  transition: border-color .2s ease, background-color .2s ease, transform .15s ease;
+}
+.dx-menu-btn:hover { border-color: rgba(199, 203, 209, .5); }
+.dx-menu-btn:active { transform: scale(.94); }
+.dx-menu-btn .ico { position: absolute; transition: transform .3s ease, opacity .3s ease; }
+.dx-menu-btn .dx-ico-cerrar { opacity: 0; transform: rotate(-90deg) scale(.6); }
+.dx-menu-btn[aria-expanded="true"] .dx-ico-menu { opacity: 0; transform: rotate(90deg) scale(.6); }
+.dx-menu-btn[aria-expanded="true"] .dx-ico-cerrar { opacity: 1; transform: none; }
+
+@media (min-width: 1024px) { .dx-menu-btn, .dx-menu { display: none !important; } }
+
+/* ---------- Menú de celular a pantalla completa ---------- */
+.dx-menu {
+  position: fixed; inset: 0; z-index: 45; /* debajo del header (z-50) para que se vea el botón cerrar */
+  display: flex; flex-direction: column;
+  padding-top: calc(var(--alerta-h, 0px) + 68px);
+  overflow-y: auto; overscroll-behavior: contain;
+}
+.dx-menu[hidden] { display: none !important; }
+.dx-menu-fondo {
+  position: absolute; inset: 0; z-index: -1;
+  background:
+    radial-gradient(80% 50% at 100% 0%, rgba(227, 16, 27, .22), transparent 70%),
+    radial-gradient(60% 40% at 0% 100%, rgba(199, 203, 209, .08), transparent 70%),
+    rgba(10, 10, 11, .97);
+  animation: dx-fundido .3s ease both;
+}
+.dx-menu-cuerpo { display: flex; flex: 1; flex-direction: column; padding: 28px 24px calc(28px + env(safe-area-inset-bottom)); }
+.dx-menu-lista { margin-top: 18px; }
+.dx-menu-lista li { border-bottom: 1px solid rgba(255, 255, 255, .06); animation: dx-sube .5s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 55ms + 60ms); }
+.dx-menu-lista a {
+  display: flex; align-items: baseline; gap: 14px; padding: 16px 4px; min-height: 56px;
+  font-family: Montserrat, Inter, sans-serif; font-weight: 800; font-size: clamp(28px, 8.5vw, 40px); letter-spacing: -.02em; line-height: 1.1;
+  color: #ECEDEF; transition: color .2s ease, transform .3s cubic-bezier(.2, .8, .2, 1);
+}
+.dx-menu-lista a:hover, .dx-menu-lista a:focus-visible { color: #FF4A52; transform: translateX(6px); }
+.dx-menu-lista a.is-active { color: #FF4A52; }
+.dx-menu-n { font-size: 12px; font-weight: 700; letter-spacing: .2em; color: #9DA3AB; }
+.dx-menu-pie { margin-top: auto; padding-top: 28px; animation: dx-sube .5s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 55ms + 60ms); }
+
+/* =====================================================================
+   FOOTER
+   ===================================================================== */
+.dx-footer {
+  position: relative; overflow: hidden;
+  background:
+    radial-gradient(50% 80% at 85% 0%, rgba(227, 16, 27, .10), transparent 70%),
+    linear-gradient(180deg, #0D0D0F, #070708);
+}
+.dx-footer-linea { height: 1px; background: linear-gradient(90deg, transparent, rgba(255, 74, 82, .6), rgba(199, 203, 209, .4), transparent); }
+.dx-footer-link {
+  display: inline-flex; align-items: center; min-height: 36px; color: #9DA3AB;
+  transition: color .2s ease, transform .25s ease;
+}
+.dx-footer-link:hover { color: #ECEDEF; transform: translateX(4px); }
+.dx-footer-dato { display: flex; align-items: center; gap: 12px; min-height: 40px; color: #C7CBD1; transition: color .2s ease; }
+a.dx-footer-dato:hover { color: #fff; }
+.dx-footer-dato .ico { width: 18px; height: 18px; color: #FF4A52; }
+.dx-arriba {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px;
+  border: 1px solid #2A2A31; border-radius: 999px; color: #C7CBD1;
+  transition: color .2s ease, border-color .2s ease, transform .2s ease;
+}
+.dx-arriba:hover { color: #fff; border-color: #E3101B; transform: translateY(-2px); }
+
+/* =====================================================================
+   FLOTANTES
+   ===================================================================== */
+/* ---------- Progreso de lectura ---------- */
+.dx-progreso { position: fixed; left: 0; right: 0; top: 0; z-index: 60; height: 3px; pointer-events: none; }
+.dx-progreso-barra {
+  display: block; height: 100%; transform: scaleX(0); transform-origin: 0 50%;
+  background: linear-gradient(90deg, #B00C15, #E3101B 60%, #FF4A52);
+  box-shadow: 0 0 10px rgba(255, 74, 82, .8), 0 0 2px rgba(255, 255, 255, .6);
+  will-change: transform;
+}
+
+/* ---------- Grano cinematográfico (solo con html.dx-fx) ---------- */
+.dx-grano { display: none; }
+.dx-fx .dx-grano {
+  display: block; position: fixed; inset: -50%; z-index: 9990; pointer-events: none; opacity: .06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .dx-fx .dx-grano { animation: dx-grano 1s steps(1) infinite; }
+}
+
+/* ---------- Cursor personalizado ---------- */
+.dx-cursor { display: none; }
+.dx-cursor-on .dx-cursor { display: block; }
+.dx-cursor-on, .dx-cursor-on body, .dx-cursor-on a, .dx-cursor-on button, .dx-cursor-on summary, .dx-cursor-on label, .dx-cursor-on [role="button"] { cursor: none; }
+/* en campos de texto vuelve el cursor nativo */
+.dx-cursor-on input, .dx-cursor-on textarea, .dx-cursor-on select, .dx-cursor-on [contenteditable] { cursor: auto; }
+.dx-cursor-on input[type="text"], .dx-cursor-on input[type="tel"], .dx-cursor-on input[type="email"], .dx-cursor-on input[type="search"], .dx-cursor-on input[type="number"], .dx-cursor-on textarea { cursor: text; }
+.dx-cursor-punto, .dx-cursor-anillo {
+  position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none; border-radius: 50%;
+  opacity: 0; transition: opacity .25s ease;
+}
+.dx-cursor.is-on .dx-cursor-punto, .dx-cursor.is-on .dx-cursor-anillo { opacity: 1; }
+.dx-cursor.is-texto .dx-cursor-punto, .dx-cursor.is-texto .dx-cursor-anillo { opacity: 0; }
+.dx-cursor-punto { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: #FF4A52; box-shadow: 0 0 8px rgba(255, 74, 82, .9); }
+.dx-cursor-anillo { width: 36px; height: 36px; margin: -18px 0 0 -18px; }
+.dx-cursor-anillo::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  border: 1.5px solid rgba(236, 237, 239, .55);
+  transition: transform .3s cubic-bezier(.2, .8, .2, 1), border-color .3s ease, background-color .3s ease;
+}
+.dx-cursor.is-hover .dx-cursor-anillo::before { transform: scale(1.7); border-color: rgba(255, 74, 82, .85); background: rgba(227, 16, 27, .10); }
+.dx-cursor.is-click .dx-cursor-anillo::before { transform: scale(.8); }
+.dx-cursor.is-hover.is-click .dx-cursor-anillo::before { transform: scale(1.4); }
+
+/* ---------- WhatsApp flotante ---------- */
+.dx-wa {
+  position: fixed; z-index: 40; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; align-items: flex-end; gap: 10px; pointer-events: none;
+}
+.dx-wa > * { pointer-events: auto; }
+.dx-wa { transition: opacity .3s ease, transform .3s ease, visibility .3s; }
+.dx-menu-abierto .dx-wa { opacity: 0; visibility: hidden; }
+/* en celular, arriba de todo el hero ya tiene su botón de WhatsApp: el flotante aparece al bajar */
+@media (max-width: 639.98px) {
+  .dx-wa.dx-wa--espera { opacity: 0; visibility: hidden; transform: translateY(16px); }
+  .dx-footer { padding-bottom: 84px; } /* que el botón flotante no tape el pie */
+}
+.dx-wa-btn {
+  position: relative; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%;
+  background: #25D366; color: #fff;
+  box-shadow: 0 10px 30px -6px rgba(37, 211, 102, .6), inset 0 1px 0 rgba(255, 255, 255, .35);
+  transition: transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s ease;
+}
+.dx-wa-btn .ico { width: 30px; height: 30px; transition: transform .3s ease; }
+.dx-wa-btn::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #25D366;
+  animation: ripple 2.2s ease-out infinite; pointer-events: none;
+}
+.dx-wa-btn:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 16px 36px -8px rgba(37, 211, 102, .75); }
+.dx-wa-btn:hover .ico { transform: rotate(-10deg); }
+.dx-wa-btn:active { transform: scale(.95); }
+.dx-wa-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 50%; }
+@media (min-width: 640px) {
+  .dx-wa { right: 24px; bottom: 24px; }
+  .dx-wa-btn { width: 64px; height: 64px; }
+}
+
+.dx-wa-globo {
+  position: relative; display: flex; align-items: center; gap: 2px; max-width: min(250px, calc(100vw - 32px));
+  padding: 4px 4px 4px 16px; border-radius: 16px 16px 4px 16px;
+  background: #ECEDEF; color: #0A0A0B;
+  box-shadow: 0 16px 40px -12px rgba(0, 0, 0, .7);
+  opacity: 0; transform: translateY(10px) scale(.92); transform-origin: 100% 100%;
+  transition: opacity .3s ease, transform .35s cubic-bezier(.2, .9, .3, 1.3);
+}
+.dx-wa-globo.is-on { opacity: 1; transform: none; }
+.dx-wa-globo-txt { padding: 8px 0; font-size: 14px; font-weight: 600; line-height: 1.25; color: #0A0A0B; }
+.dx-wa-globo-txt:hover { text-decoration: underline; }
+.dx-wa-globo-x {
+  display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 10px; color: #3c3f45;
+  transition: background-color .2s ease;
+}
+.dx-wa-globo-x:hover { background: rgba(0, 0, 0, .08); }
+.dx-wa-globo-x .ico { width: 18px; height: 18px; }
+.dx-wa-globo :focus-visible { outline-color: #B00C15; }
+
+/* =====================================================================
+   MICROINTERACCIONES GLOBALES (sin layout shift: solo transform/opacity/sombras)
+   ===================================================================== */
+/* Glassmorphism sutil en tarjetas (si el agente no les puso otro fondo) */
+.card:not([class*="bg-"]) {
+  background-color: rgba(20, 20, 23, .72);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, 0) 45%);
+}
+.card { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05); }
+@media (hover: hover) and (pointer: fine) {
+  .dx-fx .card { -webkit-backdrop-filter: blur(10px) saturate(130%); backdrop-filter: blur(10px) saturate(130%); }
+}
+.card .card-icon { transition: transform .4s cubic-bezier(.2, .8, .2, 1), box-shadow .4s ease, background-color .3s ease; }
+.card:hover .card-icon { transform: translateY(-2px) rotate(-6deg) scale(1.06); box-shadow: 0 10px 24px -10px rgba(227, 16, 27, .7); background-color: rgba(227, 16, 27, .16); }
+.card:active { transform: translateY(-1px) scale(.995); }
+
+/* Botones */
+.btn { -webkit-user-select: none; user-select: none; }
+.btn .ico { transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+.btn:hover .ico { transform: scale(1.1); }
+.btn:active { transform: translateY(0) scale(.97); }
+.btn-ghost:hover { transform: translateY(-1px); }
+
+/* Borde con brillo que gira en .btn-primary (gradiente cónico) */
+@property --dx-ang { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+.btn-primary:not(.absolute):not(.fixed):not(.sticky) { position: relative; }
+.btn-primary { isolation: isolate; }
+.btn-primary::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none;
+  background: conic-gradient(from var(--dx-ang), transparent 0deg, transparent 220deg, rgba(255, 255, 255, .95) 290deg, rgba(255, 190, 190, .6) 320deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: dx-giro 3.6s linear infinite;
+}
+.btn-primary::after { /* destello que cruza al pasar el mouse */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .22) 50%, transparent 70%) -150% 0 / 200% 100% no-repeat;
+  transition: background-position .7s ease;
+}
+.btn-primary:hover::after { background-position: 150% 0; }
+.dx-lite .btn-primary::before { animation: none; --dx-ang: 300deg; }
+
+/* Íconos sociales y links de contacto */
+.social { transition: transform .25s cubic-bezier(.2, .8, .2, 1), border-color .2s ease, color .2s ease, background-color .2s ease; }
+.social:hover { transform: translateY(-3px); background: rgba(227, 16, 27, .08); }
+.social:active { transform: scale(.94); }
+.contact-line .ico { transition: transform .3s ease; }
+.contact-line:hover .ico { transform: scale(1.15) rotate(-6deg); }
+.faq-item summary { transition: color .2s ease; }
+.faq-item summary:hover { color: #fff; }
+
+/* Palabras de títulos animadas por GSAP */
+.dx-palabra { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.dx-palabra > span { display: inline-block; will-change: transform; }
+
+/* =====================================================================
+   SEPARADORES ENTRE SECCIONES
+   Uso: <div class="dx-sep dx-sep--onda" aria-hidden="true"></div>
+        <div class="dx-sep dx-sep--diagonal" aria-hidden="true"></div>
+   Son decorativos, transparentes: funcionan sobre cualquier fondo oscuro.
+   ===================================================================== */
+.dx-sep { position: relative; height: clamp(44px, 7vw, 96px); overflow: hidden; pointer-events: none; }
+.dx-sep::before, .dx-sep::after { content: ""; position: absolute; inset: 0; }
+
+/* Diagonal: franja inclinada con un filo de luz rojo */
+.dx-sep--diagonal::before {
+  background: linear-gradient(to top right, transparent calc(50% - 1px), rgba(255, 74, 82, .65) 50%, transparent calc(50% + 1px));
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent);
+  filter: drop-shadow(0 0 6px rgba(227, 16, 27, .7));
+}
+.dx-sep--diagonal::after {
+  background: linear-gradient(to top right, transparent 50%, rgba(255, 255, 255, .025) 50%);
+}
+
+/* Onda: línea ondulada roja + eco plateado que se desplaza lento */
+.dx-sep--onda::before, .dx-sep--onda::after {
+  background-repeat: repeat-x; background-position: 0 50%; background-size: 600px 100%;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+}
+.dx-sep--onda::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 60' preserveAspectRatio='none'%3E%3Cpath d='M0 30 C 100 5, 200 5, 300 30 S 500 55, 600 30' fill='none' stroke='%23FF4A52' stroke-opacity='.7' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+.dx-sep--onda::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 60' preserveAspectRatio='none'%3E%3Cpath d='M0 30 C 100 55, 200 55, 300 30 S 500 5, 600 30' fill='none' stroke='%23C7CBD1' stroke-opacity='.25' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+.dx-fx .dx-sep--onda::before { animation: dx-onda 14s linear infinite; }
+.dx-fx .dx-sep--onda::after { animation: dx-onda 22s linear infinite reverse; }
+
+/* =====================================================================
+   ANIMACIONES
+   ===================================================================== */
+@keyframes dx-giro { to { --dx-ang: 360deg; } }
+@keyframes dx-fundido { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dx-sube { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes dx-onda { to { background-position: 600px 50%; } }
+@keyframes dx-grano {
+  0% { transform: translate(0, 0); } 10% { transform: translate(-5%, -8%); } 20% { transform: translate(-12%, 4%); }
+  30% { transform: translate(6%, -14%); } 40% { transform: translate(-4%, 18%); } 50% { transform: translate(-12%, 8%); }
+  60% { transform: translate(14%, 0); } 70% { transform: translate(0, 12%); } 80% { transform: translate(2%, 20%); }
+  90% { transform: translate(-8%, 6%); } 100% { transform: translate(0, 0); }
+}
+
+/* Menos movimiento: sin animaciones decorativas */
+@media (prefers-reduced-motion: reduce) {
+  .dx-grano, .dx-cursor { display: none !important; }
+  .dx-menu-lista li, .dx-menu-pie, .dx-menu-fondo { animation: none; }
+  .dx-wa-btn::before { animation: none; }
+}
