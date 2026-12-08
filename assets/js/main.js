@@ -25,8 +25,8 @@
   const reducido = mm('(prefers-reduced-motion: reduce)');
   const conexion = navigator.connection || {};
   const gamaBaja = !!(
-    (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ||
-    (navigator.deviceMemory && navigator.deviceMemory <= 4) ||
+    (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) ||
+    (navigator.deviceMemory && navigator.deviceMemory <= 2) ||
     conexion.saveData
   );
   const enIframe = window.self !== window.top; // vista previa dentro de propuesta.html
@@ -334,6 +334,7 @@
     if (window.Lenis && !window.PALSER_LENIS) {
       const lenis = new window.Lenis({ lerp: 0.1, wheelMultiplier: 1, smoothWheel: true, anchors: false });
       window.PALSER_LENIS = lenis;
+      window.lenis = lenis; // alias que usan galeria.js y cotizador.js (modales)
       lenis.on('scroll', ST.update);
       gsap.ticker.add((t) => lenis.raf(t * 1000));
       gsap.ticker.lagSmoothing(0);

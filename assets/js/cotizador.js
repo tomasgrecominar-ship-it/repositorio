@@ -18,7 +18,7 @@
 
   const reducido = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const conexion = navigator.connection || {};
-  const gamaBaja = reducido || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || !!conexion.saveData;
+  const gamaBaja = reducido || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) || (navigator.deviceMemory && navigator.deviceMemory <= 2) || !!conexion.saveData;
   const punteroFino = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (gamaBaja) raiz.classList.add('sx-lite');
 

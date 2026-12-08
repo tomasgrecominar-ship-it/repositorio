@@ -195,6 +195,7 @@ window.PALSER_CONFIG = {
     url: 'https://www.instagram.com/palserseguridad',
     video: '',  // ej.: 'public/videos/reel.mp4'
     poster: '', // si no hay video se usa una foto
+    foto: 'f20', // id de "fotos" que se muestra si no hay video ni poster
   },
 
   /* ---------- Garantía ---------- */

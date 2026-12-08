@@ -8,7 +8,7 @@
   const C = window.PALSER_CONFIG || {};
   const html = document.documentElement;
   const reducido = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const gamaBaja = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ||
+  const gamaBaja = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) || (navigator.deviceMemory && navigator.deviceMemory <= 2) ||
     (navigator.connection && navigator.connection.saveData);
 
   /* ===================================================================

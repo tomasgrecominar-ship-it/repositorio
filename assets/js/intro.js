@@ -39,7 +39,7 @@
   function gamaBaja() {
     var n = navigator, con = n.connection || {};
     return reducido || !!con.saveData || /(^|-)2g$/.test(con.effectiveType || '') ||
-      (n.hardwareConcurrency && n.hardwareConcurrency <= 4) ||
+      (n.hardwareConcurrency && n.hardwareConcurrency <= 2) ||
       (n.deviceMemory && n.deviceMemory <= 2);
   }
   function enIdle(fn, ms) {
