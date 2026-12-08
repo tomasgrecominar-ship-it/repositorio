@@ -1,0 +1,52 @@
+    <!-- ===================== CONTACTO ===================== -->
+    <section id="contacto" class="section">
+      <div class="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-[.9fr_1.1fr] lg:px-8">
+        <div class="reveal">
+          <p class="eyebrow">Contacto</p>
+          <h2 class="section-title !text-left">Pedí tu cotización</h2>
+          <p class="mt-4 text-muted">Completá el formulario y se abre WhatsApp con tu consulta lista para enviar. Respondemos lo antes posible.</p>
+          <ul class="mt-8 space-y-4">
+            <li><a class="contact-line" href="https://wa.me/5491165870522" data-wa data-wa-label="Contacto: WhatsApp"><svg class="ico"><use href="assets/icons.svg#whatsapp"/></svg>11 6587-0522</a></li>
+            <li><a class="contact-line" href="mailto:palserseguridad@gmail.com"><svg class="ico"><use href="assets/icons.svg#mail"/></svg>palserseguridad@gmail.com</a></li>
+            <li><a class="contact-line" href="https://www.instagram.com/palserseguridad" target="_blank" rel="noopener"><svg class="ico"><use href="assets/icons.svg#instagram"/></svg>@palserseguridad</a></li>
+            <li><span class="contact-line"><svg class="ico"><use href="assets/icons.svg#map-pin"/></svg>Zona Norte · Gran Buenos Aires</span></li>
+          </ul>
+          <!-- Si el cliente tiene local a la calle, pegar acá el mapa de Google
+               (Google Maps > Compartir > Insertar un mapa) y quitar los comentarios:
+          <iframe class="mt-8 h-64 w-full rounded-2xl border border-line" src="PEGAR_URL_DEL_MAPA" loading="lazy" title="Ubicación de Palser"></iframe>
+          -->
+        </div>
+
+        <form id="form-contacto" class="form-card reveal" novalidate>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <label class="field"><span>Nombre</span><input name="nombre" type="text" autocomplete="name" required placeholder="Tu nombre"></label>
+            <label class="field"><span>Teléfono</span><input name="telefono" type="tel" autocomplete="tel" inputmode="tel" required placeholder="11 1234-5678"></label>
+            <label class="field"><span>Zona / localidad</span>
+              <!-- REEMPLAZAR: ajustar localidades -->
+              <select name="zona" required>
+                <option value="">Elegí tu zona</option>
+                <option>Vicente López</option><option>San Isidro</option><option>San Fernando</option>
+                <option>Tigre</option><option>Escobar</option><option>Pilar</option>
+                <option>San Martín</option><option>Malvinas Argentinas</option><option>San Miguel</option>
+                <option>Otra</option>
+              </select>
+            </label>
+            <label class="field"><span>Servicio</span>
+              <select name="servicio" required>
+                <option value="">¿Qué necesitás?</option>
+                <option>Cámaras de seguridad</option><option>Alarmas</option><option>Control de acceso</option>
+                <option>Aire acondicionado</option><option>Refrigeración comercial</option><option>Electricidad</option>
+                <option>Otro / varios</option>
+              </select>
+            </label>
+          </div>
+          <label class="field mt-4"><span>Mensaje</span><textarea name="mensaje" rows="4" placeholder="Contanos brevemente qué necesitás (opcional)"></textarea></label>
+          <p id="form-error" class="mt-3 hidden text-sm text-red-light" role="alert">Completá nombre, teléfono, zona y servicio.</p>
+          <button type="submit" class="btn btn-primary btn-lg mt-6 w-full">
+            <svg class="ico h-5 w-5"><use href="assets/icons.svg#whatsapp"/></svg> Enviar por WhatsApp
+          </button>
+          <!-- Respaldo: si el navegador bloquea la ventana nueva, aparece este botón con el mensaje listo -->
+          <a id="form-wa" href="#" target="_blank" rel="noopener" class="btn btn-ghost mt-3 hidden w-full">Abrir WhatsApp con tu consulta</a>
+        </form>
+      </div>
+    </section>

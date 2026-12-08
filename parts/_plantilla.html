@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Marca JS + decide si corre la intro (solo 1ª vez por sesión y sin reduced-motion). No tocar. -->
+  <script>
+    (function(d){d.classList.add('js');try{if(!sessionStorage.getItem('palser_intro_vista')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('intro-on');}}catch(e){}})(document.documentElement);
+  </script>
+
+  <!-- @parte:head-seo -->
+  <!-- @parte:head-pwa -->
+
+  <!-- Tipografías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/intro.css">
+  <link rel="stylesheet" href="assets/css/galeria.css">
+  <link rel="stylesheet" href="assets/css/secciones.css">
+  <link rel="stylesheet" href="assets/css/detalles.css">
+
+  <!-- Datos y scripts principales (defer = no frenan la carga) -->
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/intro.js" defer></script>
+  <script src="assets/js/analytics.js" defer></script>
+</head>
+
+<body class="bg-ink text-fg font-sans antialiased">
+  <a href="#contenido" class="skip-link">Saltar al contenido</a>
+  <!-- @parte:intro -->
+  <!-- @parte:alerta -->
+  <!-- @parte:navbar -->
+
+  <main id="contenido">
+    <!-- @parte:hero -->
+    <!-- @parte:base-confianza -->
+    <!-- @parte:servicios -->
+    <!-- @parte:carrusel -->
+    <!-- @parte:base-como-trabajamos -->
+    <!-- @parte:monitoreo -->
+    <!-- @parte:galeria -->
+    <!-- @parte:antes-despues -->
+    <!-- @parte:cotizador -->
+    <!-- @parte:comparativa -->
+    <!-- @parte:base-nosotros -->
+    <!-- @parte:base-para-quien -->
+    <!-- @parte:reel -->
+    <!-- @parte:testimonios -->
+    <!-- @parte:tips -->
+    <!-- @parte:marcas -->
+    <!-- @parte:cobertura -->
+    <!-- @parte:garantia -->
+    <!-- @parte:instagram -->
+    <!-- @parte:base-faq -->
+    <!-- @parte:cta-final -->
+    <!-- @parte:base-contacto -->
+  </main>
+
+  <!-- @parte:footer -->
+  <!-- @parte:flotantes -->
+  <!-- @parte:lightbox -->
+  <!-- @parte:modal-tips -->
+
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/galeria.js" defer></script>
+  <script src="assets/js/cotizador.js" defer></script>
+  <!-- @parte:scripts-extra -->
+</body>
+</html>

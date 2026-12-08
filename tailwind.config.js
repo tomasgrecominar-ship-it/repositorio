@@ -2,7 +2,7 @@
  *  Después de cambiar clases en los HTML, regenerar el CSS con:  npm run build:css
  */
 module.exports = {
-  content: ['./*.html', './assets/js/**/*.js'],
+  content: ['./*.html', './parts/*.html', './assets/js/**/*.js'],
   theme: {
     extend: {
       colors: {
