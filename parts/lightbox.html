@@ -1,0 +1,24 @@
+  <!-- ===================== LIGHTBOX DE LA GALERÍA (lo maneja assets/js/galeria.js) ===================== -->
+  <div id="gx-lightbox" class="gx-lb" role="dialog" aria-modal="true" aria-labelledby="gx-lb-titulo" aria-describedby="gx-lb-desc" data-lenis-prevent hidden>
+    <div class="gx-lb-barra">
+      <span class="gx-lb-contador" data-gx-lb-contador aria-live="polite"></span>
+      <button type="button" class="gx-lb-btn" data-gx-lb-cerrar aria-label="Cerrar galería">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div class="gx-lb-escena" data-gx-lb-escena>
+      <button type="button" class="gx-lb-btn gx-lb-prev" data-gx-lb-prev aria-label="Foto anterior">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <span class="gx-lb-media gx-media" data-gx-lb-media>
+        <img data-gx-lb-img alt="" decoding="async">
+      </span>
+      <button type="button" class="gx-lb-btn gx-lb-next" data-gx-lb-next aria-label="Foto siguiente">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </div>
+    <div class="gx-lb-pie">
+      <h2 id="gx-lb-titulo" class="gx-lb-titulo" data-gx-lb-titulo></h2>
+      <p id="gx-lb-desc" class="gx-lb-desc" data-gx-lb-desc></p>
+    </div>
+  </div>
