@@ -303,8 +303,8 @@
   });
 
   /* ---------- 12. Lenis + GSAP + ScrollTrigger (diferidos, nunca en el camino crítico) ---------- */
-  if (!efectos || !document.body) {
-    // sin efectos: GSAP no carga; todo queda visible con .reveal
+  if (!efectos || !document.body || !$('#navbar.dx-nav')) {
+    // sin efectos (o en propuesta/presupuesto): GSAP no carga; todo queda visible con .reveal
     return;
   }
   const base = (() => { // ruta de assets/ relativa a este script (sirve también en 404.html)
