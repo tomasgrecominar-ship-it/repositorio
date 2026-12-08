@@ -499,7 +499,7 @@ html.pp-html {
 .pz-price.is-sec { order: 2; padding-top: 8px; border-top: 1px dashed #dedfe3; }
 .pz-price.is-sec .pz-price-val { font-size: 14px; color: #3c3f45; }
 .pz-price-mes.is-sec .pz-price-val { color: #B00C15; }
-.pz-price.is-main.pz-price-mes .pz-price-val { color: #B00C15; }
+.pz-price.is-main.pz-price-mes .pz-price-val { color: #B00C15; font-size: 22px; }
 .pz-plan-time { margin-top: 12px; display: flex; align-items: center; gap: 6px; font-size: 11px; color: #5b5f66; }
 .pz-plan-time .ico { width: 14px; height: 14px; color: #E3101B; }
 .pz-plan ul { margin-top: 10px; display: grid; gap: 4px; font-size: 12px; color: #3c3f45; }

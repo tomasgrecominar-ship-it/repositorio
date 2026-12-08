@@ -249,12 +249,14 @@
     }
 
     /* ---------- Botón "Aprobar propuesta": si analytics.js no está, link directo ---------- */
-    if (!window.activarBotonesWA) {
-      document.querySelectorAll('a[data-wa]').forEach((a) => {
-        const num = a.getAttribute('data-wa-numero') || '';
-        a.href = `https://wa.me/${num}?text=${encodeURIComponent(a.getAttribute('data-wa'))}`;
-      });
-    }
+    // data-wa-numero="" = SIN destinatario fijo (WhatsApp deja elegir contacto). Nunca debe ir
+    // al número de Palser, así que armamos el link acá aunque analytics.js ya lo haya activado.
+    document.querySelectorAll('a[data-wa][data-wa-numero]').forEach((a) => {
+      const num = (a.getAttribute('data-wa-numero') || '').replace(/\D/g, '');
+      a.href = `https://wa.me/${num}?text=${encodeURIComponent(a.getAttribute('data-wa'))}`;
+      a.target = '_blank';
+      a.rel = 'noopener';
+    });
   }
 
   /* ===================================================================
