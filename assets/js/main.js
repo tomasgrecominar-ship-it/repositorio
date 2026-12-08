@@ -152,16 +152,51 @@
   /* ---------- 7. Formulario de contacto → WhatsApp ---------- */
   const form = $('#form-contacto');
   if (form) {
+    const error = $('#form-error');
+    const ok = $('#form-ok');
+    const okPlantilla = ok ? ok.innerHTML : '';
+    // Reglas de cada campo obligatorio: devuelve el texto del error o '' si está bien
+    const reglas = {
+      nombre: (v) => (v.length < 2 ? 'Escribí tu nombre.' : ''),
+      telefono: (v) => (v.replace(/\D/g, '').length < 8 ? 'Revisá el teléfono: tiene que tener al menos 8 números (ej.: 11 1234-5678).' : ''),
+      zona: (v) => (!v ? 'Elegí tu zona o localidad.' : ''),
+      servicio: (v) => (!v ? 'Elegí qué servicio necesitás.' : ''),
+    };
+    const validarCampo = (campo) => {
+      const regla = reglas[campo.name];
+      if (!regla) return '';
+      const msg = regla(String(campo.value || '').trim());
+      campo.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      if (error) campo.setAttribute('aria-describedby', 'form-error');
+      return msg;
+    };
+    // Si el campo ya estaba marcado con error, se revisa de nuevo mientras la persona corrige
+    form.addEventListener('input', (e) => {
+      if (e.target.getAttribute('aria-invalid') === 'true') validarCampo(e.target);
+    });
+    form.addEventListener('change', (e) => {
+      if (e.target.getAttribute('aria-invalid') === 'true') validarCampo(e.target);
+    });
+
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const d = Object.fromEntries(new FormData(form));
-      const txt = (k) => String(d[k] || '').trim();
-      const error = $('#form-error');
-      if (!txt('nombre') || !txt('telefono') || !txt('zona') || !txt('servicio')) {
-        if (error) error.classList.remove('hidden');
+      const campos = Object.keys(reglas).map((n) => form.elements[n]).filter(Boolean);
+      const errores = campos.map((c) => [c, validarCampo(c)]).filter((x) => x[1]);
+      if (errores.length) {
+        if (ok) ok.classList.add('hidden');
+        if (error) {
+          const nombres = { nombre: 'nombre', telefono: 'teléfono', zona: 'zona', servicio: 'servicio' };
+          const lista = errores.map((x) => nombres[x[0].name]);
+          error.textContent = errores.length === 1 ? errores[0][1]
+            : 'Completá: ' + lista.slice(0, -1).join(', ') + ' y ' + lista[lista.length - 1] + '.';
+          error.classList.remove('hidden');
+        }
+        errores[0][0].focus();
         return;
       }
       if (error) error.classList.add('hidden');
+      const d = Object.fromEntries(new FormData(form));
+      const txt = (k) => String(d[k] || '').trim();
       let msg = `Hola Palser, soy ${txt('nombre')}. Quiero una cotización.\n` +
         `• Servicio: ${txt('servicio')}\n• Zona: ${txt('zona')}\n• Teléfono: ${txt('telefono')}`;
       if (txt('mensaje')) msg += `\n• Consulta: ${txt('mensaje')}`;
@@ -169,6 +204,12 @@
       const url = window.linkWhatsApp ? window.linkWhatsApp(msg) : 'https://wa.me/' + (C.whatsapp || '') + '?text=' + encodeURIComponent(msg);
       const respaldo = $('#form-wa');
       if (respaldo) { respaldo.href = url; respaldo.classList.remove('hidden'); }
+      if (ok) {
+        const nombre = txt('nombre').split(' ')[0].replace(/[<>&"]/g, '');
+        ok.innerHTML = okPlantilla.replace('{nombre}', nombre);
+        ok.classList.remove('hidden');
+        ok.focus({ preventScroll: true });
+      }
       try { window.open(url, '_blank', 'noopener'); } catch (err) { /* queda el botón de respaldo */ }
     });
   }

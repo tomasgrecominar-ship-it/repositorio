@@ -3,8 +3,10 @@
   "private": true,
   "description": "Sitio web, propuesta y presupuesto para Palser Seguridad",
   "scripts": {
-    "build:css": "tailwindcss -i ./assets/css/input.css -o ./assets/css/styles.css --minify",
+    "build:css": "tailwindcss -i ./assets/css/input.css -o ./assets/css/styles.css --minify && node tools/unir-css.js",
     "watch:css": "tailwindcss -i ./assets/css/input.css -o ./assets/css/styles.css --watch",
+    "armar": "python3 tools/armar.py",
+    "build": "npm run build:css && npm run armar",
     "dev": "npx serve ."
   },
   "devDependencies": {

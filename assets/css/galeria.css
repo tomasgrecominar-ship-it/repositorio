@@ -38,7 +38,7 @@
 }
 .gx-filtro:hover { border-color: #4a4a55; color: #ECEDEF; }
 .gx-filtro[aria-pressed="true"] { background: #E3101B; border-color: #E3101B; color: #fff; box-shadow: 0 8px 24px -12px rgba(227,16,27,.8); }
-.gx-filtro-n { font-size: 12px; opacity: .7; font-variant-numeric: tabular-nums; }
+.gx-filtro-n { font-size: 12px; color: #C7CBD1; font-variant-numeric: tabular-nums; }
 
 .gx-grid {
   columns: 2; column-gap: .625rem;
@@ -216,3 +216,12 @@ html.gx-lb-on, html.gx-lb-on body { overflow: hidden; }
   .gx-cinta-pista { animation: none; }
   .gx-cinta-grupo + .gx-cinta-grupo { display: none; }
 }
+
+/* ---- "Ver más trabajos": recorte inicial de la galería ---- */
+.gx-recortada .gx-extra { display: none; }
+.gx-vermas { display: flex; align-items: center; justify-content: center; gap: .35rem; margin: 1.75rem auto 0; min-height: 48px; padding: .75rem 1.5rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); color: #ECEDEF; font: 700 .95rem Montserrat, Inter, sans-serif; cursor: pointer; transition: background .2s, border-color .2s, transform .2s; }
+.gx-vermas span { font-weight: 500; color: #C7CBD1; }
+.gx-vermas:hover { background: rgba(227,16,27,.12); border-color: rgba(227,16,27,.55); }
+.gx-vermas:focus-visible { outline: 2px solid #FF4A52; outline-offset: 3px; }
+.gx-vermas[hidden] { display: none; }
+.gx-filtro[aria-pressed="true"] .gx-filtro-n { color: #fff; }

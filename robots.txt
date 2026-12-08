@@ -4,6 +4,7 @@ Allow: /
 Disallow: /propuesta.html
 Disallow: /presupuesto.html
 Disallow: /404.html
+Disallow: /creditos.html
 Disallow: /_v1/
 Disallow: /parts/
 Disallow: /tools/

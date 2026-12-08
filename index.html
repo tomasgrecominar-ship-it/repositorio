@@ -3,170 +3,291 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>document.documentElement.classList.add('js')</script>
+  <!-- Marca JS + decide si corre la intro (solo 1ª vez por sesión y sin reduced-motion). No tocar. -->
+  <script>
+    (function(d){d.classList.add('js');try{if(!sessionStorage.getItem('palser_intro_vista')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('intro-on');}}catch(e){}})(document.documentElement);
+  </script>
 
-  <!-- ===================== SEO ===================== -->
-  <title>Palser Seguridad | Cámaras, alarmas, refrigeración y electricidad en Zona Norte</title>
-  <meta name="description" content="Palser Servicios Integrales: cámaras de seguridad, alarmas, aire acondicionado y electricidad para hogares y comercios de Zona Norte. Más de 20 años de experiencia. Pedí tu cotización por WhatsApp.">
-  <meta name="theme-color" content="#0A0A0B">
-  <!-- REEMPLAZAR: cambiar el dominio cuando esté comprado (aparece también en og:url, og:image, JSON-LD, sitemap.xml y robots.txt) -->
-  <link rel="canonical" href="https://palserseguridad.com.ar/">
+    <!-- ===================== SEO (agente 6) =====================
+       REEMPLAZAR: el dominio https://palserseguridad.com.ar es PROVISORIO.
+       Cuando esté el dominio real, cambiarlo acá (canonical, og:url, og:image,
+       twitter:image y JSON-LD), en sitemap.xml, en robots.txt y en config.js (marca.dominio). -->
+  <title>Palser Seguridad | Cámaras, alarmas y aire en Zona Norte</title>
+  <meta name="description" content="Cámaras, alarmas, control de acceso, aire acondicionado y electricidad en Zona Norte (GBA). Más de 20 años de experiencia. Pedí tu cotización por WhatsApp.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://palserseguridad.com.ar/"><!-- REEMPLAZAR dominio -->
 
-  <!-- Open Graph: así se ve el link cuando se comparte en WhatsApp, Instagram o Facebook -->
+  <!-- Geo (opcional, ayuda a buscadores locales) -->
+  <meta name="geo.region" content="AR-B">
+  <meta name="geo.placename" content="Zona Norte, Gran Buenos Aires">
+
+  <!-- Open Graph: así se ve el link al compartirlo en WhatsApp, Instagram o Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_AR">
   <meta property="og:site_name" content="Palser Seguridad">
-  <meta property="og:title" content="Palser Seguridad · Servicios Integrales en Zona Norte">
-  <meta property="og:description" content="Cámaras, alarmas, refrigeración y electricidad. Más de 20 años protegiendo hogares y comercios. Cotizá por WhatsApp.">
-  <meta property="og:url" content="https://palserseguridad.com.ar/">
-  <meta property="og:image" content="https://palserseguridad.com.ar/public/og-image.jpg">
+  <meta property="og:title" content="Palser Seguridad · Cámaras, alarmas, aire y electricidad en Zona Norte">
+  <meta property="og:description" content="Seguridad electrónica, refrigeración y electricidad para hogares y comercios. Más de 20 años de experiencia. Cotizá por WhatsApp.">
+  <meta property="og:url" content="https://palserseguridad.com.ar/"><!-- REEMPLAZAR dominio -->
+  <meta property="og:image" content="https://palserseguridad.com.ar/public/og-image.jpg"><!-- REEMPLAZAR dominio -->
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Palser Seguridad: cámaras, alarmas, refrigeración y electricidad en Zona Norte">
+
+  <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Palser Seguridad · Servicios Integrales en Zona Norte">
-  <meta name="twitter:description" content="Cámaras, alarmas, refrigeración y electricidad. Cotizá por WhatsApp.">
-  <meta name="twitter:image" content="https://palserseguridad.com.ar/public/og-image.jpg">
+  <meta name="twitter:title" content="Palser Seguridad · Cámaras, alarmas, aire y electricidad en Zona Norte">
+  <meta name="twitter:description" content="Seguridad electrónica, refrigeración y electricidad para hogares y comercios. Cotizá por WhatsApp.">
+  <meta name="twitter:image" content="https://palserseguridad.com.ar/public/og-image.jpg"><!-- REEMPLAZAR dominio -->
+  <meta name="twitter:image:alt" content="Palser Seguridad: cámaras, alarmas, refrigeración y electricidad en Zona Norte">
 
-  <link rel="icon" type="image/png" href="public/favicon.png">
-  <link rel="apple-touch-icon" href="public/apple-touch-icon.png">
-
-  <!-- Tipografías -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
-
-  <!-- Estilos (Tailwind ya compilado: ver README para regenerarlo) -->
-  <link rel="stylesheet" href="assets/css/styles.css">
-
-  <!-- Datos estructurados para Google (negocio local) -->
+  <!-- Datos estructurados: negocio local (Google).
+       Sin dirección (no hay local a la calle), sin horarios, sin reseñas ni certificaciones: no agregar datos no confirmados.
+       REEMPLAZAR: dominio; localidades de areaServed (mismas que config.js → zona.localidades). -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": ["LocalBusiness", "Electrician", "HVACBusiness"],
-    "name": "Palser Seguridad – Servicios Integrales",
-    "description": "Seguridad electrónica (cámaras, alarmas, control de acceso), refrigeración y electricidad para hogares, comercios y empresas.",
+    "@id": "https://palserseguridad.com.ar/#negocio",
+    "name": "Palser Seguridad",
+    "alternateName": "Palser Servicios Integrales",
+    "description": "Seguridad electrónica (cámaras, alarmas y control de acceso), aire acondicionado, refrigeración comercial y electricidad para hogares, comercios y empresas de Zona Norte del Gran Buenos Aires. Más de 20 años de experiencia.",
     "url": "https://palserseguridad.com.ar/",
     "logo": "https://palserseguridad.com.ar/public/logo.png",
     "image": "https://palserseguridad.com.ar/public/og-image.jpg",
     "telephone": "+54 9 11 6587-0522",
     "email": "palserseguridad@gmail.com",
-    "areaServed": { "@type": "Place", "name": "Zona Norte, Gran Buenos Aires, Argentina" },
     "address": { "@type": "PostalAddress", "addressRegion": "Buenos Aires", "addressCountry": "AR" },
-    "sameAs": ["https://www.instagram.com/palserseguridad"]
+    "areaServed": [
+      { "@type": "City", "name": "Vicente López" },
+      { "@type": "City", "name": "San Isidro" },
+      { "@type": "City", "name": "San Fernando" },
+      { "@type": "City", "name": "Tigre" },
+      { "@type": "City", "name": "Escobar" },
+      { "@type": "City", "name": "Pilar" },
+      { "@type": "City", "name": "San Martín" },
+      { "@type": "City", "name": "Malvinas Argentinas" },
+      { "@type": "City", "name": "San Miguel" },
+      { "@type": "Place", "name": "Zona Norte, Gran Buenos Aires, Argentina" }
+    ],
+    "sameAs": ["https://www.instagram.com/palserseguridad"],
+    "knowsAbout": ["Cámaras de seguridad", "CCTV", "Cámaras IP", "Alarmas", "Control de acceso", "Porteros eléctricos", "Aire acondicionado", "Refrigeración comercial", "Instalaciones eléctricas"],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Servicios de Palser Seguridad",
+      "itemListElement": [
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cámaras de seguridad", "description": "Sistemas CCTV e IP para interior y exterior, con visión desde el celular." } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Alarmas", "description": "Alarmas con sensores y aviso al celular para casas y comercios." } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Control de acceso y porteros", "description": "Porteros, cerraduras electrónicas y control de ingreso." } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Aire acondicionado", "description": "Instalación, limpieza, carga de gas y service de equipos split." } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Refrigeración comercial", "description": "Reparación y mantenimiento de heladeras, exhibidoras y equipos de frío." } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Electricidad", "description": "Instalaciones nuevas, tableros, térmicas, iluminación y reparaciones." } }
+      ]
+    }
   }
   </script>
 
-  <!-- ===================== MEDICIÓN (desactivado) =====================
-       Para activar, borrá los signos de comentario y poné tus IDs.
-
-  1) META PIXEL — reemplazá TU_PIXEL_ID (Administrador de eventos de Meta)
-  <script>
-    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-    document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', 'TU_PIXEL_ID');
-    fbq('track', 'PageView');
+  <!-- Preguntas frecuentes (mismo texto EXACTO que parts/base-faq.html; si cambia allá, cambiarlo acá) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "¿El relevamiento tiene costo?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Coordinamos una visita sin cargo y sin compromiso para ver el lugar y armarte un presupuesto a medida." } },
+      { "@type": "Question", "name": "¿Trabajan en mi zona?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Trabajamos en toda Zona Norte del Gran Buenos Aires. Si estás en otra zona, escribinos igual y lo vemos." } },
+      { "@type": "Question", "name": "¿Puedo ver las cámaras desde el celular?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Sí. Te dejamos la aplicación instalada y configurada para que veas las cámaras en vivo y las grabaciones desde donde estés." } },
+      { "@type": "Question", "name": "¿Tienen garantía?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Sí. Los equipos tienen garantía del fabricante y además garantizamos nuestra mano de obra. Los plazos quedan detallados en cada presupuesto." } },
+      { "@type": "Question", "name": "¿Cómo pago?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Aceptamos efectivo y transferencia bancaria. Consultanos por otras formas de pago." } }
+    ]
+  }
   </script>
+    <!-- PWA e íconos (agente 4) -->
+  <link rel="icon" type="image/png" sizes="64x64" href="public/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="public/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0A0A0B">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Palser">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-  2) GOOGLE ANALYTICS 4 — reemplazá G-XXXXXXXXXX (o usá Google Tag Manager en su lugar)
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-XXXXXXXXXX');
-  </script>
+  <!-- Tipografías -->
+  <link rel="preload" href="assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 
-  Los eventos "Contact" (Meta) y "generate_lead" (GA4) ya se disparan solos
-  desde assets/js/main.js cada vez que alguien toca un botón de WhatsApp o envía el formulario.
-  ================================================================== -->
+  <!-- Estilos -->
+  <!-- Un solo archivo con todo el CSS de la home (lo arma "npm run build:css" a partir de
+       styles.css + intro.css + galeria.css + secciones.css + detalles.css). -->
+  <link rel="stylesheet" href="assets/css/sitio.css">
+
+  <!-- Datos y scripts principales (defer = no frenan la carga) -->
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/intro.js" defer></script>
+  <script src="assets/js/analytics.js" defer></script>
 </head>
 
-<body class="bg-ink text-fg font-sans antialiased">
+<body id="top" class="bg-ink text-fg font-sans antialiased">
   <a href="#contenido" class="skip-link">Saltar al contenido</a>
-
-  <!-- ===================== 1. BARRA SUPERIOR ===================== -->
-  <header id="navbar" class="navbar fixed inset-x-0 top-0 z-40">
-    <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-3 lg:px-8" aria-label="Principal">
-      <a href="#inicio" class="flex items-center gap-3" aria-label="PALSER Servicios Integrales, ir al inicio">
-        <img src="public/logo-icono.png" alt="" width="44" height="44" class="h-11 w-11">
+    <!-- Intro animada (agente 1): la inyecta assets/js/intro.js cuando <html> tiene la clase "intro-on". Estilos en assets/css/intro.css. -->
+    <!-- ===================== BARRA DE ALERTA SUPERIOR (agente 3) =====================
+       Texto, botón y mensaje salen de PALSER_CONFIG.alerta (config.js).
+       Su altura se publica en la variable CSS --alerta-h (el navbar la usa para su "top").
+       Al cerrarla queda cerrada durante la sesión. -->
+  <div id="sx-alerta" class="sx-alerta" role="region" aria-label="Aviso destacado">
+    <div class="sx-alerta-in">
+      <span class="sx-alerta-dot" aria-hidden="true"></span>
+      <p class="sx-alerta-txt">
+        <!-- REEMPLAZAR: confirmar que el relevamiento es sin cargo (texto en config.alerta) -->
+        <span id="sx-alerta-texto">Relevamiento sin cargo en Zona Norte</span>
+        <a id="sx-alerta-cta" class="sx-alerta-cta" href="https://wa.me/5491165870522" data-wa="Hola Palser, quiero pedir un relevamiento sin cargo" data-wa-label="Barra de alerta"><span id="sx-alerta-cta-txt">Pedilo por WhatsApp</span> <span aria-hidden="true">&rarr;</span></a>
+      </p>
+      <button type="button" id="sx-alerta-cerrar" class="sx-alerta-x" aria-label="Cerrar aviso">
+        <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#x"/></svg>
+      </button>
+    </div>
+  </div>
+  <script>
+    /* Arranque inmediato de la alerta (antes de pintar, para que el navbar no salte).
+       El resto (cerrar, ocultar al bajar) está en assets/js/cotizador.js */
+    (function () {
+      'use strict';
+      var raiz = document.documentElement, el = document.getElementById('sx-alerta');
+      var A = (window.PALSER_CONFIG || {}).alerta || {};
+      var cerrada = false;
+      try { cerrada = sessionStorage.getItem('palser_alerta_cerrada') === '1'; } catch (e) {}
+      if (!el || A.mostrar === false || cerrada) {
+        if (el) el.parentNode.removeChild(el);
+        raiz.style.setProperty('--alerta-h', '0px');
+        return;
+      }
+      if (A.texto) document.getElementById('sx-alerta-texto').textContent = A.texto;
+      if (A.cta) document.getElementById('sx-alerta-cta-txt').textContent = A.cta;
+      if (A.mensaje) document.getElementById('sx-alerta-cta').setAttribute('data-wa', A.mensaje);
+      raiz.style.setProperty('--alerta-h', el.offsetHeight + 'px');
+    })();
+  </script>
+    <!-- ===================== NAVBAR (agente 4) =====================
+       Fija, con efecto vidrio. Se ubica debajo de la barra de alerta usando --alerta-h.
+       El menú de celular (#menu-movil) va FUERA del <header> a propósito: el blur del
+       header haría que un hijo "fixed" no ocupe toda la pantalla. -->
+  <header id="navbar" class="navbar dx-nav fixed inset-x-0 z-50">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 lg:px-8" aria-label="Principal">
+      <a href="#top" class="dx-nav-logo flex items-center gap-3" aria-label="PALSER Servicios Integrales, ir al inicio">
+        <img src="public/logo-icono.png" alt="" width="44" height="44" class="h-11 w-11" decoding="async">
         <span class="leading-none">
           <span class="block font-display text-lg font-extrabold tracking-[0.35em] text-silver">PALSER</span>
           <span class="mt-1 block font-display text-[10px] font-semibold tracking-[0.18em] text-muted">SERVICIOS INTEGRALES</span>
         </span>
       </a>
 
-      <ul class="hidden items-center gap-8 font-medium text-sm lg:flex">
-        <li><a class="nav-link" href="#servicios">Servicios</a></li>
-        <li><a class="nav-link" href="#trabajos">Trabajos</a></li>
-        <li><a class="nav-link" href="#nosotros">Nosotros</a></li>
-        <li><a class="nav-link" href="#contacto">Contacto</a></li>
+      <ul class="hidden items-center gap-1 text-sm font-medium lg:flex">
+        <li><a class="dx-nav-link" href="#servicios">Servicios</a></li>
+        <li><a class="dx-nav-link" href="#trabajos">Trabajos</a></li>
+        <li><a class="dx-nav-link" href="#cotizador">Cotizador</a></li>
+        <li><a class="dx-nav-link" href="#nosotros">Nosotros</a></li>
+        <li><a class="dx-nav-link" href="#contacto">Contacto</a></li>
       </ul>
 
       <div class="flex items-center gap-2">
-        <a href="https://wa.me/5491165870522" data-wa data-wa-label="Navbar" class="btn btn-primary hidden sm:inline-flex !py-2.5 !text-sm">Cotizar ahora</a>
-        <button id="menu-btn" class="grid h-11 w-11 place-items-center rounded-lg border border-line lg:hidden" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil">
-          <svg class="ico h-6 w-6"><use href="assets/icons.svg#menu"/></svg>
+        <a href="https://wa.me/5491165870522" data-wa data-wa-label="Navbar" class="btn btn-primary hidden !py-2.5 !text-sm sm:inline-flex">
+          <svg class="ico h-4 w-4" aria-hidden="true"><use href="assets/icons.svg#whatsapp"/></svg>
+          Cotizar ahora
+        </a>
+        <button id="menu-btn" type="button" class="dx-menu-btn lg:hidden" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil">
+          <svg class="ico dx-ico-menu" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg>
+          <svg class="ico dx-ico-cerrar" aria-hidden="true"><use href="assets/icons.svg#x"/></svg>
         </button>
       </div>
     </nav>
-
-    <!-- Menú celular -->
-    <div id="menu-movil" class="mobile-menu lg:hidden" hidden>
-      <ul class="flex flex-col gap-1 px-5 pb-6 pt-2 text-lg font-medium">
-        <li><a class="block rounded-lg px-3 py-3 hover:bg-surface" href="#servicios">Servicios</a></li>
-        <li><a class="block rounded-lg px-3 py-3 hover:bg-surface" href="#trabajos">Trabajos</a></li>
-        <li><a class="block rounded-lg px-3 py-3 hover:bg-surface" href="#nosotros">Nosotros</a></li>
-        <li><a class="block rounded-lg px-3 py-3 hover:bg-surface" href="#contacto">Contacto</a></li>
-        <li class="pt-3"><a href="https://wa.me/5491165870522" data-wa data-wa-label="Menú celular" class="btn btn-primary w-full">Cotizar ahora</a></li>
-      </ul>
-    </div>
   </header>
 
-  <main id="contenido">
-    <!-- ===================== 2. HERO ===================== -->
-    <!-- Para usar una foto de fondo real: poné la imagen en public/fotos/hero.jpg y agregá
-         a la etiqueta <section> de abajo:  style="--hero-img:url('../../public/fotos/hero.jpg')" -->
-    <section id="inicio" class="hero relative isolate overflow-hidden">
-      <div class="hero-grid" aria-hidden="true"></div>
-      <div class="scanline" aria-hidden="true"></div>
-
-      <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pb-20 pt-32 lg:grid-cols-[1.15fr_.85fr] lg:px-8 lg:pb-28 lg:pt-40">
-        <div>
-          <p class="eyebrow reveal"><span class="live-dot"></span> Zona Norte · Gran Buenos Aires</p>
-          <h1 class="reveal mt-5 font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-            Protegemos lo que más te importa, <span class="whitespace-nowrap text-red">las 24 horas</span>
-          </h1>
-          <p class="reveal mt-6 max-w-xl text-lg text-muted">
-            Cámaras de seguridad, alarmas, refrigeración y electricidad para hogares y comercios de Zona Norte.
-            <strong class="font-semibold text-fg">Un solo equipo, más de 20 años de experiencia.</strong>
-          </p>
-          <div class="reveal mt-9 flex flex-col gap-3 sm:flex-row">
-            <a href="https://wa.me/5491165870522" data-wa data-wa-label="Hero" class="btn btn-primary btn-lg">
-              <svg class="ico h-5 w-5"><use href="assets/icons.svg#whatsapp"/></svg>
-              Pedí tu cotización gratis
-            </a>
-            <a href="#servicios" class="btn btn-ghost btn-lg">Ver servicios
-              <svg class="ico h-5 w-5"><use href="assets/icons.svg#arrow-right"/></svg>
-            </a>
-          </div>
-        </div>
-
-        <!-- Radar animado con el ícono del logo -->
-        <div class="reveal relative mx-auto hidden aspect-square w-full max-w-md sm:block" aria-hidden="true">
-          <div class="radar">
-            <span class="radar-ring r1"></span><span class="radar-ring r2"></span><span class="radar-ring r3"></span>
-            <span class="radar-sweep"></span>
-            <span class="radar-blip b1"></span><span class="radar-blip b2"></span><span class="radar-blip b3"></span>
-            <img src="public/logo-icono.png" alt="" width="256" height="256" class="radar-logo">
-          </div>
+  <!-- Menú de celular a pantalla completa -->
+  <div id="menu-movil" class="dx-menu lg:hidden" hidden>
+    <div class="dx-menu-fondo" aria-hidden="true"></div>
+    <nav class="dx-menu-cuerpo" aria-label="Menú celular">
+      <p class="eyebrow"><span class="live-dot"></span> Menú</p>
+      <ul class="dx-menu-lista">
+        <li style="--i:0"><a href="#servicios"><span class="dx-menu-n" aria-hidden="true">01</span>Servicios</a></li>
+        <li style="--i:1"><a href="#trabajos"><span class="dx-menu-n" aria-hidden="true">02</span>Trabajos</a></li>
+        <li style="--i:2"><a href="#cotizador"><span class="dx-menu-n" aria-hidden="true">03</span>Cotizador</a></li>
+        <li style="--i:3"><a href="#nosotros"><span class="dx-menu-n" aria-hidden="true">04</span>Nosotros</a></li>
+        <li style="--i:4"><a href="#contacto"><span class="dx-menu-n" aria-hidden="true">05</span>Contacto</a></li>
+      </ul>
+      <div class="dx-menu-pie" style="--i:5">
+        <a href="https://wa.me/5491165870522" data-wa data-wa-label="Menú celular" class="btn btn-primary btn-lg w-full">
+          <svg class="ico h-5 w-5" aria-hidden="true"><use href="assets/icons.svg#whatsapp"/></svg>
+          Cotizar ahora
+        </a>
+        <div class="mt-5 flex items-center justify-between gap-3 text-sm text-muted">
+          <span class="inline-flex items-center gap-2"><svg class="ico h-4 w-4 text-red-light" aria-hidden="true"><use href="assets/icons.svg#map-pin"/></svg>Zona Norte · GBA</span>
+          <a href="https://www.instagram.com/palserseguridad" target="_blank" rel="noopener" class="social" aria-label="Instagram de Palser (se abre en otra pestaña)"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#instagram"/></svg></a>
         </div>
       </div>
-    </section>
+    </nav>
+  </div>
 
-    <!-- ===================== 3. BARRA DE CONFIANZA ===================== -->
+  <main id="contenido">
+        <!-- ===================== HERO (agente 1) =====================
+         Textos: PALSER_CONFIG.hero (config.js). El HTML trae los mismos textos para SEO;
+         el JS (assets/js/intro.js) los sincroniza con config y los anima.
+         Estilos: assets/css/intro.css (prefijo hx-). -->
+    <section id="inicio" class="hx" aria-labelledby="hx-titulo">
+      <!-- Fondo: video (o slideshow de fotos en celulares de gama baja / ahorro de datos) -->
+      <div class="hx-media" aria-hidden="true">
+        <!-- REEMPLAZAR por video real de un trabajo de Palser. Provisorio: Mixkit (licencia gratuita de Mixkit),
+             "Security camera rotates and follow the object" — https://mixkit.co/free-stock-video/security-camera-rotates-and-follow-the-object-48922/ -->
+        <video class="hx-video" muted loop playsinline autoplay preload="none" disablepictureinpicture
+               poster="public/videos/hero-poster.webp" data-src="public/videos/hero.mp4" tabindex="-1"></video>
+      </div>
+      <div class="hx-sombra" aria-hidden="true"></div>
+      <div class="hx-grilla" aria-hidden="true"></div>
+      <canvas class="hx-particulas" aria-hidden="true"></canvas>
+      <div class="hx-scan" aria-hidden="true"></div>
+
+      <!-- Visor de cámara decorativo -->
+      <div class="hx-visor" aria-hidden="true">
+        <span class="hx-esq ti"></span><span class="hx-esq td"></span><span class="hx-esq bi"></span><span class="hx-esq bd"></span>
+        <span class="hx-rec"><i></i>REC</span>
+        <span class="hx-cam">CAM 01 – PALSER</span>
+        <span class="hx-hora"></span>
+        <span class="hx-mira"></span>
+      </div>
+
+      <div class="hx-contenido">
+        <p class="eyebrow hx-etiqueta"><span class="live-dot" aria-hidden="true"></span> <span class="hx-etiqueta-txt">Zona Norte · Gran Buenos Aires</span></p>
+
+        <h1 id="hx-titulo" class="hx-titulo">Protegemos lo que más te importa</h1>
+
+        <p class="hx-rot">
+          <span class="hx-rot-pre">Expertos en</span>
+          <span class="hx-rot-pal" aria-hidden="true">cámaras de seguridad</span><span class="hx-rot-cur" aria-hidden="true"></span>
+          <span class="hx-sr hx-rot-sr">cámaras de seguridad, alarmas, control de acceso, aire acondicionado y electricidad.</span>
+        </p>
+
+        <p class="hx-sub">Seguridad electrónica, refrigeración y electricidad para hogares y comercios. Un solo equipo, más de 20 años de experiencia.</p>
+
+        <div class="hx-botones">
+          <a href="https://wa.me/5491165870522" data-wa data-wa-label="Hero" class="btn btn-primary btn-lg hx-brillo">
+            <svg class="ico h-5 w-5" aria-hidden="true"><use href="assets/icons.svg#whatsapp"/></svg>
+            <span class="hx-btn1-txt">Cotizá gratis por WhatsApp</span>
+          </a>
+          <a href="#trabajos" class="btn btn-ghost btn-lg hx-brillo">
+            <span class="hx-btn2-txt">Ver trabajos</span>
+            <svg class="ico h-5 w-5" aria-hidden="true"><use href="assets/icons.svg#arrow-right"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <a href="#servicios" class="hx-scroll" aria-label="Bajar a los servicios">
+        <span class="hx-raton" aria-hidden="true"></span>
+        <span aria-hidden="true">Scroll</span>
+      </a>
+    </section>
+        <!-- ===================== BARRA DE CONFIANZA ===================== -->
     <!-- REEMPLAZAR: ajustar estos 4 ítems a lo que Palser realmente ofrece -->
     <section aria-label="Por qué elegirnos" class="border-y border-line bg-surface/60">
       <ul class="mx-auto grid max-w-7xl grid-cols-2 gap-px px-0 lg:grid-cols-4">
@@ -176,60 +297,27 @@
         <li class="trust-item"><svg class="ico"><use href="assets/icons.svg#shield-check"/></svg><span>3 rubros, un solo equipo</span></li>
       </ul>
     </section>
-
-    <!-- ===================== 4. SERVICIOS ===================== -->
-    <section id="servicios" class="section">
+        <!-- ===================== SERVICIOS EN DETALLE (agente 3) =====================
+         Las tarjetas se generan desde PALSER_CONFIG.servicios (config.js):
+         nombre, ícono, foto, resumen, "qué incluye" y mensaje de WhatsApp. -->
+    <section id="servicios" class="section sx-servicios" aria-labelledby="sx-servicios-titulo">
       <div class="section-head reveal">
-        <p class="eyebrow">Servicios</p>
-        <h2 class="section-title">Todo lo que tu casa o comercio necesita</h2>
-        <p class="section-sub">Seguridad electrónica, refrigeración y electricidad. Instalación, mantenimiento y reparación con el mismo equipo de confianza.</p>
+        <p class="eyebrow">Servicios en detalle</p>
+        <h2 id="sx-servicios-titulo" class="section-title">Seguridad, clima y electricidad con un solo equipo</h2>
+        <p class="section-sub">Cámaras de seguridad, alarmas, control de acceso, aire acondicionado, refrigeración comercial y electricidad para casas, comercios y empresas de Zona Norte. Mirá qué incluye cada servicio y consultanos directo por WhatsApp.</p>
       </div>
-
-      <!-- REEMPLAZAR: confirmar con el cliente la lista exacta de servicios.
-           Cada botón "Consultar" usa el texto de data-wa como mensaje de WhatsApp. -->
-      <div class="mx-auto mt-14 grid max-w-7xl gap-5 px-5 sm:grid-cols-2 lg:grid-cols-3 lg:px-8">
-        <article class="card reveal">
-          <div class="card-icon"><svg class="ico"><use href="assets/icons.svg#cctv"/></svg></div>
-          <h3 class="card-title">Cámaras de seguridad</h3>
-          <p class="card-text">Sistemas CCTV e IP para interior y exterior. Mirás todo en vivo y las grabaciones desde tu celular.</p>
-          <a href="https://wa.me/5491165870522" data-wa="Hola Palser, quiero consultar por cámaras de seguridad" data-wa-label="Servicio: Cámaras" class="card-cta">Consultar <svg class="ico h-4 w-4"><use href="assets/icons.svg#arrow-right"/></svg></a>
-        </article>
-        <article class="card reveal">
-          <div class="card-icon"><svg class="ico"><use href="assets/icons.svg#bell-ring"/></svg></div>
-          <h3 class="card-title">Alarmas</h3>
-          <p class="card-text">Alarmas con sensores y aviso al celular para hogares y comercios. Te ayudamos a elegir la ideal.</p>
-          <a href="https://wa.me/5491165870522" data-wa="Hola Palser, quiero consultar por alarmas" data-wa-label="Servicio: Alarmas" class="card-cta">Consultar <svg class="ico h-4 w-4"><use href="assets/icons.svg#arrow-right"/></svg></a>
-        </article>
-        <article class="card reveal">
-          <div class="card-icon"><svg class="ico"><use href="assets/icons.svg#fingerprint"/></svg></div>
-          <h3 class="card-title">Control de acceso y porteros</h3>
-          <!-- REEMPLAZAR: confirmar si ofrecen este servicio (y si incluyen cercos eléctricos) -->
-          <p class="card-text">Porteros, cerraduras electrónicas y control de ingreso para edificios, oficinas y comercios.</p>
-          <a href="https://wa.me/5491165870522" data-wa="Hola Palser, quiero consultar por control de acceso" data-wa-label="Servicio: Control de acceso" class="card-cta">Consultar <svg class="ico h-4 w-4"><use href="assets/icons.svg#arrow-right"/></svg></a>
-        </article>
-        <article class="card reveal">
-          <div class="card-icon"><svg class="ico"><use href="assets/icons.svg#air-vent"/></svg></div>
-          <h3 class="card-title">Aire acondicionado</h3>
-          <p class="card-text">Instalación, carga de gas, limpieza y service de equipos split. Llegá al verano con todo funcionando.</p>
-          <a href="https://wa.me/5491165870522" data-wa="Hola Palser, quiero consultar por aire acondicionado" data-wa-label="Servicio: Aire acondicionado" class="card-cta">Consultar <svg class="ico h-4 w-4"><use href="assets/icons.svg#arrow-right"/></svg></a>
-        </article>
-        <article class="card reveal">
-          <div class="card-icon"><svg class="ico"><use href="assets/icons.svg#snowflake"/></svg></div>
-          <h3 class="card-title">Refrigeración comercial</h3>
-          <!-- REEMPLAZAR: confirmar alcance (heladeras, exhibidoras, cámaras frigoríficas) -->
-          <p class="card-text">Reparación y mantenimiento de heladeras, exhibidoras y equipos de frío para comercios.</p>
-          <a href="https://wa.me/5491165870522" data-wa="Hola Palser, quiero consultar por refrigeración comercial" data-wa-label="Servicio: Refrigeración" class="card-cta">Consultar <svg class="ico h-4 w-4"><use href="assets/icons.svg#arrow-right"/></svg></a>
-        </article>
-        <article class="card reveal">
-          <div class="card-icon"><svg class="ico"><use href="assets/icons.svg#zap"/></svg></div>
-          <h3 class="card-title">Electricidad</h3>
-          <p class="card-text">Instalaciones nuevas, tableros, térmicas y disyuntores, iluminación y reparaciones en general.</p>
-          <a href="https://wa.me/5491165870522" data-wa="Hola Palser, quiero consultar por un trabajo de electricidad" data-wa-label="Servicio: Electricidad" class="card-cta">Consultar <svg class="ico h-4 w-4"><use href="assets/icons.svg#arrow-right"/></svg></a>
-        </article>
+      <div id="sx-servicios-grid" class="sx-wrap sx-serv-grid sx-desliza" data-sx-servicios tabindex="0" role="region" aria-label="Servicios">
+        <!-- se completa con JS (assets/js/cotizador.js · bloque SERVICIOS) -->
       </div>
+      <p class="sx-desliza-hint" aria-hidden="true">Deslizá para ver los 6 servicios →</p>
     </section>
-
-    <!-- ===================== 5. CÓMO TRABAJAMOS ===================== -->
+        <!-- ===================== CINTA DE FOTOS (decorativa, se genera desde PALSER_CONFIG.fotos) ===================== -->
+    <!-- REEMPLAZAR por fotos reales: usa las mismas fotos provisorias de la galería -->
+    <div class="gx-cinta" data-gx-cinta aria-hidden="true">
+      <div class="gx-cinta-pista" data-gx-cinta-pista></div>
+    </div>
+    <div class="dx-sep dx-sep--onda" aria-hidden="true"></div>
+        <!-- ===================== CÓMO TRABAJAMOS ===================== -->
     <section class="section bg-surface/40">
       <div class="section-head reveal">
         <p class="eyebrow">Cómo trabajamos</p>
@@ -243,27 +331,237 @@
         <li class="step reveal"><span class="step-n">04</span><svg class="ico step-ico"><use href="assets/icons.svg#headset"/></svg><h3>Soporte</h3><p>Te acompañamos después: dudas, ajustes y mantenimiento.</p></li>
       </ol>
     </section>
+        <!-- ===================== CENTRO DE MONITOREO (ilustrativo) (agente 3) =====================
+         IMPORTANTE: Palser NO confirmó tener centro de monitoreo propio. Esta sección muestra
+         cómo se ve el sistema del cliente desde la app. No decir "monitoreo 24 h".
+         Las pantallas usan fotos de config (data-sx-foto = id de PALSER_CONFIG.fotos).
+         REEMPLAZAR por capturas reales de la app de un cliente (con permiso) si las hay. -->
+    <section id="monitoreo" class="section sx-mon" aria-labelledby="sx-mon-titulo">
+      <div class="sx-wrap sx-mon-layout">
+        <div class="sx-mon-texto reveal">
+          <p class="eyebrow"><span class="sx-dot-online" aria-hidden="true"></span> Tu sistema en vivo</p>
+          <h2 id="sx-mon-titulo" class="sx-h2">Tu casa o comercio, en la palma de tu mano</h2>
+          <p class="sx-lead">Te dejamos las cámaras y la alarma configuradas en tu celular: mirás en vivo, revisás grabaciones y recibís avisos desde donde estés.</p>
+          <ul class="sx-mon-lista">
+            <li><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#smartphone"/></svg><span><strong>Cámaras en vivo</strong> desde la app, en el celular o la compu.</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#video"/></svg><span><strong>Grabaciones</strong> para volver a ver lo que pasó.</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#bell-ring"/></svg><span><strong>Avisos al celular</strong> si se activa la alarma.</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#users"/></svg><span><strong>Acceso compartido</strong> con tu familia o tu equipo.</span></li>
+          </ul>
+          <a href="https://wa.me/5491165870522" data-wa="Hola Palser, quiero ver mis cámaras desde el celular" data-wa-label="Monitoreo" class="btn btn-primary btn-lg sx-btn-block-m">
+            <svg class="ico h-5 w-5" aria-hidden="true"><use href="assets/icons.svg#whatsapp"/></svg>
+            Quiero verlo en mi celular
+          </a>
+        </div>
 
-    <!-- ===================== 6. TRABAJOS REALIZADOS ===================== -->
-    <section id="trabajos" class="section">
-      <div class="section-head reveal">
-        <p class="eyebrow">Trabajos realizados</p>
-        <h2 class="section-title">Instalaciones reales en Zona Norte</h2>
-        <p class="section-sub">Tocá una foto para verla en grande.</p>
-      </div>
-      <!-- REEMPLAZAR: poner fotos reales en public/fotos/ (JPG de ~1200px de ancho)
-           y cambiar src, data-full y alt de cada una. Se pueden agregar más copiando un <button>. -->
-      <div class="gallery mx-auto mt-12 grid max-w-7xl grid-cols-2 gap-3 px-5 md:grid-cols-3 lg:px-8">
-        <button class="gallery-item reveal" data-full="public/fotos/trabajo-1.svg"><img src="public/fotos/trabajo-1.svg" alt="Instalación de cámaras de seguridad (foto provisoria)" loading="lazy" width="800" height="800"></button>
-        <button class="gallery-item reveal" data-full="public/fotos/trabajo-2.svg"><img src="public/fotos/trabajo-2.svg" alt="Instalación de alarma (foto provisoria)" loading="lazy" width="800" height="800"></button>
-        <button class="gallery-item reveal" data-full="public/fotos/trabajo-3.svg"><img src="public/fotos/trabajo-3.svg" alt="Instalación de aire acondicionado (foto provisoria)" loading="lazy" width="800" height="800"></button>
-        <button class="gallery-item reveal" data-full="public/fotos/trabajo-4.svg"><img src="public/fotos/trabajo-4.svg" alt="Tablero eléctrico (foto provisoria)" loading="lazy" width="800" height="800"></button>
-        <button class="gallery-item reveal" data-full="public/fotos/trabajo-5.svg"><img src="public/fotos/trabajo-5.svg" alt="Control de acceso (foto provisoria)" loading="lazy" width="800" height="800"></button>
-        <button class="gallery-item reveal" data-full="public/fotos/trabajo-6.svg"><img src="public/fotos/trabajo-6.svg" alt="Refrigeración comercial (foto provisoria)" loading="lazy" width="800" height="800"></button>
+        <figure class="sx-mon-panel reveal" aria-label="Ejemplo ilustrativo de la vista de cámaras desde la app">
+          <div class="sx-mon-barra">
+            <span class="sx-mon-rec" aria-hidden="true"></span>
+            <span class="sx-mon-marca">PALSER · VISTA APP</span>
+            <span class="sx-mon-reloj" data-sx-reloj aria-hidden="true">--:--:--</span>
+          </div>
+          <div class="sx-mon-pantallas" aria-hidden="true">
+            <div class="sx-cam" data-sx-foto="f01"><span class="sx-cam-id">CAM 01<span class="sx-cam-lugar"> · Frente</span></span><span class="sx-cam-on"><i></i>ONLINE</span><span class="sx-cam-hora" data-sx-reloj-fecha></span></div>
+            <div class="sx-cam" data-sx-foto="f11"><span class="sx-cam-id">CAM 02<span class="sx-cam-lugar"> · Cochera</span></span><span class="sx-cam-on"><i></i>ONLINE</span><span class="sx-cam-hora" data-sx-reloj-fecha></span></div>
+            <div class="sx-cam sx-cam--ir" data-sx-foto="f12"><span class="sx-cam-id">CAM 03<span class="sx-cam-lugar"> · Patio IR</span></span><span class="sx-cam-on"><i></i>ONLINE</span><span class="sx-cam-hora" data-sx-reloj-fecha></span></div>
+            <div class="sx-cam" data-sx-foto="f02"><span class="sx-cam-id">CAM 04<span class="sx-cam-lugar"> · Local</span></span><span class="sx-cam-on"><i></i>ONLINE</span><span class="sx-cam-hora" data-sx-reloj-fecha></span></div>
+          </div>
+          <div class="sx-mon-pie">
+            <div class="sx-mon-mapa" data-sx-mapa="mini" aria-hidden="true"></div>
+            <ul class="sx-mon-estado" aria-hidden="true">
+              <li><span class="sx-dot-online"></span>4/4 cámaras online</li>
+              <li><span class="sx-dot-online"></span>Alarma activada</li>
+              <li><span class="sx-dot-online"></span>Grabando</li>
+            </ul>
+          </div>
+          <figcaption class="sx-aclaracion">
+            <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#eye"/></svg>
+            Imagen ilustrativa. Te mostramos cómo se ve tu sistema desde la app.
+          </figcaption>
+        </figure>
       </div>
     </section>
+    <div class="dx-sep dx-sep--diagonal" aria-hidden="true"></div>
+        <!-- ===================== TRABAJOS REALIZADOS (galería) ===================== -->
+    <section id="trabajos" class="section gx-trabajos" aria-labelledby="gx-trabajos-titulo">
+      <div class="section-head reveal">
+        <p class="eyebrow">Trabajos realizados</p>
+        <h2 id="gx-trabajos-titulo" class="section-title">Instalaciones de seguridad, clima y electricidad en Zona Norte</h2>
+        <p class="section-sub">Cámaras, alarmas, control de acceso, aire acondicionado y electricidad para hogares, comercios y empresas. Filtrá por tipo de trabajo y tocá una foto para verla en grande.</p>
+      </div>
 
-    <!-- ===================== 7. NÚMEROS + NOSOTROS ===================== -->
+      <!-- Filtros: se generan desde PALSER_CONFIG.categorias (assets/js/galeria.js) -->
+      <div class="gx-filtros" role="group" aria-label="Filtrar trabajos por categoría" data-gx-filtros></div>
+
+      <!-- REEMPLAZAR por fotos reales: las fotos salen de PALSER_CONFIG.fotos (provisoria: true = foto de stock ilustrativa) -->
+      <div class="gx-grid" data-gx-grid aria-live="polite">
+        <noscript><p class="gx-vacio">Activá JavaScript para ver la galería de trabajos.</p></noscript>
+      </div>
+
+      <p class="gx-nota" data-gx-nota hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        Fotos ilustrativas: pronto las reemplazamos por fotos de nuestros trabajos reales.
+      </p>
+    </section>
+        <!-- ===================== ANTES / DESPUÉS ===================== -->
+    <section id="antes-despues" class="section bg-surface/40" aria-labelledby="gx-ad-titulo">
+      <div class="section-head reveal">
+        <p class="eyebrow">Antes y después</p>
+        <h2 id="gx-ad-titulo" class="section-title">La diferencia de un trabajo prolijo</h2>
+        <p class="section-sub">Deslizá para comparar: tableros ordenados, cableado identificado y todo probado antes de irnos.</p>
+      </div>
+
+      <!-- REEMPLAZAR por fotos reales de antes y después del mismo trabajo -->
+      <!-- Hoy es un ejemplo ilustrativo: "antes" es la misma foto oscurecida/desaturada (los datos salen de PALSER_CONFIG.antesDespues) -->
+      <div class="gx-ad reveal">
+        <div class="gx-ad-marco" data-gx-ad>
+          <img class="gx-ad-despues" data-gx-ad-despues src="public/fotos/web/despues-01.webp" alt="Después: tablero eléctrico ordenado y con las térmicas identificadas" width="1600" height="1067" loading="lazy" decoding="async">
+          <img class="gx-ad-antes" data-gx-ad-antes src="public/fotos/web/antes-01.webp" alt="Antes: tablero eléctrico desordenado y en mal estado" width="1600" height="1067" loading="lazy" decoding="async">
+          <span class="gx-ad-etq gx-ad-etq-antes" aria-hidden="true">Antes</span>
+          <span class="gx-ad-etq gx-ad-etq-despues" aria-hidden="true">Después</span>
+          <span class="gx-ad-linea" aria-hidden="true"></span>
+          <span class="gx-ad-manija" data-gx-ad-manija role="slider" tabindex="0" aria-label="Comparar antes y después" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50 % antes, 50 % después">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 7-5 5 5 5"/><path d="m15 7 5 5-5 5"/></svg>
+          </span>
+        </div>
+        <div class="gx-ad-pie">
+          <strong data-gx-ad-titulo>Tablero eléctrico renovado</strong>
+          <span class="gx-ad-ilus" data-gx-ad-ilus>Ejemplo ilustrativo</span>
+        </div>
+        <p class="gx-ad-ayuda">Arrastrá la manija o usá las flechas del teclado.</p>
+      </div>
+    </section>
+    <div class="dx-sep dx-sep--onda" aria-hidden="true"></div>
+        <!-- ===================== COTIZADOR "ARMÁ TU KIT" (agente 3) =====================
+         Sin precios: arma un mensaje de WhatsApp con lo que eligió la persona.
+         Opciones desde PALSER_CONFIG.cotizador (lugares, cámaras mín/máx/por defecto)
+         y PALSER_CONFIG.zona.localidades. Lógica en assets/js/cotizador.js · bloque COTIZADOR. -->
+    <section id="cotizador" class="section sx-coti" aria-labelledby="sx-coti-titulo">
+      <div class="section-head reveal">
+        <p class="eyebrow">Cotizador sin vueltas</p>
+        <h2 id="sx-coti-titulo" class="section-title">Armá tu kit de seguridad en 30 segundos</h2>
+        <p class="section-sub">Elegí qué necesitás y mandanos el resumen por WhatsApp. Te respondemos con un presupuesto a medida, sin compromiso.</p>
+      </div>
+
+      <div class="sx-wrap sx-coti-layout">
+        <form id="sx-coti-form" class="sx-coti-form sx-glass reveal" novalidate>
+          <!-- 1. Tipo de lugar -->
+          <fieldset class="sx-coti-paso">
+            <legend class="sx-coti-legend"><span class="sx-coti-n">1</span> ¿Qué querés proteger?</legend>
+            <div class="sx-chips" id="sx-coti-lugares" data-sx-lugares>
+              <!-- chips generados desde config.cotizador.lugares -->
+            </div>
+          </fieldset>
+
+          <!-- 2. Cantidad de cámaras -->
+          <div class="sx-coti-paso">
+            <label for="sx-coti-camaras" class="sx-coti-legend"><span class="sx-coti-n">2</span> ¿Cuántas cámaras?</label>
+            <div class="sx-slider-wrap">
+              <output id="sx-coti-camaras-num" class="sx-slider-num" for="sx-coti-camaras" aria-hidden="true">4</output>
+              <input id="sx-coti-camaras" name="camaras" type="range" min="1" max="16" step="1" value="4" class="sx-slider" aria-valuetext="4 cámaras">
+              <div class="sx-slider-escala" aria-hidden="true"><span id="sx-coti-min">1</span><span id="sx-coti-max">16</span></div>
+            </div>
+            <p class="sx-coti-ayuda">¿No sabés cuántas? Elegí un número aproximado: en el relevamiento lo ajustamos.</p>
+          </div>
+
+          <!-- 3. Alarma -->
+          <fieldset class="sx-coti-paso">
+            <legend class="sx-coti-legend"><span class="sx-coti-n">3</span> ¿Sumamos alarma?</legend>
+            <div class="sx-chips sx-chips--2">
+              <label class="sx-chip"><input type="radio" name="alarma" value="Sí" checked><span><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#bell-ring"/></svg>Con alarma</span></label>
+              <label class="sx-chip"><input type="radio" name="alarma" value="No"><span>Solo cámaras</span></label>
+            </div>
+          </fieldset>
+
+          <!-- 4. Celular -->
+          <fieldset class="sx-coti-paso">
+            <legend class="sx-coti-legend"><span class="sx-coti-n">4</span> ¿Querés verlo desde el celular?</legend>
+            <div class="sx-chips sx-chips--2">
+              <label class="sx-chip"><input type="radio" name="celular" value="Sí" checked><span><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#smartphone"/></svg>En el celular</span></label>
+              <label class="sx-chip"><input type="radio" name="celular" value="No"><span>No hace falta</span></label>
+            </div>
+          </fieldset>
+
+          <!-- 5. Localidad (opcional) -->
+          <div class="sx-coti-paso">
+            <label for="sx-coti-localidad" class="sx-coti-legend"><span class="sx-coti-n">5</span> Localidad <span class="sx-opcional">(opcional)</span></label>
+            <div class="sx-select-wrap">
+              <select id="sx-coti-localidad" name="localidad" class="sx-input">
+                <option value="">Elegí tu localidad</option>
+                <!-- opciones desde config.zona.localidades + "Otra" -->
+              </select>
+              <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#chevron-down"/></svg>
+            </div>
+            <label for="sx-coti-otra" class="sr-only">Escribí tu localidad</label>
+            <input id="sx-coti-otra" name="otra" type="text" class="sx-input mt-3" placeholder="Escribí tu localidad" autocomplete="address-level2" maxlength="60" hidden>
+          </div>
+        </form>
+
+        <!-- Resumen en vivo -->
+        <aside class="sx-coti-resumen reveal" aria-labelledby="sx-coti-res-titulo">
+          <div class="sx-coti-res-card">
+            <p class="sx-coti-res-eyebrow"><span class="sx-dot-online" aria-hidden="true"></span> Resumen en vivo</p>
+            <h3 id="sx-coti-res-titulo" class="sx-coti-res-titulo">Tu kit Palser</h3>
+            <div class="sx-coti-camgrid" id="sx-coti-camgrid" aria-hidden="true"></div>
+            <dl class="sx-coti-res-lista" id="sx-coti-resumen" aria-live="polite">
+              <div><dt>Lugar</dt><dd data-r="lugar">Casa</dd></div>
+              <div><dt>Cámaras</dt><dd data-r="camaras">4</dd></div>
+              <div><dt>Alarma</dt><dd data-r="alarma">Sí</dd></div>
+              <div><dt>Ver desde el celular</dt><dd data-r="celular">Sí</dd></div>
+              <div><dt>Localidad</dt><dd data-r="localidad">A definir</dd></div>
+            </dl>
+            <p class="sx-coti-nota">Sin precios acá: cada lugar es distinto. Te pasamos un presupuesto claro antes de empezar.</p>
+            <a id="sx-coti-enviar" href="https://wa.me/5491165870522" class="btn btn-primary btn-lg sx-coti-btn" target="_blank" rel="noopener">
+              <svg class="ico h-5 w-5" aria-hidden="true"><use href="assets/icons.svg#whatsapp"/></svg>
+              Enviar mi kit por WhatsApp
+            </a>
+            <p id="sx-coti-respaldo" class="sx-coti-respaldo" hidden>
+              ¿No se abrió WhatsApp? <a id="sx-coti-respaldo-link" href="https://wa.me/5491165870522" target="_blank" rel="noopener">Tocá acá para enviar tu kit</a>
+            </p>
+          </div>
+        </aside>
+      </div>
+      <noscript><p class="sx-wrap sx-noscript">Para usar el cotizador activá JavaScript, o escribinos directo por WhatsApp al 11 6587-0522.</p></noscript>
+    </section>
+        <!-- ===================== COMPARATIVA: CON PALSER VS. SIN PROTECCIÓN (agente 3) =====================
+         Ítems sin promesas exageradas. Editar acá si cambia algo del servicio. -->
+    <section id="comparativa" class="section sx-comp" aria-labelledby="sx-comp-titulo">
+      <div class="section-head reveal">
+        <p class="eyebrow">La diferencia</p>
+        <h2 id="sx-comp-titulo" class="section-title">Con Palser vs. sin protección</h2>
+        <p class="section-sub">No se trata de llenar de equipos tu casa: se trata de saber qué pasa y poder reaccionar a tiempo.</p>
+      </div>
+
+      <div class="sx-wrap sx-comp-wrap reveal">
+        <table class="sx-comp-tabla">
+          <caption class="sr-only">Comparación entre tener un sistema instalado por Palser y no tener protección</caption>
+          <thead>
+            <tr>
+              <th scope="col"><span class="sr-only">Qué tenés</span></th>
+              <th scope="col" class="sx-comp-col-si"><span class="sx-comp-logo">Con Palser</span></th>
+              <th scope="col" class="sx-comp-col-no">Sin protección</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><span class="sx-comp-item"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#smartphone"/></svg>Ver tu casa o comercio desde el celular</span></th><td class="sx-si"><span class="sx-mark" aria-hidden="true"></span><span class="sr-only">Sí</span></td><td class="sx-no"><span class="sx-mark" aria-hidden="true"></span><span class="sr-only">No</span></td></tr>
+            <tr><th scope="row"><span class="sx-comp-item"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#bell-ring"/></svg>Aviso al celular si alguien entra</span></th><td class="sx-si"><span class="sx-mark" aria-hidden="true"></span><span class="sr-only">Sí</span></td><td class="sx-no"><span class="sx-mark" aria-hidden="true"></span><span class="sr-only">No</span></td></tr>
+            <tr><th scope="row"><span class="sx-comp-item"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#video"/></svg>Grabación de lo que pasa, para revisarla después</span></th><td class="sx-si"><span class="sx-mark" aria-hidden="true"></span><span class="sr-only">Sí</span></td><td class="sx-no"><span class="sx-mark" aria-hidden="true"></span><span class="sr-only">No</span></td></tr>
+            <tr><th scope="row"><span class="sx-comp-item"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#users"/></svg>Un solo equipo para cámaras, aire y electricidad</span></th><td class="sx-si"><span class="sx-mark" aria-hidden="true"></span><span class="sr-only">Sí</span></td><td class="sx-no"><span class="sx-mark" aria-hidden="true"></span><span class="sr-only">No</span></td></tr>
+            <tr><th scope="row"><span class="sx-comp-item"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#clipboard-check"/></svg>Instalación prolija y probada antes de irnos</span></th><td class="sx-si"><span class="sx-mark" aria-hidden="true"></span><span class="sr-only">Sí</span></td><td class="sx-no"><span class="sx-mark" aria-hidden="true"></span><span class="sr-only">No</span></td></tr>
+            <tr><th scope="row"><span class="sx-comp-item"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#headset"/></svg>Asesoramiento para elegir lo que de verdad necesitás</span></th><td class="sx-si"><span class="sx-mark" aria-hidden="true"></span><span class="sr-only">Sí</span></td><td class="sx-no"><span class="sx-mark" aria-hidden="true"></span><span class="sr-only">No</span></td></tr>
+            <tr><th scope="row"><span class="sx-comp-item"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#badge-check"/></svg>Garantía en equipos y mano de obra</span></th><td class="sx-si"><span class="sx-mark" aria-hidden="true"></span><span class="sr-only">Sí</span></td><td class="sx-no"><span class="sx-mark" aria-hidden="true"></span><span class="sr-only">No</span></td></tr>
+          </tbody>
+        </table>
+        <div class="sx-comp-cta">
+          <a href="https://wa.me/5491165870522" data-wa="Hola Palser, quiero proteger mi casa o comercio" data-wa-label="Comparativa" class="btn btn-primary btn-lg sx-btn-block-m">
+            <svg class="ico h-5 w-5" aria-hidden="true"><use href="assets/icons.svg#whatsapp"/></svg>
+            Quiero estar protegido
+          </a>
+        </div>
+      </div>
+    </section>
+    <div class="dx-sep dx-sep--diagonal" aria-hidden="true"></div>
+        <!-- ===================== NÚMEROS + NOSOTROS ===================== -->
     <section id="nosotros" class="section relative overflow-hidden bg-surface/40">
       <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-2 lg:px-8">
         <div class="reveal">
@@ -286,8 +584,7 @@
         </dl>
       </div>
     </section>
-
-    <!-- ===================== 8. PARA QUIÉN ===================== -->
+        <!-- ===================== PARA QUIÉN ===================== -->
     <section class="section">
       <div class="section-head reveal">
         <p class="eyebrow">Para quién</p>
@@ -300,56 +597,233 @@
         <li class="audience reveal"><svg class="ico"><use href="assets/icons.svg#users"/></svg><h3>Barrios y consorcios</h3><p>Seguridad para espacios comunes.</p></li>
       </ul>
     </section>
-
-    <!-- ===================== 9. TESTIMONIOS ===================== -->
-    <section class="section bg-surface/40">
-      <div class="section-head reveal">
-        <p class="eyebrow">Testimonios</p>
-        <h2 class="section-title">Lo que dicen nuestros clientes</h2>
-      </div>
-      <div class="mx-auto mt-12 grid max-w-7xl gap-5 px-5 md:grid-cols-3 lg:px-8">
-        <!-- REEMPLAZAR con reseñas reales del cliente -->
-        <figure class="testimonial reveal">
-          <blockquote>“Acá va una reseña real de un cliente.”</blockquote>
-          <figcaption>Nombre del cliente · Localidad</figcaption>
-        </figure>
-        <!-- REEMPLAZAR con reseñas reales del cliente -->
-        <figure class="testimonial reveal">
-          <blockquote>“Acá va una reseña real de un cliente.”</blockquote>
-          <figcaption>Nombre del cliente · Localidad</figcaption>
-        </figure>
-        <!-- REEMPLAZAR con reseñas reales del cliente -->
-        <figure class="testimonial reveal">
-          <blockquote>“Acá va una reseña real de un cliente.”</blockquote>
-          <figcaption>Nombre del cliente · Localidad</figcaption>
-        </figure>
+        <!-- ===================== REEL DESTACADO (agente 3) =====================
+         REEMPLAZAR por un reel real: completar PALSER_CONFIG.reel en config.js
+         (url = link del reel en Instagram; video = mp4 local opcional; poster = imagen de portada).
+         Si no hay video se muestra una foto de config con botón play que abre Instagram. -->
+    <section id="reel" class="section sx-reel" aria-labelledby="sx-reel-titulo">
+      <div class="sx-wrap sx-reel-layout">
+        <div class="sx-reel-tel-wrap reveal">
+          <div class="sx-reel-glow" aria-hidden="true"></div>
+          <div class="sx-tel">
+            <div class="sx-tel-isla" aria-hidden="true"></div>
+            <div class="sx-tel-pantalla" data-sx-reel>
+              <!-- Contenido generado por JS (video o foto + play). Respaldo sin JS: -->
+              <a class="sx-reel-play" href="https://www.instagram.com/palserseguridad" target="_blank" rel="noopener" aria-label="Ver el reel en Instagram (se abre en otra pestaña)">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+              </a>
+            </div>
+            <div class="sx-tel-ui" aria-hidden="true">
+              <span class="sx-tel-ui-top"><svg class="ico"><use href="assets/icons.svg#instagram"/></svg>Reels</span>
+              <span class="sx-tel-ui-user"><img src="public/logo-icono.png" alt="" width="28" height="28" loading="lazy">palserseguridad</span>
+            </div>
+          </div>
+        </div>
+        <div class="sx-reel-texto reveal">
+          <p class="eyebrow"><svg class="ico h-4 w-4" aria-hidden="true"><use href="assets/icons.svg#instagram"/></svg> Reel destacado</p>
+          <h2 id="sx-reel-titulo" class="sx-h2">Mirá cómo trabajamos, de principio a fin</h2>
+          <p class="sx-lead">En nuestro Instagram subimos instalaciones reales: cámaras, alarmas, aires y tableros. Así vas a ver cómo dejamos cada trabajo antes de irnos.</p>
+          <ul class="sx-reel-lista">
+            <li><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#check"/></svg>Instalaciones paso a paso</li>
+            <li><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#check"/></svg>Consejos de seguridad</li>
+            <li><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#check"/></svg>Trabajos en Zona Norte</li>
+          </ul>
+          <a class="btn btn-ghost btn-lg sx-btn-ig sx-btn-block-m" data-sx-ig href="https://www.instagram.com/palserseguridad" target="_blank" rel="noopener">
+            <svg class="ico h-5 w-5" aria-hidden="true"><use href="assets/icons.svg#instagram"/></svg>
+            <span>Ver más en <span data-sx-ig-user>@palserseguridad</span></span>
+          </a>
+        </div>
       </div>
     </section>
+        <!-- ===================== TESTIMONIOS (agente 3) =====================
+         REEMPLAZAR con reseñas reales del cliente (con permiso), en PALSER_CONFIG.testimonios:
+         { texto: '...', nombre: 'Nombre', localidad: 'San Isidro', estrellas: 5 }
+         Mientras la lista esté vacía se ven 3 tarjetas MARCADOR con estrellas grises
+         (a propósito: no simulan ninguna calificación). NO inventar nombres ni reseñas. -->
+    <section id="testimonios" class="section sx-testi" aria-labelledby="sx-testi-titulo">
+      <svg width="0" height="0" class="sx-sprite" aria-hidden="true" focusable="false">
+        <symbol id="sx-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></symbol>
+        <symbol id="sx-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      </svg>
+      <div class="section-head reveal">
+        <p class="eyebrow">Lo que dicen nuestros clientes</p>
+        <h2 id="sx-testi-titulo" class="section-title">Opiniones de clientes</h2>
+        <p class="section-sub">Muy pronto vas a leer acá las experiencias de vecinos y comercios de Zona Norte que ya trabajaron con nosotros.</p>
+      </div>
 
-    <!-- ===================== 10. INSTAGRAM ===================== -->
-    <section class="section">
+      <div class="sx-wrap sx-carrusel reveal" data-sx-carrusel>
+        <ul class="sx-car-pista" data-sx-pista tabindex="0" aria-label="Opiniones de clientes. Usá las flechas del teclado para moverte.">
+          <!-- REEMPLAZAR con reseñas reales del cliente -->
+          <li class="sx-testi-card sx-testi-card--marcador">
+            <div class="sx-estrellas sx-estrellas--gris" role="img" aria-label="Sin calificación todavía"><svg><use href="#sx-star"/></svg><svg><use href="#sx-star"/></svg><svg><use href="#sx-star"/></svg><svg><use href="#sx-star"/></svg><svg><use href="#sx-star"/></svg></div>
+            <p class="sx-testi-texto">Acá va una reseña real de un cliente.</p>
+            <p class="sx-testi-autor"><span class="sx-testi-avatar" aria-hidden="true">?</span><span>Nombre del cliente<small>Localidad</small></span></p>
+          </li>
+          <li class="sx-testi-card sx-testi-card--marcador">
+            <div class="sx-estrellas sx-estrellas--gris" role="img" aria-label="Sin calificación todavía"><svg><use href="#sx-star"/></svg><svg><use href="#sx-star"/></svg><svg><use href="#sx-star"/></svg><svg><use href="#sx-star"/></svg><svg><use href="#sx-star"/></svg></div>
+            <p class="sx-testi-texto">Acá va una reseña real de un cliente.</p>
+            <p class="sx-testi-autor"><span class="sx-testi-avatar" aria-hidden="true">?</span><span>Nombre del cliente<small>Localidad</small></span></p>
+          </li>
+          <li class="sx-testi-card sx-testi-card--marcador">
+            <div class="sx-estrellas sx-estrellas--gris" role="img" aria-label="Sin calificación todavía"><svg><use href="#sx-star"/></svg><svg><use href="#sx-star"/></svg><svg><use href="#sx-star"/></svg><svg><use href="#sx-star"/></svg><svg><use href="#sx-star"/></svg></div>
+            <p class="sx-testi-texto">Acá va una reseña real de un cliente.</p>
+            <p class="sx-testi-autor"><span class="sx-testi-avatar" aria-hidden="true">?</span><span>Nombre del cliente<small>Localidad</small></span></p>
+          </li>
+        </ul>
+        <div class="sx-car-nav">
+          <button type="button" class="sx-car-btn sx-car-btn--prev" data-sx-prev aria-label="Opinión anterior"><svg aria-hidden="true"><use href="#sx-chev"/></svg></button>
+          <span class="sx-car-pos" data-sx-pos aria-hidden="true"></span>
+          <button type="button" class="sx-car-btn" data-sx-next aria-label="Opinión siguiente"><svg aria-hidden="true"><use href="#sx-chev"/></svg></button>
+        </div>
+      </div>
+
+      <p class="sx-testi-invita reveal">¿Ya trabajamos juntos? <a href="https://wa.me/5491165870522" data-wa="Hola Palser, quiero dejarles mi opinión sobre el trabajo que hicieron" data-wa-label="Testimonios">Contanos tu experiencia por WhatsApp</a></p>
+    </section>
+        <!-- ===================== TIPS DE SEGURIDAD (agente 3) =====================
+         El texto completo está acá para SEO. Si PALSER_CONFIG.tips tiene datos, el JS vuelve a
+         generar estas tarjetas desde config (config manda). Al tocar una tarjeta se abre el modal
+         (parts/modal-tips.html) con todos los puntos. -->
+    <section id="tips" class="section sx-tips" aria-labelledby="sx-tips-titulo">
+      <div class="section-head reveal">
+        <p class="eyebrow">Tips de seguridad</p>
+        <h2 id="sx-tips-titulo" class="section-title">Consejos simples que marcan la diferencia</h2>
+        <p class="section-sub">Lo que aprendimos en más de 20 años instalando cámaras y alarmas en Zona Norte, explicado fácil.</p>
+      </div>
+      <div class="sx-wrap sx-tips-grid sx-desliza" data-sx-tips tabindex="0" role="region" aria-label="Tips de seguridad">
+        <article class="sx-tip reveal" data-tip="vacaciones">
+          <span class="sx-tip-num" aria-hidden="true">01</span>
+          <div class="sx-tip-ico"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#house"/></svg></div>
+          <h3 class="sx-tip-titulo">Cómo dejar tu casa segura en vacaciones</h3>
+          <p class="sx-tip-resumen">Cinco cosas para revisar antes de irte.</p>
+          <ul class="sx-tip-puntos">
+            <li>Simulá presencia con luces programadas.</li>
+            <li>Pedí a alguien de confianza que retire la correspondencia.</li>
+            <li>No publiques el viaje en redes mientras estás afuera.</li>
+            <li>Revisá que la alarma y las cámaras funcionen y que el aviso llegue al celular.</li>
+            <li>Cortá el gas y desenchufá lo que no sea necesario.</li>
+          </ul>
+          <button type="button" class="sx-tip-btn" data-sx-tip-abrir>Leer el tip completo <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#arrow-right"/></svg></button>
+        </article>
+        <article class="sx-tip reveal" data-tip="camaras">
+          <span class="sx-tip-num" aria-hidden="true">02</span>
+          <div class="sx-tip-ico"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#cctv"/></svg></div>
+          <h3 class="sx-tip-titulo">Dónde poner las cámaras de tu casa</h3>
+          <p class="sx-tip-resumen">Los puntos que más conviene cubrir.</p>
+          <ul class="sx-tip-puntos">
+            <li>Puerta de entrada y portón: es por donde entra la mayoría.</li>
+            <li>Patio trasero y accesos laterales.</li>
+            <li>Altura de 2,5 a 3 m, fuera del alcance de la mano.</li>
+            <li>Evitá apuntar directo al sol o a luces fuertes.</li>
+            <li>Una cámara que vea el exterior desde adentro también suma.</li>
+          </ul>
+          <button type="button" class="sx-tip-btn" data-sx-tip-abrir>Leer el tip completo <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#arrow-right"/></svg></button>
+        </article>
+        <article class="sx-tip reveal" data-tip="comercio">
+          <span class="sx-tip-num" aria-hidden="true">03</span>
+          <div class="sx-tip-ico"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#store"/></svg></div>
+          <h3 class="sx-tip-titulo">5 errores de seguridad en comercios</h3>
+          <p class="sx-tip-resumen">Lo que más vemos al hacer relevamientos.</p>
+          <ul class="sx-tip-puntos">
+            <li>Cámaras que no cubren la caja ni la puerta.</li>
+            <li>Grabador a la vista y sin protección.</li>
+            <li>Alarma instalada pero sin uso diario.</li>
+            <li>Contraseñas de fábrica en cámaras y grabador.</li>
+            <li>Nadie revisa si las cámaras siguen grabando.</li>
+          </ul>
+          <button type="button" class="sx-tip-btn" data-sx-tip-abrir>Leer el tip completo <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#arrow-right"/></svg></button>
+        </article>
+      </div>
+      <p class="sx-desliza-hint" aria-hidden="true">Deslizá para ver los 3 tips →</p>
+    </section>
+        <!-- ===================== MARCAS CON LAS QUE TRABAJAMOS (agente 3) =====================
+         REEMPLAZAR: marcas confirmadas por el cliente.
+         Se completan en PALSER_CONFIG.marcas (config.js), ej.: marcas: ['Marca A', 'Marca B'].
+         Si la lista está vacía la sección queda oculta (no se muestra nada).
+         Solo nombres en texto: no usar logos de terceros sin permiso. -->
+    <section id="marcas" class="sx-marcas" aria-labelledby="sx-marcas-titulo" hidden>
+      <div class="sx-wrap">
+        <h2 id="sx-marcas-titulo" class="sx-marcas-titulo">Trabajamos con marcas reconocidas</h2>
+        <div class="sx-marcas-cinta">
+          <ul class="sx-marcas-lista" data-sx-marcas></ul>
+        </div>
+      </div>
+    </section>
+        <!-- ===================== ZONA DE COBERTURA (agente 3) =====================
+         Localidades desde PALSER_CONFIG.zona.localidades (REEMPLAZAR: confirmar las reales).
+         El mapa de Google NO carga de entrada: se muestra una "fachada" (mapa dibujado en SVG)
+         y recién al tocar "Ver mapa" se inserta el iframe (mejor rendimiento). -->
+    <section id="cobertura" class="section sx-cob" aria-labelledby="sx-cob-titulo">
+      <div class="sx-wrap sx-cob-layout">
+        <div class="sx-cob-texto reveal">
+          <p class="eyebrow"><svg class="ico h-4 w-4" aria-hidden="true"><use href="assets/icons.svg#map-pin"/></svg> Zona de cobertura</p>
+          <h2 id="sx-cob-titulo" class="sx-h2">Trabajamos en toda <span class="sx-txt-red" data-sx-zona-nombre>Zona Norte</span> del Gran Buenos Aires</h2>
+          <p class="sx-lead">Vamos a tu casa, comercio o empresa para hacer el relevamiento, la instalación y el service. Estas son las localidades donde más trabajamos:</p>
+          <ul class="sx-cob-lista" data-sx-localidades>
+            <li>Vicente López</li><li>San Isidro</li><li>San Fernando</li><li>Tigre</li><li>Escobar</li><li>Pilar</li><li>San Martín</li><li>Malvinas Argentinas</li><li>San Miguel</li>
+          </ul>
+          <p class="sx-cob-nota">¿No ves tu localidad? <a href="https://wa.me/5491165870522" data-wa="Hola Palser, ¿trabajan en mi localidad?" data-wa-label="Cobertura">Escribinos igual y lo vemos</a>.</p>
+        </div>
+
+        <div class="sx-cob-mapa reveal" data-sx-mapa-google>
+          <div class="sx-cob-fachada">
+            <div class="sx-cob-svg" data-sx-mapa="grande" aria-hidden="true"></div>
+            <div class="sx-cob-fachada-pie">
+              <span><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#map-pin"/></svg> Zona Norte · GBA</span>
+              <button type="button" class="btn btn-primary" data-sx-ver-mapa>
+                Ver mapa
+                <svg class="ico h-5 w-5" aria-hidden="true"><use href="assets/icons.svg#arrow-right"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+        <!-- ===================== GARANTÍA Y RESPALDO (agente 3) =====================
+         Textos de garantía desde PALSER_CONFIG.garantia y años desde PALSER_CONFIG.experienciaAnios.
+         REEMPLAZAR: plazos reales de garantía (equipos y mano de obra) cuando el cliente los confirme.
+         NO agregar certificaciones ni habilitaciones que no estén confirmadas. -->
+    <section id="garantia" class="section sx-gar" aria-labelledby="sx-gar-titulo">
+      <div class="sx-wrap sx-gar-layout">
+        <div class="sx-gar-emblema reveal" aria-hidden="true">
+          <div class="sx-gar-escudo">
+            <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#shield-check"/></svg>
+          </div>
+          <span class="sx-gar-anillo"></span><span class="sx-gar-anillo sx-gar-anillo--2"></span>
+        </div>
+        <div>
+          <div class="sx-gar-head reveal">
+            <p class="eyebrow">Garantía y respaldo</p>
+            <h2 id="sx-gar-titulo" class="sx-h2">Trabajos que dan tranquilidad, antes y después</h2>
+            <p class="sx-lead">No desaparecemos cuando termina la instalación: si algo falla, estamos.</p>
+          </div>
+          <ul class="sx-gar-grid">
+            <li class="sx-gar-item reveal"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#badge-check"/></svg><div><h3>Equipos con garantía</h3><p data-sx-gar="equipos">Garantía oficial del fabricante en todos los equipos.</p></div></li>
+            <li class="sx-gar-item reveal"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#wrench"/></svg><div><h3>Mano de obra garantizada</h3><p data-sx-gar="manoDeObra">Garantía sobre nuestra mano de obra.</p></div></li>
+            <li class="sx-gar-item reveal"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#calendar-check"/></svg><div><h3>Más de <span data-sx-anios>20</span> años</h3><p>De experiencia en seguridad electrónica, refrigeración y electricidad.</p></div></li>
+            <li class="sx-gar-item reveal"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#file-text"/></svg><div><h3>Presupuesto claro</h3><p>Sabés qué se instala y cuánto cuesta antes de empezar.</p></div></li>
+            <li class="sx-gar-item reveal"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#clipboard-check"/></svg><div><h3>Probado antes de irnos</h3><p>Probamos todo con vos y te explicamos cómo se usa.</p></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+        <!-- ===================== INSTAGRAM ===================== -->
+    <section id="instagram" class="section" aria-labelledby="gx-ig-titulo">
       <div class="section-head reveal">
         <p class="eyebrow">Instagram</p>
-        <h2 class="section-title">Seguinos en Instagram</h2>
+        <h2 id="gx-ig-titulo" class="section-title">Seguinos en Instagram</h2>
         <p class="section-sub">Trabajos, tips de seguridad y novedades en <strong class="text-fg">@palserseguridad</strong>.</p>
       </div>
-      <!-- REEMPLAZAR: usar 6 fotos de publicaciones reales (cuadradas) -->
-      <div class="mx-auto mt-10 grid max-w-5xl grid-cols-3 gap-2 px-5 sm:gap-3 lg:grid-cols-6 lg:px-8">
-        <a class="ig-tile reveal" href="https://www.instagram.com/palserseguridad" target="_blank" rel="noopener" aria-label="Ver publicación en Instagram"><img src="public/fotos/trabajo-1.svg" alt="" loading="lazy" width="300" height="300"></a>
-        <a class="ig-tile reveal" href="https://www.instagram.com/palserseguridad" target="_blank" rel="noopener" aria-label="Ver publicación en Instagram"><img src="public/fotos/trabajo-3.svg" alt="" loading="lazy" width="300" height="300"></a>
-        <a class="ig-tile reveal" href="https://www.instagram.com/palserseguridad" target="_blank" rel="noopener" aria-label="Ver publicación en Instagram"><img src="public/fotos/trabajo-2.svg" alt="" loading="lazy" width="300" height="300"></a>
-        <a class="ig-tile reveal" href="https://www.instagram.com/palserseguridad" target="_blank" rel="noopener" aria-label="Ver publicación en Instagram"><img src="public/fotos/trabajo-4.svg" alt="" loading="lazy" width="300" height="300"></a>
-        <a class="ig-tile reveal" href="https://www.instagram.com/palserseguridad" target="_blank" rel="noopener" aria-label="Ver publicación en Instagram"><img src="public/fotos/trabajo-6.svg" alt="" loading="lazy" width="300" height="300"></a>
-        <a class="ig-tile reveal" href="https://www.instagram.com/palserseguridad" target="_blank" rel="noopener" aria-label="Ver publicación en Instagram"><img src="public/fotos/trabajo-5.svg" alt="" loading="lazy" width="300" height="300"></a>
-      </div>
-      <div class="mt-8 text-center">
-        <a href="https://www.instagram.com/palserseguridad" target="_blank" rel="noopener" class="btn btn-ghost">
-          <svg class="ico h-5 w-5"><use href="assets/icons.svg#instagram"/></svg> Ir a @palserseguridad
+      <!-- REEMPLAZAR por fotos de publicaciones reales de @palserseguridad (hoy usa fotos provisorias de PALSER_CONFIG.fotos) -->
+      <div class="gx-ig" data-gx-ig></div>
+      <div class="gx-ig-cta">
+        <a class="btn btn-ghost btn-lg" data-gx-ig-link href="https://www.instagram.com/palserseguridad" target="_blank" rel="noopener">
+          <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#instagram"/></svg>
+          Seguinos <span data-gx-ig-usuario>@palserseguridad</span>
         </a>
       </div>
     </section>
-
-    <!-- ===================== 11. PREGUNTAS FRECUENTES ===================== -->
+    <div class="dx-sep dx-sep--onda" aria-hidden="true"></div>
+        <!-- ===================== PREGUNTAS FRECUENTES ===================== -->
     <section class="section bg-surface/40">
       <div class="section-head reveal">
         <p class="eyebrow">Preguntas frecuentes</p>
@@ -382,8 +856,29 @@
         </details>
       </div>
     </section>
-
-    <!-- ===================== 12. CONTACTO ===================== -->
+        <!-- ===================== CTA FINAL (agente 3) =====================
+         Foto nocturna de fondo (id en data-sx-foto, de PALSER_CONFIG.fotos) con overlay oscuro.
+         Si la foto no carga queda un fondo degradado. REEMPLAZAR por foto real nocturna de un trabajo. -->
+    <section id="cta-final" class="sx-cta" aria-labelledby="sx-cta-titulo">
+      <div class="sx-cta-bg" aria-hidden="true">
+        <img class="sx-img" data-sx-foto="f12" src="public/fotos/web/foto-12-600.webp" srcset="public/fotos/web/foto-12-600.webp 600w, public/fotos/web/foto-12.webp 1600w" sizes="100vw" width="1600" height="1067" alt="" loading="lazy" decoding="async">
+      </div>
+      <div class="sx-cta-overlay" aria-hidden="true"></div>
+      <div class="sx-cta-scan" aria-hidden="true"></div>
+      <div class="sx-wrap sx-cta-in">
+        <p class="eyebrow reveal"><span class="live-dot"></span> Es ahora</p>
+        <h2 id="sx-cta-titulo" class="sx-cta-titulo reveal">¿Tu casa está protegida <span>esta noche?</span></h2>
+        <p class="sx-cta-sub reveal">Contanos qué necesitás y te armamos un presupuesto a medida. Sin vueltas y sin compromiso.</p>
+        <div class="reveal">
+          <a href="https://wa.me/5491165870522" data-wa="Hola Palser, quiero proteger mi casa" data-wa-label="CTA final" class="btn btn-primary btn-lg sx-cta-btn">
+            <svg class="ico h-6 w-6" aria-hidden="true"><use href="assets/icons.svg#whatsapp"/></svg>
+            Hablemos por WhatsApp
+          </a>
+          <p class="sx-cta-tel">o escribinos al <strong data-sx-wa-visible>11 6587-0522</strong></p>
+        </div>
+      </div>
+    </section>
+        <!-- ===================== CONTACTO ===================== -->
     <section id="contacto" class="section">
       <div class="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-[.9fr_1.1fr] lg:px-8">
         <div class="reveal">
@@ -426,53 +921,152 @@
             </label>
           </div>
           <label class="field mt-4"><span>Mensaje</span><textarea name="mensaje" rows="4" placeholder="Contanos brevemente qué necesitás (opcional)"></textarea></label>
-          <p id="form-error" class="mt-3 hidden text-sm text-red-light" role="alert">Completá nombre, teléfono, zona y servicio.</p>
+          <p id="form-error" class="form-aviso form-aviso--error mt-4 hidden" role="alert"></p>
           <button type="submit" class="btn btn-primary btn-lg mt-6 w-full">
             <svg class="ico h-5 w-5"><use href="assets/icons.svg#whatsapp"/></svg> Enviar por WhatsApp
           </button>
           <!-- Respaldo: si el navegador bloquea la ventana nueva, aparece este botón con el mensaje listo -->
-          <a id="form-wa" href="#" target="_blank" rel="noopener" class="btn btn-ghost mt-3 hidden w-full">Abrir WhatsApp con tu consulta</a>
+          <!-- Confirmación: se muestra después de enviar (role=status para lectores de pantalla) -->
+          <div id="form-ok" class="form-aviso form-aviso--ok mt-4 hidden" role="status" tabindex="-1">
+            <p><strong>¡Listo, {nombre}!</strong> Te abrimos WhatsApp con tu consulta ya escrita: solo tenés que tocar <em>Enviar</em>. Te respondemos lo antes posible.</p>
+          </div>
+          <a id="form-wa" href="https://wa.me/5491165870522" target="_blank" rel="noopener" class="btn btn-ghost mt-3 hidden w-full">¿No se abrió? Abrir WhatsApp con tu consulta</a>
         </form>
       </div>
     </section>
   </main>
 
-  <!-- ===================== 13. FOOTER ===================== -->
-  <footer class="border-t border-line bg-black/40">
-    <div class="mx-auto grid max-w-7xl gap-10 px-5 py-14 md:grid-cols-3 lg:px-8">
-      <div>
-        <img src="public/logo.png" alt="Palser Servicios Integrales" width="200" height="145" loading="lazy" class="h-auto w-44">
-      </div>
-      <div>
-        <h3 class="footer-title">Contacto</h3>
-        <ul class="mt-4 space-y-2 text-sm text-muted">
-          <li><a class="hover:text-fg" href="https://wa.me/5491165870522" data-wa data-wa-label="Footer">WhatsApp 11 6587-0522</a></li>
-          <li><a class="hover:text-fg" href="mailto:palserseguridad@gmail.com">palserseguridad@gmail.com</a></li>
-          <li>Zona Norte · Gran Buenos Aires</li>
-        </ul>
-      </div>
-      <div>
-        <h3 class="footer-title">Seguinos</h3>
-        <div class="mt-4 flex gap-3">
-          <a href="https://www.instagram.com/palserseguridad" target="_blank" rel="noopener" class="social" aria-label="Instagram"><svg class="ico"><use href="assets/icons.svg#instagram"/></svg></a>
-          <a href="https://wa.me/5491165870522" data-wa data-wa-label="Footer icono" class="social" aria-label="WhatsApp"><svg class="ico"><use href="assets/icons.svg#whatsapp"/></svg></a>
+    <!-- ===================== FOOTER (agente 4) =====================
+       Datos iguales a assets/js/config.js (si cambian allá, actualizarlos acá). -->
+  <footer class="dx-footer">
+    <div class="dx-footer-linea" aria-hidden="true"></div>
+    <div class="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-10 px-5 pb-12 pt-14 lg:grid-cols-[1.3fr_.8fr_1fr_1.1fr] lg:gap-12 lg:px-8">
+      <!-- Marca -->
+      <div class="col-span-2 lg:col-span-1">
+        <img src="public/logo.png" alt="Palser Servicios Integrales" width="800" height="580" loading="lazy" decoding="async" class="h-auto w-40">
+        <p class="mt-5 max-w-xs text-sm leading-relaxed text-muted">
+          Seguridad electrónica, refrigeración y electricidad para hogares y comercios de Zona Norte. Un solo equipo para todo.
+        </p>
+        <div class="mt-6 flex gap-3">
+          <a href="https://www.instagram.com/palserseguridad" target="_blank" rel="noopener" class="social" aria-label="Instagram de Palser (se abre en otra pestaña)"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#instagram"/></svg></a>
+          <a href="https://wa.me/5491165870522" data-wa data-wa-label="Footer icono" class="social" aria-label="Escribinos por WhatsApp"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#whatsapp"/></svg></a>
+          <a href="mailto:palserseguridad@gmail.com" class="social" aria-label="Enviar un email a Palser"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#mail"/></svg></a>
         </div>
       </div>
+
+      <!-- Secciones -->
+      <nav aria-label="Secciones del sitio">
+        <h2 class="footer-title">Secciones</h2>
+        <ul class="mt-5 space-y-1 text-sm">
+          <li><a class="dx-footer-link" href="#servicios">Servicios</a></li>
+          <li><a class="dx-footer-link" href="#trabajos">Trabajos</a></li>
+          <li><a class="dx-footer-link" href="#cotizador">Cotizador</a></li>
+          <li><a class="dx-footer-link" href="#nosotros">Nosotros</a></li>
+          <li><a class="dx-footer-link" href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <!-- Servicios (mismos nombres que config.servicios) -->
+      <div>
+        <h2 class="footer-title">Servicios</h2>
+        <ul class="mt-5 space-y-1 text-sm">
+          <li><a class="dx-footer-link" href="#servicios">Cámaras de seguridad</a></li>
+          <li><a class="dx-footer-link" href="#servicios">Alarmas</a></li>
+          <li><a class="dx-footer-link" href="#servicios">Control de acceso y porteros</a></li>
+          <li><a class="dx-footer-link" href="#servicios">Aire acondicionado</a></li>
+          <li><a class="dx-footer-link" href="#servicios">Refrigeración comercial</a></li>
+          <li><a class="dx-footer-link" href="#servicios">Electricidad</a></li>
+        </ul>
+      </div>
+
+      <!-- Contacto -->
+      <div class="col-span-2 lg:col-span-1">
+        <h2 class="footer-title">Contacto</h2>
+        <ul class="mt-5 space-y-1 text-sm">
+          <li><a class="dx-footer-dato" href="https://wa.me/5491165870522" data-wa data-wa-label="Footer"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#whatsapp"/></svg><span>WhatsApp <strong class="font-semibold text-fg">11 6587-0522</strong></span></a></li>
+          <li><a class="dx-footer-dato" href="mailto:palserseguridad@gmail.com"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#mail"/></svg><span class="break-all">palserseguridad@gmail.com</span></a></li>
+          <li><a class="dx-footer-dato" href="https://www.instagram.com/palserseguridad" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#instagram"/></svg><span>@palserseguridad</span></a></li>
+          <li><span class="dx-footer-dato"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#map-pin"/></svg><span>Zona Norte · Gran Buenos Aires</span></span></li>
+        </ul>
+      </div>
     </div>
-    <p class="border-t border-line py-6 text-center text-xs text-muted">© 2026 Palser Seguridad · Servicios Integrales</p>
+
+    <div class="border-t border-line">
+      <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 py-6 text-xs text-muted sm:flex-row lg:px-8">
+        <p>© 2026 Palser Seguridad · Servicios Integrales · <a href="creditos.html" class="underline underline-offset-2 hover:text-fg">Créditos de fotos</a></p>
+        <a href="#top" class="dx-arriba">
+          Volver arriba
+          <svg class="ico h-4 w-4 -rotate-90" aria-hidden="true"><use href="assets/icons.svg#arrow-right"/></svg>
+        </a>
+      </div>
+    </div>
   </footer>
+    <!-- ===================== FLOTANTES (agente 4) =====================
+       Progreso de lectura, cursor de escritorio, grano y WhatsApp flotante.
+       El cursor y el grano solo se activan desde main.js (clase dx-fx en <html>). -->
+  <div class="dx-progreso" aria-hidden="true"><span class="dx-progreso-barra"></span></div>
+  <div class="dx-grano" aria-hidden="true"></div>
+  <div class="dx-cursor" aria-hidden="true"><span class="dx-cursor-anillo"></span><span class="dx-cursor-punto"></span></div>
 
-  <!-- Botón flotante de WhatsApp -->
-  <a href="https://wa.me/5491165870522" data-wa data-wa-label="Botón flotante" class="wa-float" aria-label="Escribinos por WhatsApp">
-    <svg class="ico"><use href="assets/icons.svg#whatsapp"/></svg>
-  </a>
-
-  <!-- Lightbox de la galería -->
-  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
-    <button class="lightbox-close" aria-label="Cerrar"><svg class="ico"><use href="assets/icons.svg#x"/></svg></button>
-    <img src="" alt="">
+  <div class="dx-wa" id="dx-wa">
+    <div class="dx-wa-globo" id="dx-wa-globo" hidden>
+      <a href="https://wa.me/5491165870522" data-wa data-wa-label="Globo flotante" class="dx-wa-globo-txt">¿Te ayudamos a cotizar? <span aria-hidden="true">👋</span></a>
+      <button type="button" class="dx-wa-globo-x" aria-label="Cerrar mensaje"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#x"/></svg></button>
+    </div>
+    <a href="https://wa.me/5491165870522" data-wa data-wa-label="Botón flotante" class="dx-wa-btn" aria-label="Escribinos por WhatsApp">
+      <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#whatsapp"/></svg>
+    </a>
+  </div>
+    <!-- ===================== LIGHTBOX DE LA GALERÍA (lo maneja assets/js/galeria.js) ===================== -->
+  <div id="gx-lightbox" class="gx-lb" role="dialog" aria-modal="true" aria-labelledby="gx-lb-titulo" aria-describedby="gx-lb-desc" data-lenis-prevent hidden>
+    <div class="gx-lb-barra">
+      <span class="gx-lb-contador" data-gx-lb-contador aria-live="polite"></span>
+      <button type="button" class="gx-lb-btn" data-gx-lb-cerrar aria-label="Cerrar galería">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div class="gx-lb-escena" data-gx-lb-escena>
+      <button type="button" class="gx-lb-btn gx-lb-prev" data-gx-lb-prev aria-label="Foto anterior">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <span class="gx-lb-media gx-media" data-gx-lb-media>
+        <img data-gx-lb-img alt="" decoding="async">
+      </span>
+      <button type="button" class="gx-lb-btn gx-lb-next" data-gx-lb-next aria-label="Foto siguiente">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </div>
+    <div class="gx-lb-pie">
+      <h2 id="gx-lb-titulo" class="gx-lb-titulo" data-gx-lb-titulo></h2>
+      <p id="gx-lb-desc" class="gx-lb-desc" data-gx-lb-desc></p>
+    </div>
+  </div>
+    <!-- ===================== MODAL DE TIPS (agente 3) =====================
+       Lo abre cada tarjeta de #tips. Accesible: role=dialog, foco atrapado, Esc y clic afuera cierran.
+       Contenido cargado por JS desde la tarjeta elegida (assets/js/cotizador.js · bloque TIPS). -->
+  <div id="sx-modal-tips" class="sx-modal" role="dialog" aria-modal="true" aria-labelledby="sx-modal-titulo" aria-describedby="sx-modal-resumen" hidden>
+    <div class="sx-modal-fondo" data-sx-modal-cerrar></div>
+    <div class="sx-modal-panel" role="document">
+      <button type="button" class="sx-modal-x" data-sx-modal-cerrar aria-label="Cerrar tip">
+        <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#x"/></svg>
+      </button>
+      <p class="eyebrow"><svg class="ico h-4 w-4" aria-hidden="true"><use href="assets/icons.svg#lightbulb"/></svg> Tip de seguridad</p>
+      <h2 id="sx-modal-titulo" class="sx-modal-titulo" tabindex="-1">Tip</h2>
+      <p id="sx-modal-resumen" class="sx-modal-resumen"></p>
+      <ol class="sx-modal-puntos" id="sx-modal-puntos"></ol>
+      <div class="sx-modal-cta">
+        <p>¿Querés que revisemos tu casa o comercio?</p>
+        <a id="sx-modal-wa" href="https://wa.me/5491165870522" target="_blank" rel="noopener" class="btn btn-primary btn-lg">
+          <svg class="ico h-5 w-5" aria-hidden="true"><use href="assets/icons.svg#whatsapp"/></svg>
+          Consultar por WhatsApp
+        </a>
+      </div>
+    </div>
   </div>
 
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/galeria.js" defer></script>
+  <script src="assets/js/cotizador.js" defer></script>
+  <!-- @parte:scripts-extra -->
 </body>
 </html>

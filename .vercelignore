@@ -1,0 +1,9 @@
+# Lo que NO se sube a Vercel (fuentes y respaldos; el sitio publicado no los necesita)
+_v1/
+parts/
+tools/
+node_modules/
+public/fotos/originales/
+_prev-*.html
+*.md
+!entrega-cliente/

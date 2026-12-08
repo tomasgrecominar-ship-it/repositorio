@@ -79,6 +79,7 @@
     }).join('');
     grid.innerHTML = html;
     activarFundido(grid);
+    armarVerMas();
 
     var nota = $('[data-gx-nota]');
     if (nota && fotos.some(function (f) { return f.provisoria; })) nota.hidden = false;
@@ -106,6 +107,44 @@
     });
   }
 
+  /* "Ver más": en la vista inicial se muestran pocas fotos (8 en celular, 12 en pantallas grandes)
+     para que la página no se haga eterna. El resto aparece con el botón. El lightbox igual
+     recorre todas las fotos del filtro activo. */
+  var verMasBtn = null;
+  function limiteFotos() { return window.innerWidth < 768 ? 8 : 12; }
+  function marcarExtras() {
+    if (!grid) return;
+    var n = 0, lim = limiteFotos();
+    $$('.gx-item', grid).forEach(function (it) {
+      if (it.hidden) return;
+      it.classList.toggle('gx-extra', n >= lim);
+      n++;
+    });
+    if (verMasBtn) {
+      var sobran = n - lim;
+      var abierta = !grid.classList.contains('gx-recortada');
+      verMasBtn.hidden = sobran <= 0 || abierta;
+      verMasBtn.querySelector('[data-gx-vermas-n]').textContent = sobran > 0 ? ' (' + sobran + ' más)' : '';
+    }
+  }
+  function armarVerMas() {
+    grid.classList.add('gx-recortada');
+    verMasBtn = document.createElement('button');
+    verMasBtn.type = 'button';
+    verMasBtn.className = 'gx-vermas';
+    verMasBtn.innerHTML = 'Ver más trabajos<span data-gx-vermas-n></span>';
+    grid.parentNode.insertBefore(verMasBtn, grid.nextSibling);
+    verMasBtn.addEventListener('click', function () {
+      // el foco pasa a la primera foto que estaba oculta
+      var primera = $('.gx-item.gx-extra:not([hidden]) .gx-btn', grid);
+      grid.classList.remove('gx-recortada');
+      verMasBtn.hidden = true;
+      if (primera) primera.focus({ preventScroll: true });
+      if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+    });
+    marcarExtras();
+  }
+
   function aplicarFiltro(cat) {
     var visibles = 0;
     $$('.gx-item', grid).forEach(function (it) {
@@ -121,6 +160,7 @@
         visibles++;
       }
     });
+    marcarExtras();
   }
 
   function filtrar(cat) {

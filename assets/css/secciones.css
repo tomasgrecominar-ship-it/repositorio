@@ -524,3 +524,16 @@ select.sx-input option { background: #141417; color: #ECEDEF; }
 .sx-cta-btn { white-space: nowrap; }
 @media (max-width: 639px) { .sx-cta-btn { padding-left: 1.25rem; padding-right: 1.25rem; } }
 .sx-cta-titulo span { background-image: linear-gradient(180deg, #FF7A80, #FF2A35); }
+
+/* =====================================================================
+   CELULAR: servicios y tips en carrusel deslizable (acorta mucho la página).
+   En tablet y computadora siguen en grilla.
+   ===================================================================== */
+.sx-desliza-hint { display: none; }
+@media (max-width: 767.98px) {
+  .sx-desliza { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 1.25rem; padding-bottom: 1rem; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .sx-desliza::-webkit-scrollbar { display: none; }
+  .sx-desliza > * { flex: 0 0 86%; scroll-snap-align: start; }
+  .sx-desliza:focus-visible { outline: 2px solid #FF4A52; outline-offset: 4px; border-radius: 1rem; }
+  .sx-desliza-hint { display: block; margin: .25rem 0 0; text-align: center; font-size: .8rem; color: #9DA3AB; }
+}

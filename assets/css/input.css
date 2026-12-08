@@ -3,6 +3,11 @@
    Este archivo se compila a styles.css con:  npm run build:css
    Si solo cambiás textos en los HTML NO hace falta recompilar.
    ===================================================================== */
+/* Tipografías propias (servidas desde el sitio, sin depender de Google Fonts).
+   Inter y Montserrat variables, subset latino. Licencia SIL Open Font License 1.1. */
+@font-face { font-family: 'Inter'; font-style: normal; font-display: swap; font-weight: 100 900; src: url('../fonts/inter.woff2') format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-style: normal; font-display: swap; font-weight: 100 900; src: url('../fonts/montserrat.woff2') format('woff2'); }
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -37,7 +42,7 @@
   .live-dot { @apply relative inline-block h-2 w-2 rounded-full bg-red; }
   .live-dot::after { content: ""; @apply absolute inset-0 rounded-full bg-red; animation: ping 1.6s cubic-bezier(0,0,.2,1) infinite; }
 
-  .section { @apply py-20 lg:py-28; }
+  .section { @apply py-14 sm:py-20 lg:py-24; }
   .section-head { @apply mx-auto max-w-3xl px-5 text-center; }
   .section-title { @apply mt-3 text-balance text-center font-display text-3xl font-extrabold tracking-tight sm:text-4xl; }
   .section-sub { @apply mt-4 text-lg text-muted; }
@@ -172,6 +177,11 @@
   .contact-line .ico { @apply text-red-light; }
   .form-card { @apply rounded-2xl border border-line bg-surface p-6 sm:p-8; }
   .field { @apply flex flex-col gap-2 text-sm font-medium; }
+  /* Errores y confirmación del formulario */
+  .field [aria-invalid="true"] { border-color: #FF4A52 !important; box-shadow: 0 0 0 3px rgba(227,16,27,.25); }
+  .form-aviso { @apply rounded-xl border px-4 py-3 text-sm leading-relaxed; }
+  .form-aviso--error { @apply border-red/50 bg-red/10 text-fg; }
+  .form-aviso--ok { @apply border-emerald-500/40 bg-emerald-500/10 text-fg outline-none; }
   .field input, .field select, .field textarea {
     @apply w-full rounded-xl border border-line bg-ink px-4 py-3 text-base text-fg placeholder:text-muted/70 focus:border-red focus:outline-none focus:ring-2 focus:ring-red/30;
   }

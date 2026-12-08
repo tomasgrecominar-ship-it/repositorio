@@ -41,12 +41,16 @@
             </label>
           </div>
           <label class="field mt-4"><span>Mensaje</span><textarea name="mensaje" rows="4" placeholder="Contanos brevemente qué necesitás (opcional)"></textarea></label>
-          <p id="form-error" class="mt-3 hidden text-sm text-red-light" role="alert">Completá nombre, teléfono, zona y servicio.</p>
+          <p id="form-error" class="form-aviso form-aviso--error mt-4 hidden" role="alert"></p>
           <button type="submit" class="btn btn-primary btn-lg mt-6 w-full">
             <svg class="ico h-5 w-5"><use href="assets/icons.svg#whatsapp"/></svg> Enviar por WhatsApp
           </button>
           <!-- Respaldo: si el navegador bloquea la ventana nueva, aparece este botón con el mensaje listo -->
-          <a id="form-wa" href="#" target="_blank" rel="noopener" class="btn btn-ghost mt-3 hidden w-full">Abrir WhatsApp con tu consulta</a>
+          <!-- Confirmación: se muestra después de enviar (role=status para lectores de pantalla) -->
+          <div id="form-ok" class="form-aviso form-aviso--ok mt-4 hidden" role="status" tabindex="-1">
+            <p><strong>¡Listo, {nombre}!</strong> Te abrimos WhatsApp con tu consulta ya escrita: solo tenés que tocar <em>Enviar</em>. Te respondemos lo antes posible.</p>
+          </div>
+          <a id="form-wa" href="https://wa.me/5491165870522" target="_blank" rel="noopener" class="btn btn-ghost mt-3 hidden w-full">¿No se abrió? Abrir WhatsApp con tu consulta</a>
         </form>
       </div>
     </section>
