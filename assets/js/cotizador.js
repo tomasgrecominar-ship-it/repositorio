@@ -177,6 +177,8 @@
     'Del Viso': [-34.450, -58.800], 'San Martín': [-34.575, -58.537], 'Malvinas Argentinas': [-34.495, -58.700],
     'San Miguel': [-34.543, -58.712], 'José C. Paz': [-34.515, -58.768], 'Tres de Febrero': [-34.600, -58.565],
   };
+  // dónde va el nombre de cada punto para que no se pisen (por defecto arriba)
+  const ETIQUETAS = { 'San Fernando': 'izq', 'San Isidro': 'izq', 'Vicente López': 'izq', 'Olivos': 'izq', 'Martínez': 'izq', 'San Martín': 'abajo', 'San Miguel': 'abajo' };
   const MAPA = { lngMin: -58.98, lngMax: -58.40, latMax: -34.30, latMin: -34.62, w: 600, h: 380 };
   const px = (lat, lng) => [
     +((lng - MAPA.lngMin) / (MAPA.lngMax - MAPA.lngMin) * MAPA.w).toFixed(1),
@@ -195,7 +197,9 @@
     const locs = (C.zona && C.zona.localidades) || Object.keys(COORDS).slice(0, 9);
     const puntos = locs.filter((n) => COORDS[n]).map((n, i) => {
       const [x, y] = px(COORDS[n][0], COORDS[n][1]);
-      const etiqueta = grande ? `<text x="${x}" y="${y - 14}" text-anchor="middle" class="sx-mapa-txt">${esc(n)}</text>` : '';
+      const lado = ETIQUETAS[n] || 'arriba';
+      const [tx, ty, ta] = lado === 'izq' ? [x - 11, y + 4, 'end'] : lado === 'abajo' ? [x, y + 22, 'middle'] : [x, y - 14, 'middle'];
+      const etiqueta = grande ? `<text x="${tx}" y="${ty}" text-anchor="${ta}" class="sx-mapa-txt">${esc(n)}</text>` : '';
       return `<g class="sx-mapa-punto" style="--d:${(i * 0.37).toFixed(2)}s"><circle class="sx-mapa-onda" cx="${x}" cy="${y}" r="${grande ? 5 : 8}"/><circle class="sx-mapa-nucleo" cx="${x}" cy="${y}" r="${grande ? 5 : 9}"/>${etiqueta}</g>`;
     }).join('');
     cont.innerHTML = `<svg viewBox="0 0 ${MAPA.w} ${MAPA.h}" preserveAspectRatio="xMidYMid slice" class="sx-mapa" focusable="false">
