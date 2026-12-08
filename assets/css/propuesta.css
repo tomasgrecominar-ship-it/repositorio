@@ -588,3 +588,28 @@ html.pp-html {
   .pz-h2 { break-after: avoid; }
   a { color: inherit; text-decoration: none; }
 }
+
+/* ---------- Ajustes de celular (contenido más compacto) ---------- */
+.pp-stage { width: 100%; }
+@media (max-width: 639px) {
+  .pp-head { margin-bottom: 20px; }
+  .pp-card, .pp-metric { display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; align-items: start; padding: 14px 16px; }
+  .pp-card > .pp-ico-box, .pp-metric > .ico { grid-row: span 2; }
+  .pp-ico-box { width: 44px; height: 44px; }
+  .pp-metric > .ico { width: 28px; height: 28px; margin: 6px auto 0; }
+  .pp-card h3, .pp-metric h3 { margin-top: 0; font-size: 16px; }
+  .pp-card p, .pp-metric p { margin-top: 2px; font-size: 13px; }
+  .pp-grid4, .pp-grid3, .pp-funnel { gap: 10px; }
+  .pp-funnel li { display: grid; grid-template-columns: 34px 1fr; column-gap: 14px; padding: 16px; }
+  .pp-funnel li .ico { grid-row: span 2; width: 30px; height: 30px; }
+  .pp-funnel h3 { margin-top: 0; font-size: 18px; }
+  .pp-funnel p { margin-top: 2px; font-size: 13px; }
+  .pp-fn { font-size: 30px; }
+  .pp-camp { padding: 16px 18px; }
+  .pp-camp-ico { display: none; }
+  .pp-camp h3 { font-size: 18px; }
+  .pp-camp p { font-size: 13px; }
+  .pp-camp .pp-camp-goal { margin-top: 10px; padding-top: 8px; }
+  .pp-week li { padding: 10px 12px; }
+  .pp-week b { height: 40px; }
+}

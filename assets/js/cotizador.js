@@ -196,7 +196,7 @@
     const puntos = locs.filter((n) => COORDS[n]).map((n, i) => {
       const [x, y] = px(COORDS[n][0], COORDS[n][1]);
       const etiqueta = grande ? `<text x="${x}" y="${y - 14}" text-anchor="middle" class="sx-mapa-txt">${esc(n)}</text>` : '';
-      return `<g class="sx-mapa-punto" style="--d:${(i * 0.37).toFixed(2)}s"><circle class="sx-mapa-onda" cx="${x}" cy="${y}" r="5"/><circle class="sx-mapa-nucleo" cx="${x}" cy="${y}" r="${grande ? 5 : 6}"/>${etiqueta}</g>`;
+      return `<g class="sx-mapa-punto" style="--d:${(i * 0.37).toFixed(2)}s"><circle class="sx-mapa-onda" cx="${x}" cy="${y}" r="${grande ? 5 : 8}"/><circle class="sx-mapa-nucleo" cx="${x}" cy="${y}" r="${grande ? 5 : 9}"/>${etiqueta}</g>`;
     }).join('');
     cont.innerHTML = `<svg viewBox="0 0 ${MAPA.w} ${MAPA.h}" preserveAspectRatio="xMidYMid slice" class="sx-mapa" focusable="false">
       <defs>
@@ -583,7 +583,7 @@
     if (!caja || !btn) return;
     btn.addEventListener('click', () => {
       const lugar = `${Z.nombre || 'Zona Norte'}, Buenos Aires`;
-      const q = encodeURIComponent(lugar).replace(/%20/g, '+');
+      const q = encodeURIComponent(lugar).replace(/%20/g, '+').replace(/%2C/g, ',');
       caja.innerHTML = `<iframe class="sx-cob-iframe" src="https://www.google.com/maps?q=${q}&amp;output=embed" title="Mapa de ${esc(lugar)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         <a class="sx-cob-abrir" href="https://www.google.com/maps?q=${q}" target="_blank" rel="noopener">Abrir en Google Maps ${svgIco('arrow-right')}</a>`;
       caja.classList.add('sx-cob-mapa--activo');
