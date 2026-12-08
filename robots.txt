@@ -1,7 +1,11 @@
-# REEMPLAZAR: cambiar el dominio cuando esté comprado
+# REEMPLAZAR: cambiar el dominio de la línea Sitemap cuando esté comprado
 User-agent: *
 Allow: /
 Disallow: /propuesta.html
 Disallow: /presupuesto.html
+Disallow: /404.html
+Disallow: /_v1/
+Disallow: /parts/
+Disallow: /tools/
 
 Sitemap: https://palserseguridad.com.ar/sitemap.xml
