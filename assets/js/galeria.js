@@ -390,7 +390,7 @@
     if (u) u.textContent = usuario;
     if (!box || !fotos.length) return;
     // fotos elegidas en config (instagramFotos) o 9 variadas por defecto
-    var ids = (C.instagramFotos && C.instagramFotos.length) ? C.instagramFotos : ['f01', 'f13', 'f05', 'f17', 'f02', 'f15', 'f09', 'f12', 'f19'];
+    var ids = (C.instagramFotos && C.instagramFotos.length) ? C.instagramFotos : ['f01', 'f13', 'f17', 'f02', 'f15', 'f22', 'f06', 'f12', 'f19'];
     var lista = ids.map(function (id) { return porId[id]; }).filter(Boolean).slice(0, 9);
     box.innerHTML = lista.map(function (f) {
       return '<a class="gx-ig-tile" href="' + esc(url) + '" target="_blank" rel="noopener" aria-label="' +

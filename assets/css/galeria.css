@@ -30,7 +30,7 @@
 .gx-filtros::-webkit-scrollbar { display: none; }
 @media (min-width: 768px) { .gx-filtros { flex-wrap: wrap; justify-content: center; overflow: visible; } }
 .gx-filtro {
-  flex: 0 0 auto; scroll-snap-align: start;
+  position: relative; flex: 0 0 auto; scroll-snap-align: start;
   display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: .55rem 1rem;
   border: 1px solid #2A2A31; border-radius: 999px; background: rgba(255,255,255,.03);
   color: #C7CBD1; font: 600 14px/1 Inter, system-ui, sans-serif; cursor: pointer;
@@ -101,7 +101,7 @@
 
 /* ---------- Lightbox ---------- */
 .gx-lb {
-  position: fixed; inset: 0; z-index: 100; display: grid; grid-template-rows: auto 1fr auto;
+  position: fixed; inset: 0; z-index: 1000; display: grid; grid-template-rows: auto 1fr auto;
   background: rgba(5,7,13,.96); color: #ECEDEF;
   opacity: 0; transition: opacity .25s ease;
 }
