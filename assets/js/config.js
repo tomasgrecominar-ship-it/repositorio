@@ -71,7 +71,8 @@ window.PALSER_CONFIG = {
   hero: {
     etiqueta: 'Zona Norte · Gran Buenos Aires',
     titular: 'Protegemos lo que más te importa',
-    // Texto rotativo debajo del titular
+    // Texto rotativo debajo del titular: "Expertos en [cámaras de seguridad]"
+    rotativoPrefijo: 'Expertos en',
     rotativo: ['cámaras de seguridad', 'alarmas', 'control de acceso', 'aire acondicionado', 'electricidad'],
     subtitulo: 'Seguridad electrónica, refrigeración y electricidad para hogares y comercios. Un solo equipo, más de 20 años de experiencia.',
     camEtiqueta: 'CAM 01 – PALSER',

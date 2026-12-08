@@ -1,0 +1,445 @@
+/* =====================================================================
+   PALSER — INTRO ANIMADA (ix-) + HERO (hx-)   · agente 1
+   CSS plano. La intro la inyecta assets/js/intro.js cuando <html> tiene
+   la clase "intro-on" (la pone el script inline del <head>).
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   1) TAPA DESDE EL PRIMER PINTADO (sin esperar al JS)
+   Mientras html.intro-on y el overlay real todavía no existe, un
+   pseudo-elemento cubre la página. Fallback: si el JS nunca carga,
+   se desvanece solo a los ~3,5 s y la página queda usable.
+   --------------------------------------------------------------------- */
+html.intro-on:not(.ix-activa) body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  background: #05070D;
+  pointer-events: none;
+  animation: ix-fallback .45s ease 3.5s forwards;
+}
+@keyframes ix-fallback { to { opacity: 0; visibility: hidden; } }
+
+/* Bloqueo de scroll solo mientras el overlay del JS está activo */
+html.ix-lock, html.ix-lock body { overflow: hidden !important; }
+
+/* ---------------------------------------------------------------------
+   2) OVERLAY DE LA INTRO
+   --------------------------------------------------------------------- */
+.ix {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483001;
+  color: #ECEDEF;
+  font-family: Inter, system-ui, sans-serif;
+  overflow: hidden;
+  --ix-dur: 2600ms;
+}
+
+/* Las dos hojas de la compuerta (persiana de seguridad) */
+.ix-hoja {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 50.5%;
+  background:
+    repeating-linear-gradient(180deg, rgba(255,255,255,.022) 0 2px, transparent 2px 22px),
+    radial-gradient(120% 80% at 100% 50%, #0B1020 0%, #05070D 60%);
+  transition: transform .8s cubic-bezier(.77,0,.18,1);
+  will-change: transform;
+}
+.ix-hoja.izq { left: 0; }
+.ix-hoja.der { right: 0; transform: scaleX(-1); }
+/* borde metálico + filo rojo en el centro de cada hoja */
+.ix-hoja::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; right: 0;
+  width: 3px;
+  background: linear-gradient(180deg, transparent, #C7CBD1 20%, #E3101B 50%, #C7CBD1 80%, transparent);
+  box-shadow: 0 0 18px rgba(227,16,27,.55);
+  opacity: .0;
+  transition: opacity .25s ease;
+}
+.ix.abriendo .ix-hoja::after { opacity: 1; }
+.ix.abriendo .ix-hoja.izq { transform: translateX(-101%); }
+.ix.abriendo .ix-hoja.der { transform: scaleX(-1) translateX(-101%); }
+
+/* Grilla tenue de fondo */
+.ix-grilla {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(199,203,209,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(199,203,209,.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 45%, #000 20%, transparent 70%);
+  mask-image: radial-gradient(ellipse at 50% 45%, #000 20%, transparent 70%);
+  transition: opacity .3s ease;
+}
+
+/* Láser de escaneo rojo */
+.ix-laser {
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #FF4A52 15%, #fff 50%, #FF4A52 85%, transparent);
+  box-shadow: 0 0 14px 2px rgba(227,16,27,.8), 0 0 60px 8px rgba(227,16,27,.25);
+  animation: ix-laser 1.3s cubic-bezier(.45,0,.55,1) infinite alternate;
+  will-change: transform;
+}
+.ix-laser::before { /* estela */
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: 2px;
+  height: 90px;
+  background: linear-gradient(180deg, transparent, rgba(227,16,27,.12));
+}
+@keyframes ix-laser { from { transform: translateY(0); } to { transform: translateY(100vh); } }
+
+/* Centro: logo + texto */
+.ix-centro {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 18px;
+  padding: 24px;
+  text-align: center;
+  transition: opacity .3s ease, transform .5s ease;
+}
+.ix.abriendo .ix-centro, .ix.abriendo .ix-grilla, .ix.abriendo .ix-laser { opacity: 0; transform: scale(.96); }
+
+.ix-logo { width: clamp(120px, 34vw, 180px); height: auto; overflow: visible; }
+.ix-logo .trazo {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: var(--len, 600);
+  stroke-dashoffset: var(--len, 600);
+  animation: ix-dibujar 1.1s cubic-bezier(.65,0,.35,1) forwards;
+  animation-delay: var(--d, 0s);
+}
+.ix-logo .plata { stroke: #C7CBD1; }
+.ix-logo .rojo { stroke: #FF4A52; }
+@keyframes ix-dibujar { to { stroke-dashoffset: 0; } }
+
+/* Relleno con brillo una vez dibujado */
+.ix-logo .relleno { opacity: 0; animation: ix-rellenar .55s ease forwards; animation-delay: 1.05s; }
+.ix-logo .punto { opacity: 0; transform-origin: 100px 118px; animation: ix-punto .5s cubic-bezier(.2,1.6,.4,1) forwards; animation-delay: 1.1s; }
+@keyframes ix-rellenar { to { opacity: 1; } }
+@keyframes ix-punto { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: scale(1); } }
+.ix-logo .brillo { /* barrido de brillo sobre el ícono */
+  transform: translateX(-160px) skewX(-20deg);
+  animation: ix-brillo .9s ease forwards;
+  animation-delay: 1.4s;
+}
+@keyframes ix-brillo { to { transform: translateX(220px) skewX(-20deg); } }
+.ix-logo .pulso { opacity: 0; transform-origin: 100px 118px; animation: ix-pulso 1.2s ease-out 1.3s infinite; }
+@keyframes ix-pulso { 0% { opacity: .7; transform: scale(.6); } 100% { opacity: 0; transform: scale(1.7); } }
+
+.ix-marca {
+  font-family: Montserrat, Inter, sans-serif;
+  font-weight: 700;
+  font-size: clamp(22px, 7vw, 34px);
+  letter-spacing: .55em;
+  margin-right: -.55em; /* compensa el espaciado de la última letra */
+  color: #C7CBD1;
+  background: linear-gradient(180deg, #F4F5F7, #9DA3AB);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  opacity: 0;
+  animation: ix-marca .9s cubic-bezier(.2,.8,.2,1) .7s forwards;
+}
+@keyframes ix-marca { from { opacity: 0; letter-spacing: 1.2em; filter: blur(6px); } to { opacity: 1; letter-spacing: .55em; filter: blur(0); } }
+.ix-linea {
+  width: min(240px, 60vw); height: 2px;
+  background: linear-gradient(90deg, transparent, #E3101B, transparent);
+  transform: scaleX(0);
+  animation: ix-linea .7s ease 1.1s forwards;
+  margin-top: -8px;
+}
+@keyframes ix-linea { to { transform: scaleX(1); } }
+
+/* Terminal */
+.ix-term {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: clamp(11px, 3.1vw, 14px);
+  letter-spacing: .14em;
+  color: #FF4A52;
+  min-height: 1.5em;
+  text-shadow: 0 0 10px rgba(227,16,27,.6);
+  white-space: nowrap;
+  max-width: 100%;
+}
+.ix-term::before { content: "> "; color: #9DA3AB; }
+.ix-cursor {
+  display: inline-block;
+  width: .6em; height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -.15em;
+  background: #FF4A52;
+  animation: ix-titilar .8s steps(1) infinite;
+}
+@keyframes ix-titilar { 50% { opacity: 0; } }
+
+.ix-progreso { width: min(260px, 70vw); display: grid; gap: 8px; }
+.ix-barra { height: 2px; background: rgba(199,203,209,.12); overflow: hidden; border-radius: 2px; }
+.ix-barra span { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #B00C15, #FF4A52); transform-origin: left; transform: scaleX(0); }
+.ix-contador {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px; letter-spacing: .2em; color: #9DA3AB;
+  display: flex; justify-content: space-between;
+}
+.ix-contador b { color: #ECEDEF; font-weight: 600; }
+
+/* Botón Saltar */
+.ix-saltar {
+  position: absolute;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  min-height: 44px; min-width: 44px;
+  padding: 10px 16px;
+  border: 1px solid #2A2A31;
+  border-radius: 10px;
+  background: rgba(20,20,23,.7);
+  color: #C7CBD1;
+  font: 600 13px/1 Montserrat, Inter, sans-serif;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s, opacity .3s;
+}
+.ix-saltar:hover { background: rgba(227,16,27,.18); border-color: rgba(227,16,27,.6); color: #fff; }
+.ix-saltar:focus-visible { outline: 2px solid #FF4A52; outline-offset: 3px; }
+.ix.abriendo .ix-saltar { opacity: 0; pointer-events: none; }
+
+.ix.fuera { opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility 0s linear .2s; }
+
+/* ---------------------------------------------------------------------
+   3) HERO
+   --------------------------------------------------------------------- */
+.hx {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background:
+    radial-gradient(70% 55% at 85% 30%, rgba(227,16,27,.18), transparent 70%),
+    radial-gradient(60% 50% at 10% 90%, rgba(60,70,110,.20), transparent 70%),
+    linear-gradient(180deg, #0D0F16 0%, #0A0A0B 100%);
+  color: #ECEDEF;
+  --hx-top: calc(var(--alerta-h, 0px) + 72px);
+}
+
+/* Capa de medios: video o slideshow */
+.hx-media { position: absolute; inset: 0; z-index: -3; overflow: hidden; }
+.hx-video, .hx-slide {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: 62% 50%;
+}
+.hx-video { opacity: 0; transition: opacity 1.2s ease; }
+.hx-video.listo { opacity: 1; }
+/* Sin JS: el poster del video queda de fondo */
+html:not(.js) .hx-video { opacity: 1; }
+
+.hx-slide {
+  opacity: 0;
+  transition: opacity 1.6s ease;
+  transform: scale(1.04);
+}
+.hx-slide.activa { opacity: 1; animation: hx-kenburns 9s ease-out forwards; }
+.hx-slide.activa.alt { animation-name: hx-kenburns-2; }
+@keyframes hx-kenburns { from { transform: scale(1.04) translate(0,0); } to { transform: scale(1.16) translate(-2%, -1.5%); } }
+@keyframes hx-kenburns-2 { from { transform: scale(1.16) translate(2%, 1%); } to { transform: scale(1.04) translate(0,0); } }
+
+/* Oscurecido para que el texto se lea siempre */
+.hx-sombra {
+  position: absolute; inset: 0; z-index: -2;
+  background:
+    linear-gradient(180deg, rgba(5,7,13,.78) 0%, rgba(5,7,13,.45) 35%, rgba(5,7,13,.72) 70%, #0A0A0B 100%),
+    linear-gradient(90deg, rgba(5,7,13,.88) 0%, rgba(5,7,13,.55) 55%, rgba(5,7,13,.25) 100%);
+}
+.hx-grilla {
+  position: absolute; inset: 0; z-index: -2;
+  background-image:
+    linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse at 70% 40%, #000 25%, transparent 75%);
+  mask-image: radial-gradient(ellipse at 70% 40%, #000 25%, transparent 75%);
+}
+.hx-scan {
+  position: absolute; left: 0; right: 0; top: 0; z-index: -1;
+  height: 110px;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(227,16,27,.05) 85%, rgba(255,74,82,.35) 100%);
+  animation: hx-scan 8s linear infinite;
+}
+@keyframes hx-scan { from { transform: translateY(-120px); } to { transform: translateY(110vh); } }
+.hx-particulas { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 1.5s ease; }
+.hx-particulas.on { opacity: 1; }
+
+/* Visor de cámara (decorativo) */
+.hx-visor {
+  position: absolute;
+  top: calc(var(--hx-top) + 6px);
+  left: 12px; right: 12px; bottom: 12px;
+  pointer-events: none;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 11px;
+  letter-spacing: .14em;
+  color: rgba(236,237,239,.78);
+  z-index: 0;
+}
+.hx-esq { position: absolute; width: 22px; height: 22px; border: 2px solid rgba(199,203,209,.55); }
+.hx-esq.ti { top: 0; left: 0; border-right: 0; border-bottom: 0; }
+.hx-esq.td { top: 0; right: 0; border-left: 0; border-bottom: 0; }
+.hx-esq.bi { bottom: 0; left: 0; border-right: 0; border-top: 0; }
+.hx-esq.bd { bottom: 0; right: 0; border-left: 0; border-top: 0; }
+.hx-rec { position: absolute; top: 8px; left: 32px; display: flex; align-items: center; gap: 6px; color: #FF4A52; font-weight: 700; }
+.hx-rec i { width: 8px; height: 8px; border-radius: 50%; background: #E3101B; box-shadow: 0 0 8px #E3101B; animation: hx-rec 1.2s steps(1) infinite; }
+@keyframes hx-rec { 50% { opacity: .15; } }
+.hx-cam { position: absolute; top: 8px; right: 32px; }
+.hx-hora { position: absolute; top: 28px; left: 32px; font-size: 10px; opacity: .8; font-variant-numeric: tabular-nums; }
+@media (min-width: 640px) { .hx-hora { top: auto; bottom: 8px; font-size: inherit; opacity: 1; } }
+.hx-mira { /* cruz central muy sutil */
+  position: absolute; left: 50%; top: 50%;
+  width: 28px; height: 28px; margin: -14px 0 0 -14px;
+  opacity: .22;
+  background:
+    linear-gradient(#C7CBD1, #C7CBD1) center / 100% 1px no-repeat,
+    linear-gradient(#C7CBD1, #C7CBD1) center / 1px 100% no-repeat;
+  display: none;
+}
+
+/* Contenido */
+.hx-contenido {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: calc(var(--hx-top) + 52px) 22px 92px;
+}
+.hx-etiqueta { /* usa también .eyebrow de styles.css */
+  color: #FF4A52;
+  letter-spacing: .16em;
+  font-size: 11px;
+}
+@media (min-width: 640px) { .hx-etiqueta { letter-spacing: .25em; font-size: 12px; } }
+.hx-titulo {
+  margin-top: 18px;
+  max-width: 15ch;
+  font-family: Montserrat, Inter, sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.35rem, 10.4vw, 4.75rem);
+  line-height: 1.03;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+  text-shadow: 0 4px 30px rgba(0,0,0,.5);
+}
+.hx-titulo .hx-p { display: inline-block; }
+.hx-titulo .hx-p:last-child { color: #FF4A52; }
+/* Animación palabra por palabra (la clase la pone el JS tras la intro) */
+.hx-titulo.hx-anim .hx-p { animation: hx-palabra .7s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 90ms); }
+.hx-titulo.hx-anim.suave .hx-p { animation-name: hx-palabra-suave; }
+@keyframes hx-palabra { from { opacity: 0; transform: translateY(.45em); filter: blur(8px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes hx-palabra-suave { from { opacity: .35; transform: translateY(.15em); filter: blur(3px); } to { opacity: 1; transform: none; filter: blur(0); } }
+
+.hx-rot {
+  margin-top: 16px;
+  font-family: Montserrat, Inter, sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.1rem, 4.6vw, 1.6rem);
+  color: #C7CBD1;
+  min-height: 1.4em;
+}
+.hx-rot-pal { color: #fff; border-bottom: 2px solid rgba(227,16,27,.75); padding-bottom: 1px; white-space: nowrap; }
+.hx-rot-cur { display: inline-block; width: 2px; height: 1em; margin-left: 3px; vertical-align: -.12em; background: #FF4A52; animation: ix-titilar .9s steps(1) infinite; }
+
+.hx-sub {
+  margin-top: 18px;
+  max-width: 36rem;
+  font-size: clamp(1rem, 3.9vw, 1.15rem);
+  line-height: 1.6;
+  color: #B9BEC5;
+}
+.hx-botones { margin-top: 30px; display: flex; flex-direction: column; gap: 12px; }
+.hx-botones .btn { width: 100%; min-height: 52px; }
+@media (min-width: 640px) {
+  .hx-botones { flex-direction: row; }
+  .hx-botones .btn { width: auto; }
+}
+
+/* Brillo que cruza el botón */
+.hx-brillo { position: relative; overflow: hidden; isolation: isolate; }
+.hx-brillo::after {
+  content: "";
+  position: absolute; top: -20%; bottom: -20%; left: 0;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.45), transparent);
+  transform: translateX(-160%) skewX(-18deg);
+  animation: hx-brillo 4.5s ease-in-out 1.5s infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+.btn-ghost.hx-brillo::after { background: linear-gradient(100deg, transparent, rgba(255,255,255,.14), transparent); animation-delay: 3.2s; }
+@keyframes hx-brillo { 0% { transform: translateX(-160%) skewX(-18deg); } 30%, 100% { transform: translateX(380%) skewX(-18deg); } }
+
+/* Indicador de scroll */
+.hx-scroll {
+  position: absolute;
+  left: 50%; bottom: 22px;
+  z-index: 1;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  min-width: 44px; min-height: 44px;
+  color: rgba(199,203,209,.8);
+  font: 600 10px/1 Montserrat, Inter, sans-serif;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+}
+.hx-scroll:hover { color: #fff; }
+.hx-raton { width: 22px; height: 34px; border: 2px solid currentColor; border-radius: 12px; position: relative; }
+.hx-raton::after { content: ""; position: absolute; left: 50%; top: 6px; width: 3px; height: 7px; margin-left: -1.5px; border-radius: 2px; background: #FF4A52; animation: hx-rueda 1.8s ease-in-out infinite; }
+@keyframes hx-rueda { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(10px); opacity: 0; } 100% { transform: translateY(0); opacity: 0; } }
+
+.hx-sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+/* Celulares bajos: que entre todo */
+@media (max-height: 700px) and (max-width: 639px) {
+  .hx-contenido { padding-top: calc(var(--hx-top) + 42px); padding-bottom: 28px; }
+  .hx-titulo { margin-top: 12px; font-size: clamp(2.05rem, 9.4vw, 2.6rem); }
+  .hx-rot { margin-top: 10px; }
+  .hx-sub { margin-top: 10px; font-size: .95rem; line-height: 1.5; }
+  .hx-botones { margin-top: 18px; gap: 10px; }
+  .hx-botones .btn { min-height: 48px; padding-top: 12px; padding-bottom: 12px; }
+  .hx-scroll, .hx-hora { display: none; }
+}
+@media (min-width: 640px) {
+  .hx-visor { left: 22px; right: 22px; bottom: 22px; font-size: 12px; }
+  .hx-contenido { padding-left: 32px; padding-right: 32px; }
+}
+@media (min-width: 1024px) {
+  .hx-contenido { padding: calc(var(--hx-top) + 60px) 48px 120px; }
+  .hx-visor { left: 32px; right: 32px; bottom: 32px; }
+  .hx-mira { display: block; left: 72%; }
+  .hx-esq { width: 30px; height: 30px; }
+  .hx-sub { max-width: 40rem; }
+}
+
+/* ---------------------------------------------------------------------
+   4) MOVIMIENTO REDUCIDO
+   --------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .ix-laser, .hx-scan, .hx-raton::after, .hx-brillo::after, .ix-logo .pulso { animation: none !important; display: none; }
+  .hx-slide.activa { animation: none; transform: none; }
+  .hx-titulo.hx-anim .hx-p { animation: none; }
+  .ix-hoja { transition-duration: .01ms; }
+  .hx-rec i { animation: none; }
+  .hx-rot-cur { display: none; }
+}

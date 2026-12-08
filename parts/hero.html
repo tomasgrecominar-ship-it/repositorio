@@ -1,0 +1,56 @@
+    <!-- ===================== HERO (agente 1) =====================
+         Textos: PALSER_CONFIG.hero (config.js). El HTML trae los mismos textos para SEO;
+         el JS (assets/js/intro.js) los sincroniza con config y los anima.
+         Estilos: assets/css/intro.css (prefijo hx-). -->
+    <section id="inicio" class="hx" aria-labelledby="hx-titulo">
+      <!-- Fondo: video (o slideshow de fotos en celulares de gama baja / ahorro de datos) -->
+      <div class="hx-media" aria-hidden="true">
+        <!-- REEMPLAZAR por video real de un trabajo de Palser. Provisorio: Mixkit (licencia gratuita de Mixkit),
+             "Security camera rotates and follow the object" — https://mixkit.co/free-stock-video/security-camera-rotates-and-follow-the-object-48922/ -->
+        <video class="hx-video" muted loop playsinline autoplay preload="none" disablepictureinpicture
+               poster="public/videos/hero-poster.webp" data-src="public/videos/hero.mp4" tabindex="-1"></video>
+      </div>
+      <div class="hx-sombra" aria-hidden="true"></div>
+      <div class="hx-grilla" aria-hidden="true"></div>
+      <canvas class="hx-particulas" aria-hidden="true"></canvas>
+      <div class="hx-scan" aria-hidden="true"></div>
+
+      <!-- Visor de cámara decorativo -->
+      <div class="hx-visor" aria-hidden="true">
+        <span class="hx-esq ti"></span><span class="hx-esq td"></span><span class="hx-esq bi"></span><span class="hx-esq bd"></span>
+        <span class="hx-rec"><i></i>REC</span>
+        <span class="hx-cam">CAM 01 – PALSER</span>
+        <span class="hx-hora"></span>
+        <span class="hx-mira"></span>
+      </div>
+
+      <div class="hx-contenido">
+        <p class="eyebrow hx-etiqueta"><span class="live-dot" aria-hidden="true"></span> <span class="hx-etiqueta-txt">Zona Norte · Gran Buenos Aires</span></p>
+
+        <h1 id="hx-titulo" class="hx-titulo">Protegemos lo que más te importa</h1>
+
+        <p class="hx-rot">
+          <span class="hx-rot-pre">Expertos en</span>
+          <span class="hx-rot-pal" aria-hidden="true">cámaras de seguridad</span><span class="hx-rot-cur" aria-hidden="true"></span>
+          <span class="hx-sr hx-rot-sr">cámaras de seguridad, alarmas, control de acceso, aire acondicionado y electricidad.</span>
+        </p>
+
+        <p class="hx-sub">Seguridad electrónica, refrigeración y electricidad para hogares y comercios. Un solo equipo, más de 20 años de experiencia.</p>
+
+        <div class="hx-botones">
+          <a href="https://wa.me/5491165870522" data-wa data-wa-label="Hero" class="btn btn-primary btn-lg hx-brillo">
+            <svg class="ico h-5 w-5" aria-hidden="true"><use href="assets/icons.svg#whatsapp"/></svg>
+            <span class="hx-btn1-txt">Cotizá gratis por WhatsApp</span>
+          </a>
+          <a href="#trabajos" class="btn btn-ghost btn-lg hx-brillo">
+            <span class="hx-btn2-txt">Ver trabajos</span>
+            <svg class="ico h-5 w-5" aria-hidden="true"><use href="assets/icons.svg#arrow-right"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <a href="#servicios" class="hx-scroll" aria-label="Bajar a los servicios">
+        <span class="hx-raton" aria-hidden="true"></span>
+        <span aria-hidden="true">Scroll</span>
+      </a>
+    </section>
