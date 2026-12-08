@@ -85,7 +85,7 @@ html.dx-menu-abierto, html.dx-menu-abierto body { overflow: hidden; }
   background:
     radial-gradient(80% 50% at 100% 0%, rgba(227, 16, 27, .22), transparent 70%),
     radial-gradient(60% 40% at 0% 100%, rgba(199, 203, 209, .08), transparent 70%),
-    rgba(10, 10, 11, .97);
+    #0A0A0B; /* opaco: que no se transparente la portada detrás del menú */
   animation: dx-fundido .3s ease both;
 }
 .dx-menu-cuerpo { display: flex; flex: 1; flex-direction: column; padding: 28px 24px calc(28px + env(safe-area-inset-bottom)); }
