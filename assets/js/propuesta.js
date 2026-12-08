@@ -202,6 +202,18 @@
       });
     }
     escalar();
+    // Los iframes (el sitio completo) se cargan recién cuando la diapositiva se acerca a la pantalla:
+    // así la portada de la propuesta carga rápido.
+    const iframes = Array.from(document.querySelectorAll('iframe[data-src]'));
+    const cargarIframe = (f) => { if (!f.src) f.src = f.dataset.src; };
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.isIntersecting) { cargarIframe(e.target); io.unobserve(e.target); }
+      }), { rootMargin: '300px 0px' });
+      iframes.forEach((f) => io.observe(f));
+    } else {
+      iframes.forEach(cargarIframe);
+    }
     if ('ResizeObserver' in window) {
       const ro = new ResizeObserver(escalar);
       marcos.forEach((m) => ro.observe(m));

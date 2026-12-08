@@ -8,6 +8,14 @@
     (function(d){d.classList.add('js');try{if(!sessionStorage.getItem('palser_intro_vista')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('intro-on');}}catch(e){}})(document.documentElement);
   </script>
   <title>Propuesta digital · Palser Seguridad</title>
+  <!-- Vista previa al compartir el link (WhatsApp, redes) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Propuesta digital · Palser Seguridad">
+  <meta property="og:description" content="Propuesta de sitio web y estrategia de marketing digital para Palser Seguridad.">
+  <meta property="og:image" content="https://palserseguridad.com.ar/public/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="description" content="Propuesta de sitio web y estrategia de marketing digital para Palser Seguridad.">
   <!-- Página interna para la reunión: que no aparezca en Google -->
   <meta name="robots" content="noindex, nofollow">
@@ -52,7 +60,7 @@
       <div class="pp-cover-grid" aria-hidden="true"></div>
       <div class="pp-cover-radar" aria-hidden="true"><span></span><span></span><span></span><i></i></div>
       <div class="pp-in pp-center">
-        <img src="public/logo.png" alt="Palser Servicios Integrales" width="400" height="290" class="pp-cover-logo pp-a">
+        <img src="public/logo.webp" alt="Palser Servicios Integrales" width="400" height="290" class="pp-cover-logo pp-a" fetchpriority="high">
         <p class="pp-eyebrow pp-a"><span class="pp-rec" aria-hidden="true"></span>Propuesta digital</p>
         <h1 class="pp-h1 pp-a">Propuesta digital para <span class="pp-red">Palser Seguridad</span></h1>
         <p class="pp-lead pp-a">Sitio web, anuncios y contenido para que cada persona que ve a Palser en Instagram tenga un camino claro hasta una consulta por WhatsApp.</p>
@@ -164,7 +172,7 @@
             <div class="pp-laptop">
               <div class="pp-laptop-lid">
                 <div class="pp-screen pp-frame" data-w="1280" data-h="800">
-                  <iframe src="index.html" title="Vista del sitio en computadora" width="1280" height="800" loading="lazy" tabindex="-1"></iframe>
+                  <iframe data-src="index.html" title="Vista del sitio en computadora" width="1280" height="800" loading="lazy" tabindex="-1"></iframe>
                   <span class="pp-glare" aria-hidden="true"></span>
                 </div>
               </div>
@@ -173,7 +181,7 @@
             <!-- Celular -->
             <div class="pp-phone">
               <div class="pp-phone-screen pp-frame" data-w="375" data-h="780">
-                <iframe src="index.html" title="Vista del sitio en celular" width="375" height="780" loading="lazy" tabindex="-1"></iframe>
+                <iframe data-src="index.html" title="Vista del sitio en celular" width="375" height="780" loading="lazy" tabindex="-1"></iframe>
                 <span class="pp-glare" aria-hidden="true"></span>
               </div>
               <span class="pp-phone-notch" aria-hidden="true"></span>

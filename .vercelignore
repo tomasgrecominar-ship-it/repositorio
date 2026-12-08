@@ -6,4 +6,7 @@ node_modules/
 public/fotos/originales/
 _prev-*.html
 *.md
-!entrega-cliente/
+package.json
+package-lock.json
+tailwind.config.js
+assets/css/input.css
