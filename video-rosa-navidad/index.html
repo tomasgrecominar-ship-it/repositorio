@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Rosa · Últimas lunas del año</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&display=block">
+<style>
+  :root { --gold:#f1cf86; --gold2:#c99a45; --wine:#9b1c33; --ink:#fff7e8; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:1080px; height:1920px; overflow:hidden; background:#070512; }
+  #stage { position:relative; width:1080px; height:1920px; overflow:hidden;
+    background: radial-gradient(ellipse at 50% 25%, #3a1650 0%, #1a0b30 40%, #090617 75%, #050310 100%); }
+  canvas { position:absolute; inset:0; }
+  .scene { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; opacity:0; }
+  .cinzel { font-family:'Cinzel', serif; letter-spacing:.06em; color:var(--ink); }
+  .script { font-family:'Great Vibes', cursive; color:var(--gold); text-shadow:0 0 30px rgba(241,207,134,.55); }
+  .serif { font-family:'Cormorant Garamond', serif; color:var(--ink); }
+  .gold-text { background:linear-gradient(180deg,#fff3cf 0%,#f1cf86 45%,#b9832f 100%); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 4px 18px rgba(241,207,134,.35)); }
+  .kicker { font-family:'Cinzel', serif; font-size:34px; letter-spacing:.42em; color:var(--gold); }
+  .rule { width:420px; height:2px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:34px auto; }
+  .line { display:block; }
+
+  /* luna */
+  #moon { position:absolute; left:50%; width:520px; height:520px; margin-left:-260px; border-radius:50%;
+    background: radial-gradient(circle at 38% 35%, #fffaf0 0%, #f6e7c5 38%, #e2c58f 70%, #b8925a 100%);
+    box-shadow: 0 0 120px 40px rgba(246,225,180,.35), 0 0 300px 120px rgba(190,140,220,.18); }
+  #moon::after { content:''; position:absolute; inset:0; border-radius:50%;
+    background: radial-gradient(circle at 62% 60%, rgba(150,110,70,.25) 0 7%, transparent 8%),
+                radial-gradient(circle at 30% 62%, rgba(150,110,70,.18) 0 5%, transparent 6%),
+                radial-gradient(circle at 55% 28%, rgba(150,110,70,.16) 0 4%, transparent 5%),
+                radial-gradient(circle at 72% 38%, rgba(150,110,70,.14) 0 3%, transparent 4%); }
+
+  /* teléfono */
+  #phone { position:absolute; left:50%; top:470px; width:780px; height:1180px; margin-left:-390px;
+    border-radius:64px; padding:22px; background:linear-gradient(145deg,#2c2335,#0f0b16);
+    box-shadow:0 0 0 3px rgba(241,207,134,.6), 0 40px 120px rgba(0,0,0,.7), 0 0 120px rgba(241,207,134,.18); }
+  #screen { position:relative; width:100%; height:100%; border-radius:44px; overflow:hidden; background:#9cc38a; }
+  #shot { position:absolute; left:0; top:0; width:736px; transform-origin:0 0; }
+  #hl { position:absolute; border:5px solid var(--gold); border-radius:26px; box-shadow:0 0 40px rgba(241,207,134,.9), inset 0 0 30px rgba(241,207,134,.35); opacity:0; }
+  .badge { position:absolute; left:50%; transform:translateX(-50%); font-family:'Cinzel',serif; font-weight:700; font-size:34px; letter-spacing:.18em;
+    padding:18px 44px; border-radius:999px; color:#1a0b1f; background:linear-gradient(180deg,#fff0c4,#e3b45e); box-shadow:0 10px 40px rgba(241,207,134,.45); white-space:nowrap; }
+  .quote { position:absolute; left:70px; right:70px; font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:600; font-size:62px; line-height:1.12; color:#fff;
+    text-shadow:0 4px 24px rgba(0,0,0,.9), 0 0 4px rgba(0,0,0,.8); text-align:center; opacity:0; }
+  .cta { display:inline-block; margin-top:50px; font-family:'Cinzel',serif; font-weight:700; font-size:58px; letter-spacing:.12em; color:#1a0b1f;
+    padding:34px 80px; border-radius:999px; background:linear-gradient(180deg,#fff3cf,#e7b65c 60%,#c48c34); box-shadow:0 0 0 4px rgba(255,255,255,.15), 0 20px 70px rgba(241,207,134,.55); }
+  .pill { display:inline-block; font-family:'Cinzel',serif; font-size:36px; letter-spacing:.14em; color:#fff; padding:16px 40px; border-radius:999px; background:var(--wine); box-shadow:0 0 40px rgba(155,28,51,.7); }
+  #vignette { position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.65) 100%); }
+  #flash { position:absolute; inset:0; background:#fff6dc; opacity:0; pointer-events:none; mix-blend-mode:screen; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="bg" width="1080" height="1920"></canvas>
+  <div id="moon"></div>
+
+  <!-- 1 · Gancho -->
+  <div class="scene" id="s1" style="justify-content:flex-start; padding-top:1080px;">
+    <div class="kicker line" id="s1k">DICIEMBRE · 2026</div>
+    <div class="rule"></div>
+    <div class="cinzel gold-text line" id="s1a" style="font-size:96px; font-weight:700; line-height:1.08;">LAS ÚLTIMAS<br>LUNAS DEL AÑO</div>
+    <div class="script line" id="s1b" style="font-size:132px; margin-top:10px;">ya están aquí</div>
+  </div>
+
+  <!-- 2 · Potencia -->
+  <div class="scene" id="s2" style="justify-content:flex-start; padding-top:1060px;">
+    <div class="serif line" id="s2a" style="font-size:70px; font-style:italic;">Son las lunas</div>
+    <div class="cinzel gold-text line" id="s2b" style="font-size:112px; font-weight:700; line-height:1.05;">MÁS POTENTES</div>
+    <div class="serif line" id="s2c" style="font-size:70px; font-style:italic;">de todo el año</div>
+    <div class="rule"></div>
+    <div class="serif line" id="s2d" style="font-size:52px; color:#e9dcff;">Lo que pidas ahora<br><span style="color:var(--gold)">entra contigo en el 2027</span></div>
+  </div>
+
+  <!-- 3 · Dolor -->
+  <div class="scene" id="s3">
+    <div class="serif line" id="s3a" style="font-size:84px; font-style:italic; line-height:1.1;">¿Quieres<br><span class="gold-text" style="font-family:Cinzel; font-style:normal; font-weight:700; font-size:104px;">RECUPERAR</span><br>a tu pareja?</div>
+    <div class="rule"></div>
+    <div class="serif line" id="s3b" style="font-size:64px; color:#e9dcff;">¿Empezar el año<br>con el amor a tu lado?</div>
+  </div>
+
+  <!-- 4 · Testimonio -->
+  <div class="scene" id="s4">
+    <div style="position:absolute; top:150px; left:0; right:0;">
+      <div class="kicker" style="font-size:30px;">TESTIMONIO REAL</div>
+      <div class="serif" style="font-size:72px; font-style:italic; margin-top:18px; line-height:1.05;">Mira lo que me escribe<br><span class="script" style="font-size:110px;">una clienta</span></div>
+    </div>
+    <div id="phone"><div id="screen"><img id="shot" src="assets/testimonio.jpg"><div id="hl"></div></div></div>
+    <div class="badge" id="badge" style="top:1690px;">✦ AHORA SON NOVIOS ✦</div>
+    <div class="quote" id="q1" style="top:1690px;">«Eres lo mejor que me he encontrado en todo este tiempo»</div>
+  </div>
+
+  <!-- 5 · La magia de Rosa -->
+  <div class="scene" id="s5" style="justify-content:flex-start; padding-top:780px;">
+    <div class="kicker line" id="s5k">TAROT · RITUALES DE LUNA · AMOR</div>
+    <div class="rule"></div>
+    <div class="serif line" id="s5a" style="font-size:72px; font-style:italic;">La magia de</div>
+    <div class="script line" id="s5b" style="font-size:300px; line-height:.95; margin-top:-10px;">Rosa</div>
+    <div class="serif line" id="s5c" style="font-size:56px; margin-top:30px; color:#e9dcff;">Resultados reales.<br>Clientas reales.</div>
+  </div>
+
+  <!-- 6 · CTA -->
+  <div class="scene" id="s6" style="padding-top:120px;">
+    <div class="pill line" id="s6p">⚠ PLAZAS LIMITADAS</div>
+    <div class="cinzel gold-text line" id="s6a" style="font-size:104px; font-weight:700; line-height:1.06; margin-top:60px;">QUEDAN<br>MUY POCAS<br>PLAZAS</div>
+    <div class="serif line" id="s6b" style="font-size:60px; font-style:italic; margin-top:24px;">antes de que termine el año</div>
+    <div class="line" id="s6c"><span class="cta">RESERVA YA</span></div>
+    <div class="serif line" id="s6d" style="font-size:50px; margin-top:44px; color:#e9dcff;">Escríbeme por privado ✨</div>
+    <div class="script line" id="s6e" style="font-size:110px; margin-top:70px;">Feliz Navidad</div>
+  </div>
+
+  <div id="vignette"></div>
+  <div id="flash"></div>
+</div>
+
+<script>
+const W=1080,H=1920, DURATION=33;
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const outBack=x=>{x=clamp(x);const c1=1.4,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const prog=(t,a,b)=>clamp((t-a)/(b-a));
+// opacidad de escena con fundidos
+function env(t,a,b,f=.45){return Math.min(ease(prog(t,a,a+f)), 1-ease(prog(t,b-f,b)));}
+function rise(el,t,start,dur=.7,dist=60){const p=ease(prog(t,start,start+dur));el.style.opacity=p;el.style.transform=`translateY(${(1-p)*dist}px)`;el.style.filter=`blur(${(1-p)*10}px)`;}
+const $=id=>document.getElementById(id);
+
+// partículas deterministas
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+const stars=[...Array(220)].map(()=>({x:rnd()*W,y:rnd()*H,r:rnd()*1.8+.4,ph:rnd()*6.28,sp:rnd()*2+1}));
+const snow=[...Array(140)].map(()=>({x:rnd()*W,y:rnd()*H,r:rnd()*4+1.5,v:rnd()*60+40,dr:rnd()*30+10,ph:rnd()*6.28}));
+const bokeh=[...Array(16)].map((_,i)=>({x:rnd()*W,y:H-rnd()*700,r:rnd()*70+40,c:['241,207,134','155,28,51','60,140,90'][i%3],ph:rnd()*6.28}));
+const sparks=[...Array(60)].map(()=>({a:rnd()*6.28,d:rnd()*420+80,s:rnd()*3+1,ph:rnd()}));
+const ctx=$('bg').getContext('2d');
+
+function drawBG(t){
+  ctx.clearRect(0,0,W,H);
+  for(const b of bokeh){const a=.10+.06*Math.sin(t*1.3+b.ph);const g=ctx.createRadialGradient(b.x,b.y,0,b.x,b.y,b.r);g.addColorStop(0,`rgba(${b.c},${a})`);g.addColorStop(1,`rgba(${b.c},0)`);ctx.fillStyle=g;ctx.beginPath();ctx.arc(b.x,b.y+Math.sin(t*.5+b.ph)*15,b.r,0,7);ctx.fill();}
+  for(const s of stars){const a=.35+.65*Math.abs(Math.sin(t*s.sp+s.ph));ctx.fillStyle=`rgba(255,246,220,${a})`;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,7);ctx.fill();
+    if(s.r>2){ctx.strokeStyle=`rgba(255,240,200,${a*.5})`;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(s.x-8,s.y);ctx.lineTo(s.x+8,s.y);ctx.moveTo(s.x,s.y-8);ctx.lineTo(s.x,s.y+8);ctx.stroke();}}
+  for(const f of snow){const y=(f.y+t*f.v)%(H+20)-10;const x=f.x+Math.sin(t*.8+f.ph)*f.dr;ctx.fillStyle=`rgba(255,255,255,${.35+f.r/12})`;ctx.beginPath();ctx.arc(x,y,f.r,0,7);ctx.fill();}
+}
+function drawSparks(t,cx,cy,start){const p=prog(t,start,start+1.6);if(p<=0||p>=1)return;
+  for(const s of sparks){const d=s.d*ease(p);const x=cx+Math.cos(s.a)*d,y=cy+Math.sin(s.a)*d;ctx.fillStyle=`rgba(255,228,160,${(1-p)})`;ctx.beginPath();ctx.arc(x,y,s.s*(1.4-p),0,7);ctx.fill();}}
+
+function render(t){
+  drawBG(t);
+  // luna
+  const moon=$('moon');
+  let my, ms, mo;
+  if(t<9){ my=300-120*ease(prog(t,0,3)); ms=.75+.25*ease(prog(t,0,3.5)); mo=ease(prog(t,0,1.2)); }
+  else if(t<12.5){ my=180; ms=1; mo=1-.75*ease(prog(t,9,9.6)); }
+  else if(t<23){ my=180; ms=1; mo=.25-.25*ease(prog(t,12.5,13)); }
+  else { my=180-60*ease(prog(t,23,24)); ms=1.05; mo=.6*ease(prog(t,23,23.8)) - .48*ease(prog(t,27.4,28)); }
+  moon.style.top=my+'px'; moon.style.opacity=mo; moon.style.transform=`scale(${ms}) rotate(${t*2}deg)`;
+
+  // escenas
+  const S=[['s1',0,4.6],['s2',4.6,9.1],['s3',9.1,12.6],['s4',12.6,23.1],['s5',23.1,27.6],['s6',27.6,33.2]];
+  for(const [id,a,b] of S) $(id).style.opacity = (t>=a-.01&&t<=b) ? env(t,a,b) : 0;
+  if(t<.45) $('s1').style.opacity=ease(prog(t,0,.45));
+
+  rise($('s1k'),t,.3); rise($('s1a'),t,.6,.9,80); rise($('s1b'),t,1.5,.9,40);
+  rise($('s2a'),t,4.8); rise($('s2b'),t,5.2,.8,0); $('s2b').style.transform=`scale(${.85+.15*outBack(prog(t,5.2,6))})`; rise($('s2c'),t,5.7); rise($('s2d'),t,6.6);
+  rise($('s3a'),t,9.3,.8); rise($('s3b'),t,10.6);
+
+  // testimonio: zoom en NOVIOS, luego paneo a los mensajes
+  const shot=$('shot'), hl=$('hl'), k=736/942;
+  const p1=ease(prog(t,12.8,14.2)), p2=ease(prog(t,17.2,18.4));
+  // foco 1: NOVIOS (img y≈345) zoom 1.9 ; foco 2: mensajes (img y≈1200) zoom 1.0
+  const z = 1 + 1.2*p1 - 1.15*p2;
+  const fy = 345 + (1230-345)*p2, fx = 230 + (471-230)*p2;
+  const sh = 1136, sw = 736;
+  let ty = sh/2 - fy*k*z, tx = sw/2 - fx*k*z;
+  tx=Math.min(0,Math.max(sw-942*k*z,tx)); ty=Math.min(0,Math.max(sh-1905*k*z,ty));
+  const intro = 1-ease(prog(t,12.6,13.3));
+  $('phone').style.transform=`translateY(${intro*300}px) scale(${1-.08*intro}) rotate(${intro*-4}deg)`;
+  shot.style.transform=`translate(${tx}px,${ty}px) scale(${z})`;
+  // marco dorado
+  let hb, ho;
+  if(t<17.2){ hb=[38,326,152,44]; ho=ease(prog(t,14.3,14.8))*(1-ease(prog(t,16.8,17.2))); }
+  else { hb=[18,1088,830,178]; ho=ease(prog(t,18.6,19.1))*(1-ease(prog(t,22.4,22.8))); }
+  hl.style.left=(tx+hb[0]*k*z)+'px'; hl.style.top=(ty+hb[1]*k*z)+'px'; hl.style.width=(hb[2]*k*z)+'px'; hl.style.height=(hb[3]*k*z)+'px';
+  hl.style.opacity=ho*(.75+.25*Math.sin(t*8));
+  const bp=outBack(prog(t,14.6,15.2)); $('badge').style.opacity=clamp(bp)*(1-ease(prog(t,16.8,17.2))); $('badge').style.transform=`translateX(-50%) scale(${.6+.4*bp})`;
+  const qp=ease(prog(t,18.9,19.7)); $('q1').style.opacity=qp; $('q1').style.transform=`translateY(${(1-qp)*40}px)`;
+
+  // la magia de Rosa
+  rise($('s5k'),t,23.3); rise($('s5a'),t,23.6);
+  const rp=ease(prog(t,24.0,25.2)); $('s5b').style.opacity=rp; $('s5b').style.transform=`scale(${.7+.3*rp})`; $('s5b').style.filter=`blur(${(1-rp)*14}px)`;
+  rise($('s5c'),t,25.4);
+  drawSparks(t,540,1000,24.1);
+
+  // CTA
+  rise($('s6p'),t,27.8,.6,-40); rise($('s6a'),t,28.1,.8); rise($('s6b'),t,28.8);
+  const cp=outBack(prog(t,29.4,30.1)); $('s6c').style.opacity=clamp(cp*1.5); $('s6c').style.transform=`scale(${(.5+.5*cp)*(1+.035*Math.sin((t-30)*6)*(t>30.1))})`;
+  rise($('s6d'),t,30.3); rise($('s6e'),t,31.0,1);
+  drawSparks(t,540,1420,29.5);
+
+  // destello en transiciones clave + fundido final
+  const fl=Math.max(0, .5*(1-Math.abs(t-12.6)/.25), .55*(1-Math.abs(t-23.1)/.25), .45*(1-Math.abs(t-27.6)/.25));
+  $('flash').style.opacity=fl;
+  $('stage').style.opacity = 1-ease(prog(t,32.4,33));
+}
+window.render=render; window.DURATION=DURATION;
+window.ready=(async()=>{await document.fonts.ready; await Promise.all([...document.images].map(i=>i.decode().catch(()=>{}))); return true;})();
+if(!/\?render/.test(location.search)){const t0=performance.now();(function loop(){render(((performance.now()-t0)/1000)%DURATION);requestAnimationFrame(loop)})();}
+</script>
+</body>
+</html>
