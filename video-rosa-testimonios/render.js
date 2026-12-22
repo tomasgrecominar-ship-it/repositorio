@@ -6,7 +6,7 @@ const path = require('path'), fs = require('fs');
   fs.mkdirSync(out, { recursive: true });
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   await p.goto('file://' + path.resolve('index.html') + '?render'); await p.evaluate(() => window.ready);
-  const times = only ? only.split(',').map(Number) : [...Array(Math.round(39 * fps)).keys()].map(i => i / fps);
+  const times = only ? only.split(',').map(Number) : [...Array(Math.round(54 * fps)).keys()].map(i => i / fps);
   for (let i = 0; i < times.length; i++) {
     await p.evaluate(t => window.render(t), times[i]);
     await p.screenshot({ path: `${out}/${only ? 't' + times[i] : String(i).padStart(5, '0')}.jpg`, type: 'jpeg', quality: 94 });

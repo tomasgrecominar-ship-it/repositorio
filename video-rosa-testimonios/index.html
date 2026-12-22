@@ -36,6 +36,7 @@
   .dot.on { background:var(--gold); box-shadow:0 0 16px var(--gold); }
 
   /* montaje */
+  .hl { position:absolute; border:5px solid var(--gold); border-radius:20px; opacity:0; }
   .mini { position:absolute; width:300px; border-radius:26px; overflow:hidden; box-shadow:0 0 0 3px rgba(241,207,134,.55), 0 30px 70px rgba(0,0,0,.7); }
   .mini img { width:100%; display:block; }
 
@@ -86,7 +87,7 @@
 </div>
 
 <script>
-const W=1080,H=1920, DURATION=39;
+const W=1080,H=1920, DURATION=54;
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const ease=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
 const outBack=x=>{x=clamp(x);const c1=1.4,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
@@ -97,23 +98,25 @@ function rise(el,t,start,dur=.7,dist=60){const p=ease(prog(t,start,start+dur));e
 
 // ---- testimonios ----
 const T=[
-  {a:3.4, b:10.6, imgs:['t1_cristi_a','t1_cristi_b'], title:'«Me bloqueó de todo»',
-   quotes:['«Tras un mes y medio <b>hemos vuelto</b> a la relación»','«Si ella dice que se da…<br><b>se da</b>»']},
-  {a:10.6,b:15.8, imgs:['t2_marta'], title:'«No me lo esperaba»',
-   quotes:['«Ayer vino a hacerme una sorpresa… <b>tiene detalles conmigo</b>»']},
-  {a:15.8,b:21.0, imgs:['t3_insta'], title:'«Más cariñoso y atento»',
-   quotes:['«Quiere regresar y <b>retomar lo de antes</b>»']},
-  {a:21.0,b:26.2, imgs:['t4_clienta'], title:'«Es una maravilla de mujer»',
-   quotes:['«Gracias a ella <b>hemos vuelto</b> y estamos muy bien»']},
-  {a:26.2,b:31.4, imgs:['t5_deborah'], title:'«Tu hipnosis funciona»',
-   quotes:['«Has hecho que él <b>cambie muchísimo</b> sus pensamientos sobre mí»']},
+  {a:3.4, b:16.4, title:'«Me bloqueó de todo»', imgs:[
+    {n:'t1_cristi_a', hls:[{box:[30,1585,712,136], q:'«Tras un mes y medio <b>hemos vuelto</b> a la relación»'}]},
+    {n:'t1_cristi_b', hls:[{box:[30,1195,712,218], q:'«Si ella dice que se da…<br><b>se da</b>»'}]}]},
+  {a:16.4,b:23.9, title:'«No me lo esperaba»', imgs:[
+    {n:'t2_marta', hls:[{box:[30,615,712,562], q:'«Vino a hacerme una sorpresa… <b>tiene detalles conmigo</b>»'}]}]},
+  {a:23.9,b:31.4, title:'«Más cariñoso y atento»', imgs:[
+    {n:'t3_insta', hls:[{box:[160,0,885,400], q:'«Quiere regresar y <b>retomar lo de antes</b>»'},
+                        {box:[165,1305,870,180], q:'«Estoy súper contenta,<br><b>recomendada 100%</b>»'}]}]},
+  {a:31.4,b:38.9, title:'«Es una maravilla de mujer»', imgs:[
+    {n:'t4_clienta', hls:[{box:[40,795,872,460], q:'«Gracias a ella <b>hemos vuelto</b> y estamos muy bien»'}]}]},
+  {a:38.9,b:46.4, title:'«Tu hipnosis funciona»', imgs:[
+    {n:'t5_deborah', hls:[{box:[30,838,712,282], q:'«Has hecho que él <b>cambie muchísimo</b> sus pensamientos sobre mí»'}]}]},
 ];
 const tests=$('tests');
 T.forEach((d,i)=>{
   const s=document.createElement('div'); s.className='scene'; s.id='t'+i;
   s.innerHTML=`<div class="t-head"><div class="kicker">TESTIMONIO REAL · 0${i+1}</div><div class="t-title">${d.title}</div></div>
-    <div class="phone"><div class="screen">${d.imgs.map(n=>`<img src="assets/${n}.jpg">`).join('')}</div></div>
-    ${d.quotes.map(q=>`<div class="quote">${q}</div>`).join('')}
+    <div class="phone"><div class="screen">${d.imgs.map(m=>`<img src="assets/${m.n}.jpg"><div class="hl"></div>`).join('')}</div></div>
+    ${d.imgs.flatMap(m=>m.hls).map(h=>`<div class="quote">${h.q}</div>`).join('')}
     <div class="dots">${T.map((_,j)=>`<div class="dot${j===i?' on':''}"></div>`).join('')}</div>`;
   tests.appendChild(s); d.el=s;
 });
@@ -158,24 +161,41 @@ function render(t){
     const hin=ease(prog(t,d.a,d.a+.35)), hout=ease(prog(t,d.b-.3,d.b)); head.style.opacity=hin*(1-hout); head.style.transform=`translateY(${(1-pin)*-40}px)`;
     dots.style.opacity=hin*(1-hout);
     phone.style.transform=`translateX(${(1-pin)*1100 - pout*1100}px) rotate(${(1-pin)*6 - pout*6}deg)`;
-    // paneo / zoom suave dentro de la pantalla
-    const imgs=[...s.querySelectorAll('.screen img')]; const n=imgs.length; const seg=(d.b-d.a)/n;
-    imgs.forEach((im,k)=>{
-      const a=d.a+k*seg, b=a+seg;
-      const p=ease(prog(t,a+.3,b-.3)); const z=1.1-.1*p;
-      const ih=IMG_W*im.naturalHeight/im.naturalWidth*z;
-      const ty=Math.min(0,(SCREEN_H-ih))*p;
-      im.style.transform=`translateY(${ty}px) scale(${z})`;
+    // lectura: vista general -> zoom al mensaje clave con marco dorado
+    const els=[...s.querySelectorAll('.screen img')], hlEls=[...s.querySelectorAll('.screen .hl')], qEls=[...s.querySelectorAll('.quote')];
+    const n=d.imgs.length, seg=(d.b-d.a)/n; let qi=0;
+    d.imgs.forEach((m,k)=>{
+      const im=els[k], hl=hlEls[k], a=d.a+k*seg, b=a+seg, L=b-a;
+      const k0=IMG_W/im.naturalWidth, ih=im.naturalHeight*k0;
+      const st=(box,z)=>{ if(z===undefined) z=clamp(600/(box[2]*k0),1,1.55);
+        const cx=(box[0]+box[2]/2)*k0*z, cy=(box[1]+box[3]/2)*k0*z;
+        return {z, tx:clamp(IMG_W/2-cx, IMG_W-IMG_W*z, 0), ty:clamp(SCREEN_H*.5-cy, SCREEN_H-ih*z, 0)}; };
+      const lerp=(A,B,p)=>({z:A.z+(B.z-A.z)*p, tx:A.tx+(B.tx-A.tx)*p, ty:A.ty+(B.ty-A.ty)*p});
+      const S0={z:1,tx:0,ty:0}, S1=st(m.hls[0].box,1);
+      const h0=a+.32*L, hw=(b-h0)/m.hls.length;
+      let S=lerp(S0,S1,ease(prog(t,a+.5,h0-.1))), cur=0, hop=0;
+      m.hls.forEach((h,j)=>{ const hs=h0+j*hw, he=hs+hw;
+        if(t>=hs){ S=lerp(j?st(m.hls[j-1].box):S1, st(h.box), ease(prog(t,hs,hs+1))); cur=j; }
+        const last=(j===m.hls.length-1);
+        const op=ease(prog(t,hs+.6,hs+1.1))*(1-(last?(k<n-1?ease(prog(t,b-.35,b)):0):ease(prog(t,he-.3,he))));
+        if(j===cur) hop=op;
+        const q=qEls[qi++]; const qin=ease(prog(t,hs+.8,hs+1.4)), qout=last?(k<n-1?ease(prog(t,b-.35,b)):ease(prog(t,d.b-.3,d.b+.2))):ease(prog(t,he-.3,he));
+        q.style.opacity=qin*(1-qout); q.style.transform=`translateY(${(1-qin)*40}px)`; q.style.filter=`blur(${(1-qin)*8}px)`;
+      });
+      im.style.transformOrigin='0 0';
+      im.style.transform=`translate(${S.tx}px,${S.ty}px) scale(${S.z})`;
       im.style.opacity = k===0 ? 1 : ease(prog(t,a-.25,a+.25));
+      const bx=m.hls[cur].box, pad=10;
+      hl.style.left=(S.tx+bx[0]*k0*S.z-pad)+'px'; hl.style.top=(S.ty+bx[1]*k0*S.z-pad)+'px';
+      hl.style.width=(bx[2]*k0*S.z+2*pad)+'px'; hl.style.height=(bx[3]*k0*S.z+2*pad)+'px';
+      hl.style.opacity=hop>0?1:0;
+      hl.style.borderColor=`rgba(241,207,134,${hop})`;
+      hl.style.boxShadow=`0 0 0 3000px rgba(10,5,22,${.55*hop}), 0 0 ${30+10*Math.sin(t*5)}px rgba(241,207,134,${.9*hop}), inset 0 0 24px rgba(241,207,134,${.3*hop})`;
     });
-    const qs=[...s.querySelectorAll('.quote')];
-    qs.forEach((q,k)=>{const a=d.a+k*seg, b=a+seg;
-      const qi=ease(prog(t,a+.5,a+1.1)), qo=k<n-1?ease(prog(t,b-.35,b)):pout;
-      q.style.opacity=qi*(1-qo); q.style.transform=`translateY(${(1-qi)*40}px)`; q.style.filter=`blur(${(1-qi)*8}px)`;});
   }
 
   // montaje
-  const ma=31.4, mb=34.7;
+  const ma=46.4, mb=49.4;
   $('mont').style.opacity = (t>=ma-.01&&t<=mb) ? env(t,ma,mb,.35) : 0;
   [...$('minis').children].forEach((m,i)=>{
     const p=outBack(prog(t,ma+.1+i*.12,ma+.7+i*.12)); const [x,y,r]=MPOS[i];
@@ -186,7 +206,7 @@ function render(t){
   rise($('m1'),t,ma+.8); rise($('m2'),t,ma+1.2);
 
   // CTA
-  const ca=34.7;
+  const ca=49.4;
   $('cta').style.opacity = t>=ca ? ease(prog(t,ca,ca+.45)) : 0;
   rise($('c1'),t,ca+.2);
   const c2=ease(prog(t,ca+.6,ca+1.5)); $('c2').style.opacity=c2; $('c2').style.transform=`scale(${.75+.25*c2})`; $('c2').style.filter=`blur(${(1-c2)*12}px)`;
@@ -196,9 +216,9 @@ function render(t){
   drawSparks(t,540,1150,ca+1.9);
 
   // destellos
-  const fl=Math.max(0,.45*(1-Math.abs(t-3.4)/.22),.4*(1-Math.abs(t-31.4)/.22),.45*(1-Math.abs(t-34.7)/.22));
+  const fl=Math.max(0,.45*(1-Math.abs(t-3.4)/.22),.4*(1-Math.abs(t-46.4)/.22),.45*(1-Math.abs(t-49.4)/.22));
   $('flash').style.opacity=fl;
-  $('stage').style.opacity = 1-ease(prog(t,38.4,39));
+  $('stage').style.opacity = 1-ease(prog(t,53.4,54));
 }
 window.render=render; window.DURATION=DURATION;
 window.ready=(async()=>{await document.fonts.ready; await Promise.all([...document.images].map(i=>i.decode().catch(()=>{}))); return true;})();
