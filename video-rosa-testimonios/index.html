@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Rosa · Testimonios reales</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Great+Vibes&display=block">
+<style>
+  :root { --gold:#f1cf86; --wine:#9b1c33; --ink:#fff7e8; --lav:#e9dcff; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:1080px; height:1920px; overflow:hidden; background:#070512; }
+  #stage { position:relative; width:1080px; height:1920px; overflow:hidden;
+    background: radial-gradient(ellipse at 50% 20%, #3a1650 0%, #1a0b30 42%, #090617 78%, #050310 100%); }
+  canvas { position:absolute; inset:0; }
+  .scene { position:absolute; inset:0; opacity:0; }
+  .center { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+  .cinzel { font-family:'Cinzel', serif; letter-spacing:.05em; color:var(--ink); }
+  .script { font-family:'Great Vibes', cursive; color:var(--gold); text-shadow:0 0 30px rgba(241,207,134,.5); }
+  .serif { font-family:'Cormorant Garamond', serif; color:var(--ink); }
+  .gold-text { background:linear-gradient(180deg,#fff3cf 0%,#f1cf86 45%,#b9832f 100%); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 4px 18px rgba(241,207,134,.35)); }
+  .kicker { font-family:'Cinzel', serif; font-size:32px; letter-spacing:.4em; color:var(--gold); }
+  .rule { width:420px; height:2px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:30px auto; }
+
+  /* escena testimonio */
+  .t-head { position:absolute; top:110px; left:0; right:0; text-align:center; }
+  .t-title { font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:600; font-size:76px; color:var(--ink); margin-top:14px; line-height:1.05; }
+  .phone { position:absolute; left:50%; top:330px; width:720px; height:1110px; margin-left:-360px; border-radius:60px; padding:22px;
+    background:linear-gradient(145deg,#2c2335,#0f0b16);
+    box-shadow:0 0 0 3px rgba(241,207,134,.6), 0 40px 120px rgba(0,0,0,.7), 0 0 120px rgba(241,207,134,.16); }
+  .screen { position:relative; width:100%; height:100%; border-radius:40px; overflow:hidden; background:#efe7dc; }
+  .screen img { position:absolute; left:0; top:0; width:676px; transform-origin:50% 0; }
+  .quote { position:absolute; left:60px; right:60px; top:1490px; text-align:center; font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:600;
+    font-size:60px; line-height:1.12; color:#fff; text-shadow:0 4px 24px rgba(0,0,0,.9); }
+  .quote b { font-weight:600; color:var(--gold); }
+  .dots { position:absolute; top:1800px; left:0; right:0; display:flex; justify-content:center; gap:22px; }
+  .dot { width:16px; height:16px; border-radius:50%; background:rgba(241,207,134,.28); }
+  .dot.on { background:var(--gold); box-shadow:0 0 16px var(--gold); }
+
+  /* montaje */
+  .mini { position:absolute; width:300px; border-radius:26px; overflow:hidden; box-shadow:0 0 0 3px rgba(241,207,134,.55), 0 30px 70px rgba(0,0,0,.7); }
+  .mini img { width:100%; display:block; }
+
+  .cta { display:inline-block; margin-top:46px; font-family:'Cinzel',serif; font-weight:700; font-size:54px; letter-spacing:.1em; color:#1a0b1f;
+    padding:32px 70px; border-radius:999px; background:linear-gradient(180deg,#fff3cf,#e7b65c 60%,#c48c34); box-shadow:0 0 0 4px rgba(255,255,255,.15), 0 20px 70px rgba(241,207,134,.55); }
+  .pill { display:inline-block; font-family:'Cinzel',serif; font-size:34px; letter-spacing:.14em; color:#fff; padding:16px 40px; border-radius:999px; background:var(--wine); box-shadow:0 0 40px rgba(155,28,51,.7); }
+  #vignette { position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.6) 100%); }
+  #flash { position:absolute; inset:0; background:#fff6dc; opacity:0; pointer-events:none; mix-blend-mode:screen; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="bg" width="1080" height="1920"></canvas>
+
+  <!-- Gancho -->
+  <div class="scene center" id="hook">
+    <div class="kicker" id="h0">TESTIMONIOS REALES</div>
+    <div class="rule"></div>
+    <div class="serif" id="h1" style="font-size:80px; font-style:italic; line-height:1.1;">Ellas también pensaban<br>que ya no tenía</div>
+    <div class="cinzel gold-text" id="h2" style="font-size:118px; font-weight:700; margin-top:6px;">SOLUCIÓN</div>
+    <div class="serif" id="h3" style="font-size:60px; color:var(--lav); margin-top:70px;">Lee lo que me escriben 👇</div>
+  </div>
+
+  <div id="tests"></div>
+
+  <!-- Montaje -->
+  <div class="scene" id="mont">
+    <div id="minis"></div>
+    <div class="center" style="position:absolute; left:0; right:0; top:1330px;">
+      <div class="cinzel gold-text" id="m1" style="font-size:84px; font-weight:700; line-height:1.08;">HISTORIAS REALES</div>
+      <div class="script" id="m2" style="font-size:112px; margin-top:4px;">clientas reales</div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="scene center" id="cta">
+    <div class="serif" id="c1" style="font-size:72px; font-style:italic; line-height:1.1;">Tu historia puede ser</div>
+    <div class="script" id="c2" style="font-size:150px; line-height:1;">la siguiente</div>
+    <div class="rule"></div>
+    <div id="c3"><span class="pill">⚠ PLAZAS LIMITADAS</span></div>
+    <div id="c4"><span class="cta">RESERVA TU SESIÓN</span></div>
+    <div class="serif" id="c5" style="font-size:52px; margin-top:44px; color:var(--lav);">Escríbeme por privado ✨</div>
+    <div class="script" id="c6" style="font-size:96px; margin-top:50px;">Rosa</div>
+  </div>
+
+  <div id="vignette"></div>
+  <div id="flash"></div>
+</div>
+
+<script>
+const W=1080,H=1920, DURATION=39;
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const outBack=x=>{x=clamp(x);const c1=1.4,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const prog=(t,a,b)=>clamp((t-a)/(b-a));
+const env=(t,a,b,f=.45)=>Math.min(ease(prog(t,a,a+f)),1-ease(prog(t,b-f,b)));
+const $=id=>document.getElementById(id);
+function rise(el,t,start,dur=.7,dist=60){const p=ease(prog(t,start,start+dur));el.style.opacity=p;el.style.transform=`translateY(${(1-p)*dist}px)`;el.style.filter=`blur(${(1-p)*10}px)`;}
+
+// ---- testimonios ----
+const T=[
+  {a:3.4, b:10.6, imgs:['t1_cristi_a','t1_cristi_b'], title:'«Me bloqueó de todo»',
+   quotes:['«Tras un mes y medio <b>hemos vuelto</b> a la relación»','«Si ella dice que se da…<br><b>se da</b>»']},
+  {a:10.6,b:15.8, imgs:['t2_marta'], title:'«No me lo esperaba»',
+   quotes:['«Ayer vino a hacerme una sorpresa… <b>tiene detalles conmigo</b>»']},
+  {a:15.8,b:21.0, imgs:['t3_insta'], title:'«Más cariñoso y atento»',
+   quotes:['«Quiere regresar y <b>retomar lo de antes</b>»']},
+  {a:21.0,b:26.2, imgs:['t4_clienta'], title:'«Es una maravilla de mujer»',
+   quotes:['«Gracias a ella <b>hemos vuelto</b> y estamos muy bien»']},
+  {a:26.2,b:31.4, imgs:['t5_deborah'], title:'«Tu hipnosis funciona»',
+   quotes:['«Has hecho que él <b>cambie muchísimo</b> sus pensamientos sobre mí»']},
+];
+const tests=$('tests');
+T.forEach((d,i)=>{
+  const s=document.createElement('div'); s.className='scene'; s.id='t'+i;
+  s.innerHTML=`<div class="t-head"><div class="kicker">TESTIMONIO REAL · 0${i+1}</div><div class="t-title">${d.title}</div></div>
+    <div class="phone"><div class="screen">${d.imgs.map(n=>`<img src="assets/${n}.jpg">`).join('')}</div></div>
+    ${d.quotes.map(q=>`<div class="quote">${q}</div>`).join('')}
+    <div class="dots">${T.map((_,j)=>`<div class="dot${j===i?' on':''}"></div>`).join('')}</div>`;
+  tests.appendChild(s); d.el=s;
+});
+
+// ---- montaje ----
+const MINI=['t1_cristi_a','t2_marta','t3_insta','t4_clienta','t5_deborah','t1_cristi_b'];
+const MPOS=[[-330,-40,-9],[0,-90,0],[330,-40,9],[-250,380,-6],[250,380,6],[0,330,0]];
+MINI.forEach((n,i)=>{const m=document.createElement('div');m.className='mini';m.innerHTML=`<img src="assets/${n}.jpg">`;m.style.height='420px';$('minis').appendChild(m);});
+
+// ---- partículas ----
+let seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+const stars=[...Array(240)].map(()=>({x:rnd()*W,y:rnd()*H,r:rnd()*1.8+.4,ph:rnd()*6.28,sp:rnd()*2+1}));
+const dust=[...Array(70)].map(()=>({x:rnd()*W,y:rnd()*H,r:rnd()*2.5+1,v:rnd()*25+10,ph:rnd()*6.28}));
+const bokeh=[...Array(14)].map((_,i)=>({x:rnd()*W,y:rnd()*H,r:rnd()*90+50,c:['241,207,134','155,28,51','170,120,230'][i%3],ph:rnd()*6.28}));
+const sparks=[...Array(60)].map(()=>({a:rnd()*6.28,d:rnd()*420+80,s:rnd()*3+1}));
+const ctx=$('bg').getContext('2d');
+function drawBG(t){
+  ctx.clearRect(0,0,W,H);
+  for(const b of bokeh){const a=.08+.05*Math.sin(t*1.2+b.ph);const y=b.y+Math.sin(t*.4+b.ph)*20;const g=ctx.createRadialGradient(b.x,y,0,b.x,y,b.r);g.addColorStop(0,`rgba(${b.c},${a})`);g.addColorStop(1,`rgba(${b.c},0)`);ctx.fillStyle=g;ctx.beginPath();ctx.arc(b.x,y,b.r,0,7);ctx.fill();}
+  for(const s of stars){const a=.3+.7*Math.abs(Math.sin(t*s.sp+s.ph));ctx.fillStyle=`rgba(255,246,220,${a})`;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,7);ctx.fill();
+    if(s.r>2){ctx.strokeStyle=`rgba(255,240,200,${a*.5})`;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(s.x-8,s.y);ctx.lineTo(s.x+8,s.y);ctx.moveTo(s.x,s.y-8);ctx.lineTo(s.x,s.y+8);ctx.stroke();}}
+  for(const d of dust){const y=(d.y-t*d.v+H*10)%H;ctx.fillStyle=`rgba(241,207,134,${.25+.25*Math.sin(t*2+d.ph)})`;ctx.beginPath();ctx.arc(d.x+Math.sin(t*.7+d.ph)*12,y,d.r,0,7);ctx.fill();}
+}
+function drawSparks(t,cx,cy,start){const p=prog(t,start,start+1.6);if(p<=0||p>=1)return;
+  for(const s of sparks){const d=s.d*ease(p);ctx.fillStyle=`rgba(255,228,160,${1-p})`;ctx.beginPath();ctx.arc(cx+Math.cos(s.a)*d,cy+Math.sin(s.a)*d,s.s*(1.4-p),0,7);ctx.fill();}}
+
+const SCREEN_H=1066, IMG_W=676;
+function render(t){
+  drawBG(t);
+  // gancho
+  $('hook').style.opacity = t<3.4 ? Math.min(ease(prog(t,0,.4)), 1-ease(prog(t,3.0,3.4))) : 0;
+  rise($('h0'),t,.1,.5); rise($('h1'),t,.3,.7);
+  const sp=ease(prog(t,1.0,1.7)); $('h2').style.opacity=sp; $('h2').style.transform=`scale(${.8+.2*outBack(prog(t,1.0,1.7))})`; $('h2').style.filter=`blur(${(1-sp)*12}px) drop-shadow(0 4px 18px rgba(241,207,134,.35))`;
+  rise($('h3'),t,2.0,.6);
+
+  // testimonios
+  for(const [i,d] of T.entries()){
+    const s=d.el; const on=t>=d.a-.3&&t<=d.b+.3;
+    s.style.opacity = on ? 1 : 0; if(!on) continue;
+    const pin=ease(prog(t,d.a-.3,d.a+.35)), pout=ease(prog(t,d.b-.3,d.b+.3));
+    const head=s.querySelector('.t-head'), phone=s.querySelector('.phone'), dots=s.querySelector('.dots');
+    const hin=ease(prog(t,d.a,d.a+.35)), hout=ease(prog(t,d.b-.3,d.b)); head.style.opacity=hin*(1-hout); head.style.transform=`translateY(${(1-pin)*-40}px)`;
+    dots.style.opacity=hin*(1-hout);
+    phone.style.transform=`translateX(${(1-pin)*1100 - pout*1100}px) rotate(${(1-pin)*6 - pout*6}deg)`;
+    // paneo / zoom suave dentro de la pantalla
+    const imgs=[...s.querySelectorAll('.screen img')]; const n=imgs.length; const seg=(d.b-d.a)/n;
+    imgs.forEach((im,k)=>{
+      const a=d.a+k*seg, b=a+seg;
+      const p=ease(prog(t,a+.3,b-.3)); const z=1.1-.1*p;
+      const ih=IMG_W*im.naturalHeight/im.naturalWidth*z;
+      const ty=Math.min(0,(SCREEN_H-ih))*p;
+      im.style.transform=`translateY(${ty}px) scale(${z})`;
+      im.style.opacity = k===0 ? 1 : ease(prog(t,a-.25,a+.25));
+    });
+    const qs=[...s.querySelectorAll('.quote')];
+    qs.forEach((q,k)=>{const a=d.a+k*seg, b=a+seg;
+      const qi=ease(prog(t,a+.5,a+1.1)), qo=k<n-1?ease(prog(t,b-.35,b)):pout;
+      q.style.opacity=qi*(1-qo); q.style.transform=`translateY(${(1-qi)*40}px)`; q.style.filter=`blur(${(1-qi)*8}px)`;});
+  }
+
+  // montaje
+  const ma=31.4, mb=34.7;
+  $('mont').style.opacity = (t>=ma-.01&&t<=mb) ? env(t,ma,mb,.35) : 0;
+  [...$('minis').children].forEach((m,i)=>{
+    const p=outBack(prog(t,ma+.1+i*.12,ma+.7+i*.12)); const [x,y,r]=MPOS[i];
+    m.style.left=(540-150+x)+'px'; m.style.top=(380+y)+'px';
+    m.style.opacity=clamp(p*1.4); m.style.transform=`translateY(${(1-p)*200 - (t-ma)*14}px) rotate(${r*p}deg) scale(${.6+.4*p})`;
+    m.style.zIndex = i===5?1:0;
+  });
+  rise($('m1'),t,ma+.8); rise($('m2'),t,ma+1.2);
+
+  // CTA
+  const ca=34.7;
+  $('cta').style.opacity = t>=ca ? ease(prog(t,ca,ca+.45)) : 0;
+  rise($('c1'),t,ca+.2);
+  const c2=ease(prog(t,ca+.6,ca+1.5)); $('c2').style.opacity=c2; $('c2').style.transform=`scale(${.75+.25*c2})`; $('c2').style.filter=`blur(${(1-c2)*12}px)`;
+  rise($('c3'),t,ca+1.4,.6,-30);
+  const cp=outBack(prog(t,ca+1.8,ca+2.5)); $('c4').style.opacity=clamp(cp*1.5); $('c4').style.transform=`scale(${(.5+.5*cp)*(1+.035*Math.sin((t-ca-2.5)*6)*(t>ca+2.5))})`;
+  rise($('c5'),t,ca+2.6); rise($('c6'),t,ca+3.0,.9);
+  drawSparks(t,540,1150,ca+1.9);
+
+  // destellos
+  const fl=Math.max(0,.45*(1-Math.abs(t-3.4)/.22),.4*(1-Math.abs(t-31.4)/.22),.45*(1-Math.abs(t-34.7)/.22));
+  $('flash').style.opacity=fl;
+  $('stage').style.opacity = 1-ease(prog(t,38.4,39));
+}
+window.render=render; window.DURATION=DURATION;
+window.ready=(async()=>{await document.fonts.ready; await Promise.all([...document.images].map(i=>i.decode().catch(()=>{}))); return true;})();
+if(!/\?render/.test(location.search)){const t0=performance.now();(function loop(){render(((performance.now()-t0)/1000)%DURATION);requestAnimationFrame(loop)})();}
+</script>
+</body>
+</html>
