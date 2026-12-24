@@ -37,4 +37,4 @@ Borrar su bloque completo. Si estaba en `DESTACADOS`, se quita solo de la portad
 3. Revisar los textos de envíos, pagos y preguntas frecuentes en `index.html`.
 
 ## Archivos
-`index.html` textos de la portada, `estilos.css` diseño, `app.js` funcionamiento, `productos.js` catálogo, `img/` fotos, `img/estudio/` fotos sin fondo, `video/` videos.
+`index.html` textos de la portada, `estilos.css` diseño, `app.js` funcionamiento, `productos.js` catálogo, `img/` fotos, `img/estudio/` fotos sin fondo, `img/mini/` versiones livianas para el listado (si falta una, se usa la foto común), `video/` videos.

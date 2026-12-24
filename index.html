@@ -16,25 +16,33 @@
 <a class="saltar" href="#vista">Ir al contenido</a>
 
 <header class="barra" id="barra">
+  <button type="button" class="icono volver" id="volver" aria-label="Volver"><svg viewBox="0 0 24 24"><path d="M15 4.500 7.500 12l7.500 7.500"/></svg></button>
   <a class="marca" href="#/">El Paraíso del Barbero</a>
   <nav aria-label="Principal">
     <a href="#/productos">Productos</a><a href="#/c/navajas">Navajas</a><a href="#/c/maquinas">Máquinas</a><a href="#/c/color">Color</a><a href="#/c/combos">Combos</a><a href="#/envios">Envíos</a><a href="#/contacto">Contacto</a>
   </nav>
   <div class="acciones">
-    <button type="button" class="icono" id="abrir-buscar" aria-label="Buscar productos"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
-    <button type="button" class="icono" data-abrir="pedido" aria-label="Ver mi pedido"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 12.5H4zM8.5 10V7a3.500 3.500 0 0 1 7 0v3"/></svg><b data-cuenta hidden>0</b></button>
+    <button type="button" class="icono i-buscar" data-buscar aria-label="Buscar productos"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+    <button type="button" class="icono i-bolsa" data-abrir="pedido" aria-label="Ver mi pedido"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 12.5H4zM8.5 10V7a3.500 3.500 0 0 1 7 0v3"/></svg><b data-cuenta hidden>0</b></button>
     <button type="button" class="icono menu" data-abrir="menu" aria-label="Abrir menú"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button>
   </div>
 </header>
 
 <main id="vista" tabindex="-1"></main>
 
+<nav class="tabbar" id="tabbar" aria-label="Accesos">
+  <a href="#/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.500 12 4l8 6.500V20h-5.500v-5.500h-5V20H4z"/></svg>Inicio</a>
+  <a href="#/productos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6.500v6.500H4zM13.500 4H20v6.500h-6.500zM4 13.500h6.500V20H4zM13.500 13.500H20V20h-6.500z"/></svg>Productos</a>
+  <button type="button" data-buscar><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>Buscar</button>
+  <button type="button" data-abrir="pedido"><span class="bolsa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12.5H4zM8.5 10V7a3.500 3.500 0 0 1 7 0v3"/></svg><b data-cuenta hidden>0</b></span>Mi pedido</button>
+</nav>
+
 <template id="t-inicio">
   <section class="portada" id="portada">
     <div class="escenario">
       <div class="lado claro"><div class="dicho">
         <p class="titular">Todo listo para tu próximo corte</p>
-        <p><span data-n></span> productos, precios a la vista y envíos en el día.</p>
+        <p><span data-n></span> productos y envíos en el día.</p>
         <a class="btn" href="#/productos">Ver productos</a>
       </div></div>
       <div class="lado oscuro"><div class="dicho">
@@ -48,7 +56,12 @@
 
   <section class="banda" id="categorias">
     <h2>Elegí por dónde empezar</h2>
-    <div class="cats" id="cats"></div>
+    <div class="cats carril" id="cats"></div>
+  </section>
+
+  <section class="banda vistos" id="vistos" hidden>
+    <h2>Vistos hace poco</h2>
+    <div class="grilla carril" id="vistos-lista"></div>
   </section>
 
   <section class="cine polo">
@@ -63,7 +76,7 @@
 
   <section class="banda">
     <div class="titulo"><h2>Selección de la casa</h2><a class="enlace" href="#/productos">Ver los <span data-n></span> productos</a></div>
-    <div class="grilla" id="destacados"></div>
+    <div class="grilla carril" id="destacados"></div>
   </section>
 
   <section class="volumen" id="cantidad">
@@ -79,7 +92,7 @@
 
   <section class="banda">
     <div class="titulo"><h2>Combos</h2><a class="enlace" href="#/c/combos">Ver combos</a></div>
-    <div class="grilla tres" id="combos"></div>
+    <div class="grilla tres carril" id="combos"></div>
   </section>
 
   <section class="cine video">
@@ -118,6 +131,7 @@
     <div>
       <h2>Hablemos</h2>
       <p>Consultas, pedidos grandes o para equipar tu barbería de cero.</p>
+      <a class="btn" data-chat target="_blank" rel="noopener"></a>
       <dl>
         <div><dt>Instagram</dt><dd><a data-ig target="_blank" rel="noopener"></a></dd></div>
         <div data-fila-wa hidden><dt>WhatsApp</dt><dd><a data-wa target="_blank" rel="noopener"></a></dd></div>
@@ -174,6 +188,14 @@
   <div class="dc"><p id="guia"></p><pre id="texto" tabindex="0"></pre></div>
   <div class="dp"><a class="btn" id="abrir-chat" target="_blank" rel="noopener"></a><button type="button" class="btn linea" id="copiar">Copiar mensaje</button></div>
 </dialog>
+
+<dialog id="rapido" class="panel hoja" aria-labelledby="r-nombre">
+  <div class="dh"><h2 id="r-nombre"></h2><button type="button" class="icono" data-cerrar aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+  <div class="dc" id="r-cuerpo"></div>
+  <div class="dp"><p><span>Total</span><b id="r-total"></b></p><button type="button" class="btn" id="r-sumar">Agregar al pedido</button></div>
+</dialog>
+
+<dialog id="lupa" aria-label="Foto ampliada"><div id="lienzo"></div><button type="button" class="icono" data-cerrar aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button></dialog>
 
 <div class="aviso" id="aviso" role="status"></div>
 
