@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>El Paraíso del Barbero</title>
+<meta name="claude:search" content="Tienda web de insumos de barbería El Paraíso del Barbero, en Ituzaingó, Udaondo. Se elige producto y cantidad, el precio por unidad baja al llevar más, y el pedido se manda por mensaje. Portada ilustrada con playa, palmeras y poste de barbero giratorio.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Insumos de barbería en Ituzaingó, Udaondo. Mejor precio por cantidad y envíos en el día. Efectivo y transferencia.">
+<meta name="theme-color" content="#0d57a6">
+<link rel="icon" href="img/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Rye&display=swap">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<a class="saltar" href="#productos">Ir a los productos</a>
+<div class="avance" aria-hidden="true"><i></i></div>
+<p class="muestra" id="muestra" hidden>Versión de muestra: los precios y parte del catálogo son ejemplos.</p>
+
+<header class="barra">
+  <a class="marca" href="#inicio"><img src="img/logo.png" alt="" width="52" height="52"><span>El Paraíso del Barbero</span></a>
+  <nav aria-label="Secciones">
+    <a href="#productos">Productos</a><a href="#cantidad">Por cantidad</a><a href="#envios">Envíos</a><a href="#pagos">Pagos</a><a href="#contacto">Contacto</a>
+  </nav>
+  <button class="btn rojo ver-pedido" type="button" data-abrir>Mi pedido <b data-cuenta>0</b></button>
+</header>
+
+<main>
+<section class="portada" id="inicio">
+  <div class="nubes" aria-hidden="true"></div>
+  <div class="isla" aria-hidden="true"></div>
+  <div class="mar" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="arena" aria-hidden="true"></div>
+  <div class="escena" aria-hidden="true">
+    <div class="palmera p1"></div><div class="palmera p2"></div>
+    <div class="poste"><i class="bola"></i><i class="tapa"></i><div class="tubo"><div class="rayas"></div></div><i class="tapa pie"></i></div>
+    <div class="suelto s1" data-dibujo="spray"></div><div class="suelto s2" data-dibujo="filos"></div><div class="suelto s3" data-dibujo="pomada"></div>
+  </div>
+  <div class="dicho">
+    <h1>Todo para tu barbería</h1>
+    <p>Insumos para barberos en Ituzaingó, Udaondo. Cuanto más llevás, mejor precio te hacemos. Envíos en el día.</p>
+    <div class="fila"><a class="btn rojo" href="#productos">Ver productos</a><a class="btn blanco" data-chat target="_blank" rel="noopener">Escribinos</a></div>
+  </div>
+</section>
+
+<section class="productos" id="productos">
+  <div class="ancho">
+    <div class="cabeza">
+      <h2>Armá tu pedido</h2>
+      <label class="buscar"><span class="oculto">Buscar producto</span><input id="buscar" type="search" placeholder="Buscar: filos, tijera, capa" autocomplete="off"></label>
+    </div>
+    <div class="filtros" id="filtros" role="group" aria-label="Filtrar por tipo"></div>
+    <div class="grilla" id="grilla"></div>
+    <p class="nada" id="nada" hidden>No encontramos ese producto en la lista. <a data-chat target="_blank" rel="noopener">Preguntanos y te decimos si lo conseguimos</a>.</p>
+  </div>
+</section>
+
+<section class="cantidad" id="cantidad">
+  <div class="ancho dos">
+    <div>
+      <h2>Llevás más, pagás menos por unidad</h2>
+      <p>Elegí un producto y mové la barra. El descuento se aplica solo cuando sumás unidades al pedido.</p>
+      <label class="campo">Producto<select id="calc-prod"></select></label>
+      <label class="campo">Unidades: <b id="calc-n">1</b><input id="calc-cant" type="range" min="1" max="12" value="6"></label>
+    </div>
+    <div class="cuenta">
+      <div class="barras" id="barras"></div>
+      <p class="total" aria-live="polite"><span id="calc-total"></span><small id="calc-ahorro"></small></p>
+      <button class="btn rojo" type="button" id="calc-sumar">Agregar al pedido</button>
+    </div>
+  </div>
+</section>
+
+<section class="pasos">
+  <div class="ancho">
+    <h2>Comprar lleva tres pasos</h2>
+    <ol>
+      <li><h3>Elegís</h3><p>Sumás productos y ves el total al instante, con el precio por cantidad ya aplicado.</p></li>
+      <li><h3>Mandás el pedido</h3><p>La página te arma el mensaje. Vos solo lo enviás, sin crear una cuenta.</p></li>
+      <li><h3>Coordinamos</h3><p>Te confirmamos stock, costo de envío y horario por chat antes de que pagues.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="envios" id="envios">
+  <div class="ancho">
+    <h2>Pedís hoy, sale hoy</h2>
+    <p class="grande">Hacemos envíos en el día desde Ituzaingó, Udaondo. Pasanos tu zona y te decimos costo y horario.</p>
+    <form class="zona" id="form-zona">
+      <label><span class="oculto">Tu barrio o localidad</span><input id="zona" placeholder="Tu barrio o localidad" autocomplete="address-level2" required></label>
+      <button class="btn rojo">Consultar mi zona</button>
+    </form>
+  </div>
+  <div class="ruta" aria-hidden="true"><div class="camion" id="camion"></div></div>
+</section>
+
+<section class="pagos" id="pagos">
+  <div class="ancho dos">
+    <div>
+      <h2>Pagás en efectivo o por transferencia</h2>
+      <div class="medios"><div id="m-efectivo"></div><div id="m-transfer"></div></div>
+    </div>
+    <div class="tranqui">
+      <h3>Comprá tranquilo</h3>
+      <ul>
+        <li><b>No cargás tarjetas acá.</b> La página no pide datos bancarios.</li>
+        <li><b>Hablás con una persona.</b> Bruno responde tu pedido y tus dudas por chat.</li>
+        <li><b>Confirmás antes de pagar.</b> Primero cerramos stock, total y entrega.</li>
+        <li><b>Sabés quién vende.</b> Podés ver nuestros productos y entregas en <a data-ig target="_blank" rel="noopener"></a>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="dudas">
+  <div class="ancho">
+    <h2>Preguntas frecuentes</h2>
+    <div>
+      <details open><summary>¿Hay compra mínima?</summary><p>No en esta página: podés pedir desde una unidad. A partir de cierta cantidad, que figura en cada producto, baja el precio.</p></details>
+      <details><summary>¿Cuánto sale el envío?</summary><p>Depende de tu zona. Te pasamos el costo por chat antes de confirmar el pedido.</p></details>
+      <details><summary>¿Y si busco algo que no está?</summary><p>Escribinos con el nombre o una foto del producto y te decimos si lo tenemos.</p></details>
+      <details><summary>¿Puedo combinar productos distintos?</summary><p>Sí. El descuento por cantidad se calcula en cada producto por separado. Si es un pedido grande y variado, consultanos.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="contacto" id="contacto">
+  <div class="ancho dos">
+    <div>
+      <h2>Contactanos</h2>
+      <p class="grande">Consultas, pedidos grandes o para equipar tu barbería de cero.</p>
+      <dl>
+        <div><dt>Instagram</dt><dd><a data-ig target="_blank" rel="noopener"></a></dd></div>
+        <div id="fila-wa" hidden><dt>WhatsApp</dt><dd><a data-wa target="_blank" rel="noopener"></a></dd></div>
+        <div><dt>Dónde estamos</dt><dd>Ituzaingó, Udaondo</dd></div>
+      </dl>
+    </div>
+    <form class="papel" id="form-contacto">
+      <label class="campo">Tu nombre<input id="c-nombre" autocomplete="name" required></label>
+      <label class="campo">¿Qué necesitás?<textarea id="c-texto" rows="4" required></textarea></label>
+      <button class="btn rojo">Preparar mensaje</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="ancho">
+    <img src="img/logo.png" alt="El Paraíso del Barbero" width="120" height="120" loading="lazy">
+    <p>Insumos de barbería<br>Ituzaingó, Udaondo</p>
+    <nav aria-label="Pie"><a href="#productos">Productos</a><a href="#envios">Envíos</a><a href="#pagos">Pagos</a><a href="#contacto">Contacto</a></nav>
+  </div>
+</footer>
+
+<button class="flotante" id="flotante" type="button" data-abrir hidden><span>Ver pedido (<b data-cuenta>0</b>)</span><b data-total></b></button>
+
+<dialog id="pedido" aria-labelledby="t-pedido">
+  <div class="dh"><h2 id="t-pedido">Mi pedido</h2><button type="button" class="cerrar" data-cerrar aria-label="Cerrar">×</button></div>
+  <div class="dc">
+    <div id="lineas"></div>
+    <div id="vacio"><p>Todavía no agregaste productos.</p><button type="button" class="btn rojo" data-cerrar>Ver productos</button></div>
+    <form id="datos">
+      <label class="campo">Tu nombre<input id="p-nombre" autocomplete="name"></label>
+      <label class="campo">Zona de entrega<input id="p-zona" autocomplete="address-level2"></label>
+      <fieldset><legend>Forma de pago</legend>
+        <label><input type="radio" name="pago" id="pago-ef" value="Efectivo" checked> Efectivo</label>
+        <label><input type="radio" name="pago" id="pago-tr" value="Transferencia"> Transferencia</label></fieldset>
+      <label class="campo">Aclaraciones<textarea id="p-nota" rows="2"></textarea></label>
+    </form>
+  </div>
+  <div class="dp" id="dp"><p class="total"><span data-total></span><small id="ahorro"></small></p><button class="btn rojo" type="button" id="enviar">Preparar mensaje</button><small>El envío se cotiza aparte, por chat.</small></div>
+</dialog>
+
+<dialog id="mensaje" aria-labelledby="t-mensaje">
+  <div class="dh"><h2 id="t-mensaje">Tu mensaje está listo</h2><button type="button" class="cerrar" data-cerrar aria-label="Cerrar">×</button></div>
+  <div class="dc"><p id="guia"></p><pre id="texto" tabindex="0"></pre></div>
+  <div class="dp"><a class="btn rojo" id="abrir-chat" target="_blank" rel="noopener"></a><button type="button" class="btn linea" id="copiar">Copiar mensaje</button></div>
+</dialog>
+<p class="aviso" id="aviso" role="status"></p>
+
+<script src="productos.js"></script>
+<script src="dibujos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
