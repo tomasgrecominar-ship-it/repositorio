@@ -3,206 +3,181 @@
 <head>
 <meta charset="utf-8">
 <title>El Paraíso del Barbero</title>
-<meta name="claude:search" content="Tienda web de insumos de barbería El Paraíso del Barbero, en Ituzaingó, Udaondo. Se eligen productos con foto y precio, y el pedido se manda por mensaje. Portada ilustrada con playa, palmeras y poste de barbero giratorio.">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Insumos de barbería en Ituzaingó, Udaondo. Mejor precio por cantidad y envíos en el día. Efectivo y transferencia.">
-<meta name="theme-color" content="#0d57a6">
+<meta name="claude:search" content="Tienda web de insumos de barbería El Paraíso del Barbero, en Ituzaingó, Udaondo. Se recorren categorías, se entra a la página de cada producto con fotos y precio, y el pedido se manda por mensaje. Diseño sobrio en negro y blanco, con una portada que pasa de oscuro a claro.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Insumos profesionales de barbería en Ituzaingó, Udaondo. Mejor precio por cantidad y envíos en el día.">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="img/logo.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Rye&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400..800&display=swap">
 <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-<a class="saltar" href="#productos">Ir a los productos</a>
-<div class="avance" aria-hidden="true"><i></i></div>
-<p class="muestra" id="muestra" hidden>Versión de muestra: los precios pueden cambiar.</p>
+<a class="saltar" href="#vista">Ir al contenido</a>
 
-<header class="barra">
-  <a class="marca" href="#inicio"><img src="img/logo.png" alt="" width="52" height="52"><span>El Paraíso del Barbero</span></a>
-  <nav aria-label="Secciones">
-    <a href="#productos">Productos</a><a href="#cantidad">Por cantidad</a><a href="#envios">Envíos</a><a href="#pagos">Pagos</a><a href="#contacto">Contacto</a>
+<header class="barra" id="barra">
+  <a class="marca" href="#/">El Paraíso del Barbero</a>
+  <nav aria-label="Principal">
+    <a href="#/productos">Productos</a><a href="#/c/navajas">Navajas</a><a href="#/c/maquinas">Máquinas</a><a href="#/c/color">Color</a><a href="#/c/combos">Combos</a><a href="#/envios">Envíos</a><a href="#/contacto">Contacto</a>
   </nav>
-  <button class="btn rojo ver-pedido" type="button" data-abrir>Mi pedido <b data-cuenta>0</b></button>
+  <div class="acciones">
+    <button type="button" class="icono" id="abrir-buscar" aria-label="Buscar productos"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+    <button type="button" class="icono" data-abrir="pedido" aria-label="Ver mi pedido"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 12.5H4zM8.5 10V7a3.500 3.500 0 0 1 7 0v3"/></svg><b data-cuenta hidden>0</b></button>
+    <button type="button" class="icono menu" data-abrir="menu" aria-label="Abrir menú"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button>
+  </div>
 </header>
 
-<main>
-<section class="portada" id="inicio">
-  <div class="nubes" aria-hidden="true"></div>
-  <div class="isla" aria-hidden="true"></div>
-  <div class="mar" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="arena" aria-hidden="true"></div>
-  <div class="escena" aria-hidden="true">
-    <div class="palmera p1"></div><div class="palmera p2"></div>
-    <div class="poste"><i class="bola"></i><i class="tapa"></i><div class="tubo"><div class="rayas"></div></div><i class="tapa pie"></i></div>
-    <div class="suelto s1" data-dibujo="spray"></div><div class="suelto s2" data-dibujo="filos"></div><div class="suelto s3" data-dibujo="pomada"></div>
-  </div>
-  <div class="dicho">
-    <h1>Todo para tu barbería</h1>
-    <p>Insumos para barberos en Ituzaingó, Udaondo. Cuanto más llevás, mejor precio te hacemos. Envíos en el día.</p>
-    <div class="fila"><a class="btn rojo" href="#productos">Ver productos</a><a class="btn blanco" data-chat target="_blank" rel="noopener">Escribinos</a></div>
-  </div>
-</section>
+<main id="vista" tabindex="-1"></main>
 
-<section class="productos" id="productos">
-  <div class="ancho">
-    <div class="cabeza">
-      <h2>Armá tu pedido</h2>
-      <label class="buscar"><span class="oculto">Buscar producto</span><input id="buscar" type="search" placeholder="Buscar: filos, capa, shampoo" autocomplete="off"></label>
+<template id="t-inicio">
+  <section class="portada" id="portada">
+    <div class="escenario">
+      <div class="lado claro"><div class="dicho">
+        <p class="titular">Todo listo para tu próximo corte</p>
+        <p><span data-n></span> productos, precios a la vista y envíos en el día.</p>
+        <a class="btn" href="#/productos">Ver productos</a>
+      </div></div>
+      <div class="lado oscuro"><div class="dicho">
+        <h1 class="titular">Herramientas para barberos exigentes</h1>
+        <p>Insumos profesionales en Ituzaingó, Udaondo.</p>
+        <a class="btn" href="#/productos">Ver productos</a>
+      </div></div>
+      <div class="fila-hero" id="fila-hero"></div>
     </div>
-    <div class="filtros" id="filtros" role="group" aria-label="Filtrar por tipo"></div>
-    <div class="grilla" id="grilla"></div>
-    <button class="btn linea ver-todo" type="button" id="ver-todo">Ver todos los productos</button>
-    <p class="nada" id="nada" hidden>No encontramos ese producto en la lista. <a data-chat target="_blank" rel="noopener">Preguntanos y te decimos si lo conseguimos</a>.</p>
-  </div>
-</section>
+  </section>
 
-<section class="polo">
-  <img src="img/polo-led.jpg" alt="Polo LED encendido, con luces rojas, blancas y azules" loading="lazy">
-  <div>
-    <h2>Que tu barbería se vea desde la esquina</h2>
-    <p class="grande">Polo LED de 15 x 90 cm, con las luces clásicas de barbería.</p>
-    <p class="cifra">$110.000</p>
-    <button class="btn rojo" type="button" id="sumar-polo">Agregar al pedido</button>
-  </div>
-</section>
+  <section class="banda" id="categorias">
+    <h2>Elegí por dónde empezar</h2>
+    <div class="cats" id="cats"></div>
+  </section>
 
-<section class="cantidad" id="cantidad">
-  <div class="ancho dos">
+  <section class="cine polo">
+    <img src="img/polo-led.jpg" alt="Polo LED encendido, con luces rojas, blancas y azules" loading="lazy">
     <div>
-      <h2>Llevás más, te hacemos mejor precio</h2>
-      <p>Algunos productos ya tienen el precio por cantidad cargado. Para el resto, decinos cuántas unidades querés y te lo pasamos por chat.</p>
-      <label class="campo">Producto<select id="calc-prod"></select></label>
-      <label class="campo">Unidades: <b id="calc-n">1</b><input id="calc-cant" type="range" min="1" max="24" value="12"></label>
+      <h2>Que te vean desde la esquina</h2>
+      <p>Polo LED de 15 x 90 cm. El clásico de la barbería, encendido.</p>
+      <p class="cifra" data-precio="polo-led"></p>
+      <a class="btn" href="#/p/polo-led">Ver el Polo LED</a>
     </div>
-    <div class="cuenta">
-      <div class="foto" id="calc-foto"></div>
-      <div class="barras" id="barras"></div>
-      <p class="total" aria-live="polite"><span id="calc-total"></span><small id="calc-ahorro"></small></p>
-      <div class="fila"><button class="btn rojo" type="button" id="calc-pedir">Pedir precio por cantidad</button><button class="btn linea" type="button" id="calc-sumar">Agregar al pedido</button></div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section class="videos">
-  <div class="ancho">
+  <section class="banda">
+    <div class="titulo"><h2>Selección de la casa</h2><a class="enlace" href="#/productos">Ver los <span data-n></span> productos</a></div>
+    <div class="grilla" id="destacados"></div>
+  </section>
+
+  <section class="volumen" id="cantidad">
+    <a class="v-foto" href="#/p/issue"><img src="img/estudio/issue.webp" alt="Polvo decolorante Aclaro de Issue Professional" loading="lazy"></a>
     <div>
-      <h2>Miralos de cerca</h2>
-      <p class="grande">Portanavajas Zatys en varios colores y peines guía Wahl para tu máquina.</p>
-      <div class="fila"><button class="btn rojo" type="button" data-filtro="Filos y navajas">Ver navajas</button><button class="btn blanco" type="button" data-filtro="Máquinas">Ver máquinas</button></div>
+      <h2>Cuanto más llevás, menos pagás</h2>
+      <p>Mové las unidades y mirá cómo baja el precio del polvo Aclaro de Issue.</p>
+      <p class="gran"><output id="v-unit"></output><small>cada uno</small></p>
+      <label class="rango"><span><b id="v-n"></b> <span id="v-ahorro"></span></span><input id="v-cant" type="range" min="1" max="12" value="6" aria-label="Unidades"></label>
+      <div class="fila"><button type="button" class="btn" id="v-sumar">Agregar al pedido</button><button type="button" class="btn linea" id="v-otro">Precio por cantidad de otro producto</button></div>
+    </div>
+  </section>
+
+  <section class="banda">
+    <div class="titulo"><h2>Combos</h2><a class="enlace" href="#/c/combos">Ver combos</a></div>
+    <div class="grilla tres" id="combos"></div>
+  </section>
+
+  <section class="cine video">
+    <div>
+      <h2>Precisión en cada pasada</h2>
+      <p>Portanavajas Zatys en varios colores, y los filos que mejor les van.</p>
+      <a class="btn" href="#/c/navajas">Ver filos y navajas</a>
     </div>
     <video src="video/navajas.mp4" poster="video/navajas.jpg" muted loop playsinline preload="none" aria-label="Portanavajas Zatys abiertos sobre una mesa negra"></video>
-    <video src="video/guias.mp4" poster="video/guias.jpg" muted loop playsinline preload="none" aria-label="Peines guía Wahl en su bolsa, mostrados en la mano"></video>
-  </div>
-</section>
+  </section>
 
-<section class="pasos">
-  <div class="ancho">
-    <h2>Comprar lleva tres pasos</h2>
-    <ol>
-      <li><h3>Elegís</h3><p>Sumás productos y ves el total al instante, con precios a la vista.</p></li>
-      <li><h3>Mandás el pedido</h3><p>La página te arma el mensaje. Vos solo lo enviás, sin crear una cuenta.</p></li>
-      <li><h3>Coordinamos</h3><p>Te confirmamos stock, costo de envío y horario por chat antes de que pagues.</p></li>
-    </ol>
-  </div>
-</section>
-
-<section class="envios" id="envios">
-  <div class="ancho">
+  <section class="banda servicio" id="envios">
     <h2>Pedís hoy, sale hoy</h2>
-    <p class="grande">Hacemos envíos en el día desde Ituzaingó, Udaondo. Pasanos tu zona y te decimos costo y horario.</p>
+    <div class="tres-col">
+      <div><h3>Envíos en el día</h3><p>Salimos desde Ituzaingó, Udaondo. El costo depende de tu zona y lo sabés antes de confirmar.</p></div>
+      <div><h3>Efectivo o transferencia</h3><p>No cargás tarjetas en la página. Primero cerramos stock, total y entrega, después pagás.</p></div>
+      <div><h3>Te atiende una persona</h3><p>Bruno responde tu pedido y tus dudas por chat. Podés ver nuestro trabajo en <a data-ig target="_blank" rel="noopener"></a>.</p></div>
+    </div>
     <form class="zona" id="form-zona">
-      <label><span class="oculto">Tu barrio o localidad</span><input id="zona" placeholder="Tu barrio o localidad" autocomplete="address-level2" required></label>
-      <button class="btn rojo">Consultar mi zona</button>
+      <label for="zona">¿A dónde te lo mandamos?</label>
+      <div><input id="zona" placeholder="Tu barrio o localidad" autocomplete="address-level2" required><button class="btn">Consultar envío</button></div>
     </form>
-  </div>
-  <div class="ruta" aria-hidden="true"><div class="camion" id="camion"></div></div>
-</section>
+  </section>
 
-<section class="pagos" id="pagos">
-  <div class="ancho dos">
-    <div>
-      <h2>Pagás en efectivo o por transferencia</h2>
-      <div class="medios"><div id="m-efectivo"></div><div id="m-transfer"></div></div>
-    </div>
-    <div class="tranqui">
-      <h3>Comprá tranquilo</h3>
-      <ul>
-        <li><b>No cargás tarjetas acá.</b> La página no pide datos bancarios.</li>
-        <li><b>Hablás con una persona.</b> Bruno responde tu pedido y tus dudas por chat.</li>
-        <li><b>Confirmás antes de pagar.</b> Primero cerramos stock, total y entrega.</li>
-        <li><b>Sabés quién vende.</b> Podés ver nuestros productos y entregas en <a data-ig target="_blank" rel="noopener"></a>.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="dudas">
-  <div class="ancho">
+  <section class="banda dudas">
     <h2>Preguntas frecuentes</h2>
     <div>
-      <details open><summary>¿Hay compra mínima?</summary><p>No, podés pedir desde una unidad. Si llevás varias, baja el precio: en algunos productos ya figura y en el resto te lo pasamos por chat.</p></details>
-      <details><summary>¿Cuánto sale el envío?</summary><p>Depende de tu zona. Te pasamos el costo por chat antes de confirmar el pedido.</p></details>
-      <details><summary>¿Y si busco algo que no está?</summary><p>Escribinos con el nombre o una foto del producto y te decimos si lo tenemos.</p></details>
-      <details><summary>¿Puedo combinar productos distintos?</summary><p>Sí. Sumá todo al mismo pedido y lo coordinamos en una sola entrega.</p></details>
+      <details><summary>¿Cómo compro?</summary><p>Agregás los productos a tu pedido y la página te arma el mensaje con el detalle y el total. Lo enviás por chat y coordinamos el pago y la entrega. No hace falta crear una cuenta.</p></details>
+      <details><summary>¿Hay compra mínima?</summary><p>No, podés pedir desde una unidad. Algunos productos ya muestran su precio por cantidad; para el resto, te lo pasamos por chat.</p></details>
+      <details><summary>¿Cuánto sale el envío?</summary><p>Depende de tu zona. Te pasamos el costo por chat antes de que confirmes.</p></details>
+      <details><summary>¿Y si busco algo que no está?</summary><p>Escribinos con el nombre o una foto y te decimos si lo tenemos.</p></details>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="contacto" id="contacto">
-  <div class="ancho dos">
+  <section class="contacto" id="contacto">
     <div>
-      <h2>Contactanos</h2>
-      <p class="grande">Consultas, pedidos grandes o para equipar tu barbería de cero.</p>
+      <h2>Hablemos</h2>
+      <p>Consultas, pedidos grandes o para equipar tu barbería de cero.</p>
       <dl>
         <div><dt>Instagram</dt><dd><a data-ig target="_blank" rel="noopener"></a></dd></div>
-        <div id="fila-wa" hidden><dt>WhatsApp</dt><dd><a data-wa target="_blank" rel="noopener"></a></dd></div>
+        <div data-fila-wa hidden><dt>WhatsApp</dt><dd><a data-wa target="_blank" rel="noopener"></a></dd></div>
         <div><dt>Dónde estamos</dt><dd>Ituzaingó, Udaondo</dd></div>
       </dl>
     </div>
-    <form class="papel" id="form-contacto">
+    <form id="form-contacto">
       <label class="campo">Tu nombre<input id="c-nombre" autocomplete="name" required></label>
       <label class="campo">¿Qué necesitás?<textarea id="c-texto" rows="4" required></textarea></label>
-      <button class="btn rojo">Preparar mensaje</button>
+      <button class="btn">Preparar mensaje</button>
     </form>
-  </div>
-</section>
-</main>
+  </section>
+</template>
 
 <footer>
-  <div class="ancho">
-    <img src="img/logo.png" alt="El Paraíso del Barbero" width="120" height="120" loading="lazy">
-    <p>Insumos de barbería<br>Ituzaingó, Udaondo</p>
-    <nav aria-label="Pie"><a href="#productos">Productos</a><a href="#envios">Envíos</a><a href="#pagos">Pagos</a><a href="#contacto">Contacto</a></nav>
+  <div>
+    <img src="img/logo.png" alt="Logo de El Paraíso del Barbero" width="112" height="112" loading="lazy">
+    <nav aria-label="Categorías" id="pie-cats"></nav>
+    <nav aria-label="Ayuda"><a href="#/envios">Envíos y pagos</a><a href="#/cantidad">Precio por cantidad</a><a href="#/contacto">Contacto</a><a data-ig target="_blank" rel="noopener"></a></nav>
   </div>
+  <p>El Paraíso del Barbero. Insumos de barbería en Ituzaingó, Udaondo.</p>
 </footer>
 
-<button class="flotante" id="flotante" type="button" data-abrir hidden><span>Ver pedido (<b data-cuenta>0</b>)</span><b data-total></b></button>
+<dialog id="menu" class="panel" aria-label="Menú">
+  <div class="dh"><button type="button" class="icono" data-cerrar aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+  <nav class="dc" id="menu-cats"></nav>
+</dialog>
 
-<dialog id="pedido" aria-labelledby="t-pedido">
-  <div class="dh"><h2 id="t-pedido">Mi pedido</h2><button type="button" class="cerrar" data-cerrar aria-label="Cerrar">×</button></div>
+<dialog id="buscador" aria-label="Buscar productos">
+  <form id="form-buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="buscar" type="search" placeholder="Filos, capa, Wahl" aria-label="Buscar" autocomplete="off"><button type="button" class="icono" data-cerrar aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button></form>
+  <div id="resultados" aria-live="polite"></div>
+</dialog>
+
+<dialog id="pedido" class="panel" aria-labelledby="t-pedido">
+  <div class="dh"><h2 id="t-pedido">Mi pedido</h2><button type="button" class="icono" data-cerrar aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
   <div class="dc">
     <div id="lineas"></div>
-    <div id="vacio"><p>Todavía no agregaste productos.</p><button type="button" class="btn rojo" data-cerrar>Ver productos</button></div>
+    <div id="vacio"><p>Todavía no agregaste productos.</p><a class="btn" href="#/productos" data-cerrar>Ver productos</a></div>
     <form id="datos">
+      <h3>Datos para la entrega</h3>
       <label class="campo">Tu nombre<input id="p-nombre" autocomplete="name"></label>
-      <label class="campo">Zona de entrega<input id="p-zona" autocomplete="address-level2"></label>
+      <label class="campo">Barrio o localidad<input id="p-zona" autocomplete="address-level2"></label>
       <fieldset><legend>Forma de pago</legend>
-        <label><input type="radio" name="pago" id="pago-ef" value="Efectivo" checked> Efectivo</label>
-        <label><input type="radio" name="pago" id="pago-tr" value="Transferencia"> Transferencia</label></fieldset>
-      <label class="campo">Aclaraciones<textarea id="p-nota" rows="2"></textarea></label>
+        <label><input type="radio" name="pago" id="pago-ef" value="Efectivo" checked><span>Efectivo</span></label>
+        <label><input type="radio" name="pago" id="pago-tr" value="Transferencia"><span>Transferencia</span></label></fieldset>
+      <label class="campo">Aclaraciones<textarea id="p-nota" rows="2" placeholder="Color, fragancia, horario"></textarea></label>
     </form>
   </div>
-  <div class="dp" id="dp"><p class="total"><span data-total></span><small id="ahorro"></small></p><button class="btn rojo" type="button" id="enviar">Preparar mensaje</button><small>Envío y precio por cantidad, por chat.</small></div>
+  <div class="dp" id="dp"><p><span>Total sin envío</span><b data-total></b></p><small id="ahorro"></small><button class="btn" type="button" id="enviar">Preparar pedido</button></div>
 </dialog>
 
 <dialog id="mensaje" aria-labelledby="t-mensaje">
-  <div class="dh"><h2 id="t-mensaje">Tu mensaje está listo</h2><button type="button" class="cerrar" data-cerrar aria-label="Cerrar">×</button></div>
+  <div class="dh"><h2 id="t-mensaje">Tu mensaje está listo</h2><button type="button" class="icono" data-cerrar aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
   <div class="dc"><p id="guia"></p><pre id="texto" tabindex="0"></pre></div>
-  <div class="dp"><a class="btn rojo" id="abrir-chat" target="_blank" rel="noopener"></a><button type="button" class="btn linea" id="copiar">Copiar mensaje</button></div>
+  <div class="dp"><a class="btn" id="abrir-chat" target="_blank" rel="noopener"></a><button type="button" class="btn linea" id="copiar">Copiar mensaje</button></div>
 </dialog>
-<p class="aviso" id="aviso" role="status"></p>
+
+<div class="aviso" id="aviso" role="status"></div>
 
 <script src="productos.js"></script>
-<script src="dibujos.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -1,41 +1,40 @@
-# El Paraíso del Barbero: manual de la página
+# El Paraíso del Barbero
 
-Página de venta de insumos de barbería. No tiene instalación: se abre `index.html` y funciona.
+Tienda web para tomar pedidos. Cada producto tiene su propia página, y el pedido sale como mensaje por Instagram o WhatsApp. No cobra en línea.
 
-## Cambiar precios y productos
+## Manual para Bruno
 
-Todo está en `productos.js`. Cada producto es un renglón:
+Todo lo del día a día está en un solo archivo: **`productos.js`**. Se abre con cualquier editor de texto, se cambia, se guarda y se vuelve a subir.
 
-    { id: "gorro", nombre: "Gorro para claritos", detalle: "De látex",
-      tipo: "Color y peinado", foto: "img/gorro.jpg", precio: 6000 }
+### Activar WhatsApp
+En `NEGOCIO`, completar `whatsapp` con el número, código de país incluido y sin signos: `whatsapp: "5491122334455"`. Vacío, los pedidos salen por Instagram.
 
-- **Cambiar un precio:** cambiar el número de `precio`, sin puntos ni signo $.
-- **Descuento por cantidad:** agregar `porCantidad: [[3, 5500], [6, 5000]]`. Significa desde 3 unidades $5.500 cada una, desde 6 $5.000. La página lo muestra y lo calcula sola.
-- **Unidad y caja:** usar `opciones: [["Por unidad", 2000], ["Caja", 23000]]` en lugar de `precio`.
-- **Oferta:** agregar `antes: 38000` para mostrar el precio anterior tachado.
+### Cambiar un precio
+- **Un precio:** `precio: 9000`
 - **Sin precio:** `precio: null` muestra "Precio a consultar".
-- **Producto nuevo:** guardar la foto en `img/`, copiar un renglón y cambiarle el `id` (no se puede repetir).
-- **Sacar un producto:** borrar su renglón.
+- **Más barato por cantidad:** `precio: 7500, porCantidad: [[6, 7000], [12, 6000]]` (desde 6, $7.000 cada uno; desde 12, $6.000).
+- **Oferta:** agregar `antes: 38000` para mostrar el precio anterior tachado.
+- **Unidad, caja o variante:** `opciones: [["Por unidad", 2000], ["Caja", 23000]]` en lugar de `precio`.
 
-El precio del Polo LED también figura en su sección destacada, en `index.html`.
+Los números van sin puntos ni signo pesos.
 
-## Recibir pedidos por WhatsApp
+### Agregar un producto
+1. Guardar la foto en `img/`, sin espacios en el nombre. Mejor cuadrada y sin textos encima.
+2. Copiar un producto completo, desde `{` hasta `},`, y pegarlo en su categoría.
+3. Cambiar los datos. El `id` no se puede repetir.
+4. Si no hay foto sin fondo, borrar `recorte` y `borde`. La página usa la foto común.
 
-Arriba de todo en `productos.js`, completar `whatsapp: "54911XXXXXXXX"`. El pedido se abre ya escrito en WhatsApp.
-Si queda vacío, se copia el pedido y se abre el chat de Instagram para pegarlo.
+### Portada
+- `DESTACADOS` es la lista de productos de "Selección de la casa".
+- `CATEGORIAS` tiene el nombre, la frase y la foto de cada categoría.
 
-## Antes de publicarla
+### Quitar un producto
+Borrar su bloque completo. Si estaba en `DESTACADOS`, se quita solo de la portada. No borrar un producto que sea `tapa` de una categoría sin poner otro.
 
-1. Confirmar que los precios estén al día y completar los que dicen `precio: null`.
-2. Poner el WhatsApp.
-3. Leer en `index.html` los textos de envíos, pagos y preguntas frecuentes y confirmar que sean ciertos.
+## Antes de publicar
+1. Confirmar los precios y completar los que dicen `precio: null`.
+2. Cargar el WhatsApp.
+3. Revisar los textos de envíos, pagos y preguntas frecuentes en `index.html`.
 
 ## Archivos
-
-| Archivo | Qué tiene |
-|---|---|
-| `productos.js` | Productos, precios y contacto |
-| `index.html` | Textos |
-| `estilos.css` | Colores y diseño |
-| `dibujos.js` | Ilustraciones |
-| `app.js` | Carrito, buscador y mensajes |
+`index.html` textos de la portada, `estilos.css` diseño, `app.js` funcionamiento, `productos.js` catálogo, `img/` fotos, `img/estudio/` fotos sin fondo, `video/` videos.
