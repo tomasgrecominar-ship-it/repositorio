@@ -6,14 +6,18 @@ Página de venta de insumos de barbería. No tiene instalación: se abre `index.
 
 Todo está en `productos.js`. Cada producto es un renglón:
 
-    { id: "filos", nombre: "Filos Treet", detalle: "...", tipo: "Filos y navajas",
-      dibujo: "filos", color: "#8fd6dc", precios: [[1, 9500], [5, 8500], [10, 7400]] }
+    { id: "gorro", nombre: "Gorro para claritos", detalle: "De látex",
+      tipo: "Color y peinado", foto: "img/gorro.jpg", precio: 6000 }
 
-- **Precio por cantidad:** `[5, 8500]` significa "desde 5 unidades, $8.500 cada una". Van de menor a mayor.
-- **Sin precio todavía:** poner `precios: []` y la página muestra "Precio a consultar".
-- **Foto real:** guardar la foto en `img/` y agregar `foto: "img/filos.jpg"`. Reemplaza al dibujo.
-- **Producto nuevo:** copiar un renglón y cambiarle el `id` (no se puede repetir).
+- **Cambiar un precio:** cambiar el número de `precio`, sin puntos ni signo $.
+- **Descuento por cantidad:** agregar `porCantidad: [[3, 5500], [6, 5000]]`. Significa desde 3 unidades $5.500 cada una, desde 6 $5.000. La página lo muestra y lo calcula sola.
+- **Unidad y caja:** usar `opciones: [["Por unidad", 2000], ["Caja", 23000]]` en lugar de `precio`.
+- **Oferta:** agregar `antes: 38000` para mostrar el precio anterior tachado.
+- **Sin precio:** `precio: null` muestra "Precio a consultar".
+- **Producto nuevo:** guardar la foto en `img/`, copiar un renglón y cambiarle el `id` (no se puede repetir).
 - **Sacar un producto:** borrar su renglón.
+
+El precio del Polo LED también figura en su sección destacada, en `index.html`.
 
 ## Recibir pedidos por WhatsApp
 
@@ -22,10 +26,9 @@ Si queda vacío, se copia el pedido y se abre el chat de Instagram para pegarlo.
 
 ## Antes de publicarla
 
-1. Cargar los precios y productos reales.
+1. Confirmar que los precios estén al día y completar los que dicen `precio: null`.
 2. Poner el WhatsApp.
-3. Cambiar `muestra: true` por `muestra: false` para sacar el aviso de arriba.
-4. Leer en `index.html` los textos de envíos, pagos y preguntas frecuentes y confirmar que sean ciertos.
+3. Leer en `index.html` los textos de envíos, pagos y preguntas frecuentes y confirmar que sean ciertos.
 
 ## Archivos
 

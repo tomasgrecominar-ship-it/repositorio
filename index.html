@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>El Paraíso del Barbero</title>
-<meta name="claude:search" content="Tienda web de insumos de barbería El Paraíso del Barbero, en Ituzaingó, Udaondo. Se elige producto y cantidad, el precio por unidad baja al llevar más, y el pedido se manda por mensaje. Portada ilustrada con playa, palmeras y poste de barbero giratorio.">
+<meta name="claude:search" content="Tienda web de insumos de barbería El Paraíso del Barbero, en Ituzaingó, Udaondo. Se eligen productos con foto y precio, y el pedido se manda por mensaje. Portada ilustrada con playa, palmeras y poste de barbero giratorio.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Insumos de barbería en Ituzaingó, Udaondo. Mejor precio por cantidad y envíos en el día. Efectivo y transferencia.">
 <meta name="theme-color" content="#0d57a6">
@@ -14,7 +14,7 @@
 <body>
 <a class="saltar" href="#productos">Ir a los productos</a>
 <div class="avance" aria-hidden="true"><i></i></div>
-<p class="muestra" id="muestra" hidden>Versión de muestra: los precios y parte del catálogo son ejemplos.</p>
+<p class="muestra" id="muestra" hidden>Versión de muestra: los precios pueden cambiar.</p>
 
 <header class="barra">
   <a class="marca" href="#inicio"><img src="img/logo.png" alt="" width="52" height="52"><span>El Paraíso del Barbero</span></a>
@@ -46,27 +46,51 @@
   <div class="ancho">
     <div class="cabeza">
       <h2>Armá tu pedido</h2>
-      <label class="buscar"><span class="oculto">Buscar producto</span><input id="buscar" type="search" placeholder="Buscar: filos, tijera, capa" autocomplete="off"></label>
+      <label class="buscar"><span class="oculto">Buscar producto</span><input id="buscar" type="search" placeholder="Buscar: filos, capa, shampoo" autocomplete="off"></label>
     </div>
     <div class="filtros" id="filtros" role="group" aria-label="Filtrar por tipo"></div>
     <div class="grilla" id="grilla"></div>
+    <button class="btn linea ver-todo" type="button" id="ver-todo">Ver todos los productos</button>
     <p class="nada" id="nada" hidden>No encontramos ese producto en la lista. <a data-chat target="_blank" rel="noopener">Preguntanos y te decimos si lo conseguimos</a>.</p>
+  </div>
+</section>
+
+<section class="polo">
+  <img src="img/polo-led.jpg" alt="Polo LED encendido, con luces rojas, blancas y azules" loading="lazy">
+  <div>
+    <h2>Que tu barbería se vea desde la esquina</h2>
+    <p class="grande">Polo LED de 15 x 90 cm, con las luces clásicas de barbería.</p>
+    <p class="cifra">$110.000</p>
+    <button class="btn rojo" type="button" id="sumar-polo">Agregar al pedido</button>
   </div>
 </section>
 
 <section class="cantidad" id="cantidad">
   <div class="ancho dos">
     <div>
-      <h2>Llevás más, pagás menos por unidad</h2>
-      <p>Elegí un producto y mové la barra. El descuento se aplica solo cuando sumás unidades al pedido.</p>
+      <h2>Llevás más, te hacemos mejor precio</h2>
+      <p>Algunos productos ya tienen el precio por cantidad cargado. Para el resto, decinos cuántas unidades querés y te lo pasamos por chat.</p>
       <label class="campo">Producto<select id="calc-prod"></select></label>
-      <label class="campo">Unidades: <b id="calc-n">1</b><input id="calc-cant" type="range" min="1" max="12" value="6"></label>
+      <label class="campo">Unidades: <b id="calc-n">1</b><input id="calc-cant" type="range" min="1" max="24" value="12"></label>
     </div>
     <div class="cuenta">
+      <div class="foto" id="calc-foto"></div>
       <div class="barras" id="barras"></div>
       <p class="total" aria-live="polite"><span id="calc-total"></span><small id="calc-ahorro"></small></p>
-      <button class="btn rojo" type="button" id="calc-sumar">Agregar al pedido</button>
+      <div class="fila"><button class="btn rojo" type="button" id="calc-pedir">Pedir precio por cantidad</button><button class="btn linea" type="button" id="calc-sumar">Agregar al pedido</button></div>
     </div>
+  </div>
+</section>
+
+<section class="videos">
+  <div class="ancho">
+    <div>
+      <h2>Miralos de cerca</h2>
+      <p class="grande">Portanavajas Zatys en varios colores y peines guía Wahl para tu máquina.</p>
+      <div class="fila"><button class="btn rojo" type="button" data-filtro="Filos y navajas">Ver navajas</button><button class="btn blanco" type="button" data-filtro="Máquinas">Ver máquinas</button></div>
+    </div>
+    <video src="video/navajas.mp4" poster="video/navajas.jpg" muted loop playsinline preload="none" aria-label="Portanavajas Zatys abiertos sobre una mesa negra"></video>
+    <video src="video/guias.mp4" poster="video/guias.jpg" muted loop playsinline preload="none" aria-label="Peines guía Wahl en su bolsa, mostrados en la mano"></video>
   </div>
 </section>
 
@@ -74,7 +98,7 @@
   <div class="ancho">
     <h2>Comprar lleva tres pasos</h2>
     <ol>
-      <li><h3>Elegís</h3><p>Sumás productos y ves el total al instante, con el precio por cantidad ya aplicado.</p></li>
+      <li><h3>Elegís</h3><p>Sumás productos y ves el total al instante, con precios a la vista.</p></li>
       <li><h3>Mandás el pedido</h3><p>La página te arma el mensaje. Vos solo lo enviás, sin crear una cuenta.</p></li>
       <li><h3>Coordinamos</h3><p>Te confirmamos stock, costo de envío y horario por chat antes de que pagues.</p></li>
     </ol>
@@ -115,10 +139,10 @@
   <div class="ancho">
     <h2>Preguntas frecuentes</h2>
     <div>
-      <details open><summary>¿Hay compra mínima?</summary><p>No en esta página: podés pedir desde una unidad. A partir de cierta cantidad, que figura en cada producto, baja el precio.</p></details>
+      <details open><summary>¿Hay compra mínima?</summary><p>No, podés pedir desde una unidad. Si llevás varias, baja el precio: en algunos productos ya figura y en el resto te lo pasamos por chat.</p></details>
       <details><summary>¿Cuánto sale el envío?</summary><p>Depende de tu zona. Te pasamos el costo por chat antes de confirmar el pedido.</p></details>
       <details><summary>¿Y si busco algo que no está?</summary><p>Escribinos con el nombre o una foto del producto y te decimos si lo tenemos.</p></details>
-      <details><summary>¿Puedo combinar productos distintos?</summary><p>Sí. El descuento por cantidad se calcula en cada producto por separado. Si es un pedido grande y variado, consultanos.</p></details>
+      <details><summary>¿Puedo combinar productos distintos?</summary><p>Sí. Sumá todo al mismo pedido y lo coordinamos en una sola entrega.</p></details>
     </div>
   </div>
 </section>
@@ -167,7 +191,7 @@
       <label class="campo">Aclaraciones<textarea id="p-nota" rows="2"></textarea></label>
     </form>
   </div>
-  <div class="dp" id="dp"><p class="total"><span data-total></span><small id="ahorro"></small></p><button class="btn rojo" type="button" id="enviar">Preparar mensaje</button><small>El envío se cotiza aparte, por chat.</small></div>
+  <div class="dp" id="dp"><p class="total"><span data-total></span><small id="ahorro"></small></p><button class="btn rojo" type="button" id="enviar">Preparar mensaje</button><small>Envío y precio por cantidad, por chat.</small></div>
 </dialog>
 
 <dialog id="mensaje" aria-labelledby="t-mensaje">

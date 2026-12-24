@@ -4,7 +4,13 @@
   const leer = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
   const guardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { } };
   const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const prod = (id) => PRODUCTOS.find(p => p.id === id);
+  // Cada presentación (unidad, caja) se maneja como un artículo propio: "derby~1"
+  const ARTICULOS = {};
+  for (const p of PRODUCTOS) {
+    if (p.opciones) p.opciones.forEach(([nombre, precio], i) => ARTICULOS[`${p.id}~${i}`] = { ...p, id: `${p.id}~${i}`, nombre: `${p.nombre} (${nombre.toLowerCase()})`, precios: [[1, precio]] });
+    else ARTICULOS[p.id] = { ...p, precios: p.precio == null ? [] : [[1, p.precio], ...(p.porCantidad || [])] };
+  }
+  const prod = (id) => ARTICULOS[id];
   const unitario = (p, n) => p.precios.reduce((v, [desde, precio]) => n >= desde ? precio : v, p.precios[0]?.[1] ?? null);
   const imagen = (p) => p.foto ? `<img src="${p.foto}" alt="${p.nombre.replace(/"/g, "&quot;")}" loading="lazy">` : DIBUJOS[p.dibujo] || "";
 
@@ -54,7 +60,7 @@
     $("#flotante").hidden = !hay; $("#vacio").hidden = hay; $("#datos").hidden = !hay; $("#dp").hidden = !hay;
     $("#lineas").innerHTML = Object.entries(pedido).map(([id, n]) => {
       const p = prod(id), u = unitario(p, n), sig = p.precios.find(([d]) => d > n);
-      return `<div class="linea-p"><div class="mini" style="background:${p.color}">${imagen(p)}</div><div><b>${p.nombre}</b><small>${u == null ? "Precio a consultar" : pesos(u) + " c/u"}${sig ? `. Desde ${sig[0]}: ${pesos(sig[1])}` : ""}</small>${contador(n, id, p.nombre)}</div><div class="der"><b>${u == null ? "" : pesos(u * n)}</b><button type="button" class="quitar" data-quitar="${id}" aria-label="Quitar ${p.nombre}">Quitar</button></div></div>`;
+      return `<div class="linea-p"><div class="mini" >${imagen(p)}</div><div><b>${p.nombre}</b><small>${u == null ? "Precio a consultar" : pesos(u) + " c/u"}${sig ? `. Desde ${sig[0]}: ${pesos(sig[1])}` : ""}</small>${contador(n, id, p.nombre)}</div><div class="der"><b>${u == null ? "" : pesos(u * n)}</b><button type="button" class="quitar" data-quitar="${id}" aria-label="Quitar ${p.nombre}">Quitar</button></div></div>`;
     }).join("");
   };
   const contador = (n, id, nombre) => `<div class="contador" data-id="${id}"><button type="button" data-d="-1" aria-label="Una unidad menos de ${nombre}">−</button><output>${n}</output><button type="button" data-d="1" aria-label="Una unidad más de ${nombre}">+</button></div>`;
@@ -69,16 +75,24 @@
   });
 
   /* ---------- catálogo ---------- */
-  const elegidas = {}, tipos = ["Todos", ...new Set(PRODUCTOS.map(p => p.tipo))];
+  const elegidas = {}, opcion = {}, tipos = ["Todos", ...new Set(PRODUCTOS.map(p => p.tipo))];
   let tipo = "Todos";
+  const boton = (attr, arriba, precio) => `<button type="button" ${attr}><span>${arriba}</span><b>${pesos(precio)}</b></button>`;
+  const precios = (p) => {
+    if (p.opciones) return `<div class="escala">${p.opciones.map(([n, v], i) => boton(`data-opcion="${i}"`, n, v)).join("")}</div>`;
+    const a = prod(p.id);
+    if (!a.precios.length) return `<p class="precio">Precio a consultar</p>`;
+    if (a.precios.length === 1) return `<p class="precio">${pesos(p.precio)}${p.antes ? ` <s>${pesos(p.antes)}</s>` : ""}</p>`;
+    return `<div class="escala">${a.precios.map(([d, v]) => boton(`data-desde="${d}"`, d > 1 ? `Desde ${d}` : "1 unidad", v)).join("")}</div>`;
+  };
   $("#filtros").innerHTML = tipos.map(t => `<button type="button" aria-pressed="${t === tipo}">${t}</button>`).join("");
-  $("#grilla").innerHTML = PRODUCTOS.map(p => `<article data-prod="${p.id}"><div class="foto" style="background:${p.color}">${imagen(p)}</div><div class="info"><h3>${p.nombre}</h3><p>${p.detalle}</p>
-    ${p.precios.length ? `<div class="escala">${p.precios.map(([d, v], i) => `<button type="button" data-desde="${d}" aria-label="${d} ${d > 1 ? "unidades o más" : "unidad"}, ${pesos(v)} cada una"><span>${d > 1 ? `Desde ${d}` : "1 unidad"}</span><b>${pesos(v)}</b></button>`).join("")}</div>` : `<p class="consultar">Precio a consultar</p>`}
-    <div class="sumar">${contador(1, p.id, p.nombre)}<button type="button" class="btn rojo" data-sumar>Agregar <span></span></button></div></div></article>`).join("");
+  $("#grilla").innerHTML = PRODUCTOS.map(p => `<article data-prod="${p.id}"><div class="foto">${imagen(p)}</div><div class="info"><h3>${p.nombre}</h3><p>${p.detalle}</p>${precios(p)}<div class="sumar">${contador(1, p.id, p.nombre)}<button type="button" class="btn rojo" data-sumar aria-label="Agregar ${p.nombre}">Agregar</button></div></div></article>`).join("");
+  const articulo = (art) => { const id = art.dataset.prod; return $("[data-opcion]", art) ? `${id}~${opcion[id] ||= 0}` : id; };
   const tarjeta = (art) => {
-    const p = prod(art.dataset.prod), n = elegidas[p.id] ||= 1, u = unitario(p, n);
-    $("output", art).textContent = n; $("[data-sumar] span", art).textContent = u == null ? "" : pesos(u * n);
-    $$("[data-desde]", art).forEach((b, i) => b.setAttribute("aria-pressed", p.precios[i][1] === u));
+    const id = art.dataset.prod, n = elegidas[id] ||= 1, a = prod(articulo(art)), u = unitario(a, n);
+    $("output", art).textContent = n;
+    $$("[data-desde]", art).forEach((b, i) => b.setAttribute("aria-pressed", a.precios[i][1] === u));
+    $$("[data-opcion]", art).forEach((b, i) => b.setAttribute("aria-pressed", i === opcion[id]));
   };
   $$("#grilla article").forEach(tarjeta);
   $("#grilla").addEventListener("click", (e) => {
@@ -86,32 +100,50 @@
     const art = b.closest("article"), id = art.dataset.prod;
     if (b.dataset.d) elegidas[id] = Math.min(999, Math.max(1, elegidas[id] + +b.dataset.d));
     else if (b.dataset.desde) elegidas[id] = +b.dataset.desde;
-    else { sumar(id, elegidas[id]); elegidas[id] = 1; }
+    else if (b.dataset.opcion) opcion[id] = +b.dataset.opcion;
+    else { sumar(articulo(art), elegidas[id]); elegidas[id] = 1; }
     tarjeta(art);
   });
+  $("#sumar-polo")?.addEventListener("click", () => sumar("polo-led", 1));
   const llano = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const PRIMEROS = 12; let todo = false;
+  $("#ver-todo").addEventListener("click", () => { todo = true; filtrar(); $(`#grilla article:nth-child(${PRIMEROS + 1}) button`).focus({ preventScroll: true }); });
   const filtrar = () => {
-    const q = llano($("#buscar").value.trim()); let hay = 0;
-    $$("#grilla article").forEach(a => { const p = prod(a.dataset.prod), ok = (tipo === "Todos" || p.tipo === tipo) && llano(p.nombre + p.detalle + p.tipo).includes(q); a.hidden = !ok; hay += ok; });
+    const q = llano($("#buscar").value.trim()); let hay = 0; const corto = !todo && !q && tipo === "Todos";
+    $$("#grilla article").forEach(a => { const p = PRODUCTOS.find(x => x.id === a.dataset.prod), ok = (tipo === "Todos" || p.tipo === tipo) && llano(p.nombre + p.detalle + p.tipo).includes(q); hay += ok; a.hidden = !ok || (corto && hay > PRIMEROS); });
+    $("#ver-todo").hidden = !corto || hay <= PRIMEROS; $("#ver-todo").textContent = `Ver los ${hay} productos`;
     $("#nada").hidden = hay > 0;
   };
   $("#buscar").addEventListener("input", filtrar);
   $("#filtros").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; tipo = b.textContent; $$("#filtros button").forEach(x => x.setAttribute("aria-pressed", x === b)); filtrar(); });
 
-  /* ---------- calculadora ---------- */
-  const conPrecio = PRODUCTOS.filter(p => p.precios.length);
-  $("#cantidad").hidden = !conPrecio.length;
-  $("#calc-prod").innerHTML = conPrecio.map(p => `<option value="${p.id}">${p.nombre}</option>`).join("");
+  filtrar();
+
+  $$("[data-filtro]").forEach(b => b.addEventListener("click", () => {
+    $("#buscar").value = "";
+    $$("#filtros button").find(x => x.textContent === b.dataset.filtro).click();
+    $("#productos").scrollIntoView();
+  }));
+
+  /* ---------- videos: se reproducen solo mientras se ven ---------- */
+  const visor = new IntersectionObserver((es) => es.forEach(({ target: v, isIntersecting }) => isIntersecting ? v.play().catch(() => { v.controls = true; }) : v.pause()), { threshold: .3 });
+  $$("video").forEach(v => { if (quieto) v.controls = true; else visor.observe(v); });
+
+  /* ---------- precio por cantidad ---------- */
+  $("#calc-prod").innerHTML = Object.values(ARTICULOS).sort((a, b) => b.precios.length - a.precios.length).map(p => `<option value="${p.id}">${p.nombre}</option>`).join("");
   const calcular = () => {
     const p = prod($("#calc-prod").value); if (!p) return;
-    const n = +$("#calc-cant").value, u = unitario(p, n), base = p.precios[0][1];
+    const n = +$("#calc-cant").value, u = unitario(p, n), base = p.precios[0]?.[1];
     $("#calc-n").textContent = n;
-    $("#barras").innerHTML = p.precios.map(([d, v]) => `<div class="${v === u ? "on" : ""}"><span>${d > 1 ? `Desde ${d}` : "1 unidad"}</span><i style="width:${v / base * 100}%"><b>${pesos(v)}</b></i></div>`).join("");
-    $("#calc-total").textContent = pesos(u * n);
-    $("#calc-ahorro").textContent = u < base ? `Ahorrás ${pesos((base - u) * n)}` : "Precio por unidad";
+    $("#calc-foto").innerHTML = imagen(p);
+    $("#barras").innerHTML = p.precios.length < 2 ? "" : p.precios.map(([d, v]) => `<div class="${v === u ? "on" : ""}"><span>${d > 1 ? `Desde ${d} unidades` : "1 unidad"}</span><i style="width:${v / base * 100}%"><b>${pesos(v)}</b></i></div>`).join("");
+    $("#calc-pedir").hidden = p.precios.length > 1;
+    $("#calc-total").textContent = u == null ? "A consultar" : pesos(u * n);
+    $("#calc-ahorro").textContent = u < base ? `Ahorrás ${pesos((base - u) * n)}` : u == null ? "" : `Precio de lista por ${n} ${n > 1 ? "unidades" : "unidad"}`;
   };
   $("#calc-prod").addEventListener("change", calcular); $("#calc-cant").addEventListener("input", calcular);
   $("#calc-sumar").addEventListener("click", () => sumar($("#calc-prod").value, +$("#calc-cant").value));
+  $("#calc-pedir").addEventListener("click", () => preparar(`Hola, ¿qué precio me hacés por ${$("#calc-cant").value} x ${prod($("#calc-prod").value).nombre}?`));
 
   /* ---------- mensajes ---------- */
   const abrir = (d) => { if (!d.open) d.showModal(); };
@@ -135,17 +167,17 @@
   $("#enviar").addEventListener("click", () => {
     const c = cuentas(), v = (s) => $(s).value.trim();
     preparar(["Hola, quiero hacer este pedido:\n", ...Object.entries(pedido).map(([id, n]) => { const p = prod(id), u = unitario(p, n); return `- ${n} x ${p.nombre}: ${u == null ? "a consultar" : pesos(u * n)}`; }), " ",
-      c.total && `Total sin envío: ${pesos(c.total)}${c.consultar ? " + productos a consultar" : ""}`, `Pago: ${$("[name=pago]:checked").value}`, v("#p-zona") && `Zona: ${v("#p-zona")}`, v("#p-nombre") && `Nombre: ${v("#p-nombre")}`, v("#p-nota") && `Aclaraciones: ${v("#p-nota")}`].filter(Boolean).join("\n"));
+      c.total && `Total sin envío: ${pesos(c.total)}${c.consultar ? " + productos a consultar" : ""}`, `Pago: ${$("[name=pago]:checked").value}`, Object.entries(pedido).some(([id, n]) => n > 2 && prod(id).precios.length < 2) && "¿Me pasás el precio por cantidad?", v("#p-zona") && `Zona: ${v("#p-zona")}`, v("#p-nombre") && `Nombre: ${v("#p-nombre")}`, v("#p-nota") && `Aclaraciones: ${v("#p-nota")}`].filter(Boolean).join("\n"));
   });
   $("#datos").addEventListener("submit", (e) => { e.preventDefault(); $("#enviar").click(); });
   $("#form-zona").addEventListener("submit", (e) => { e.preventDefault(); preparar(`Hola, ¿hacen envíos a ${$("#zona").value.trim()}? ¿Qué costo y horario tendría?`); });
   $("#form-contacto").addEventListener("submit", (e) => { e.preventDefault(); preparar(`Hola, soy ${$("#c-nombre").value.trim()}. ${$("#c-texto").value.trim()}`); });
 
   /* lo escrito se conserva si se recarga la página */
-  const campos = $$("input:not([type=radio]):not([type=search]),textarea,select"), previos = leer("campos", {});
+  const campos = $$("input:not([type=radio]):not([type=search]),textarea,select"), previos = leer("datos", {});
   campos.forEach(c => { if (previos[c.id] != null) c.value = previos[c.id]; });
   if (!$("#calc-prod").value) $("#calc-prod").selectedIndex = 0;
   if (previos.pago) $(`[name=pago][value="${previos.pago}"]`)?.click();
-  addEventListener("input", () => guardar("campos", { ...Object.fromEntries(campos.map(c => [c.id, c.value])), pago: $("[name=pago]:checked").value }));
+  addEventListener("input", () => guardar("datos", { ...Object.fromEntries(campos.map(c => [c.id, c.value])), pago: $("[name=pago]:checked").value }));
   pintar(); calcular(); alMover();
 }
