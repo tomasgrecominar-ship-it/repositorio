@@ -27,3 +27,8 @@ En una carpeta de trabajo `$W` con `node_modules` (three, @fontsource/anton, @fo
 Metropolitano 1981, La Bombonera, Boca 3 - River 0; Maradona hizo el tercero tras centro de Carlos Córdoba.
 - https://www.espn.com.ar/futbol/argentina/nota/_/id/6841017/a-40-anos-de-la-noche-magica-de-diego-maradona-ante-river
 - https://laopinionaustral.com.ar/argentina/se-cumplen-40-anos-del-memorable-gol-de-diego-maradona-a-river-en-la-bombonera-335714.html
+
+## Version pixel art (`reel1-pixel.mp4`, 12,6 s, sin relato)
+
+- Escena: `pixel.js` (usa `players.js` y los clips). Sonido: `pixel_audio.py` (musica y efectos sintetizados; hinchada de Mixkit 363, 3022 y 462 en `<dir>/snd/`).
+- Render: `SCENE=pixel.js node render.js <dir> <dir>/frames 0 9999 1 1` (el `<dir>` necesita `node_modules` y un `timeline.json` con `{"total":12.6,"T":{},"V":{},"play":[]}`).

@@ -12,7 +12,7 @@ const HTML = `<!doctype html><meta charset=utf-8><style>body{margin:0;background
 const server = http.createServer((q, r) => {
   const u = q.url.split('?')[0];
   if (u === '/') return r.writeHead(200, { 'content-type': 'text/html' }).end(HTML);
-  const file = u === '/scene.js' || u === '/players.js' ? path.join(__dirname, u.slice(1))
+  const file = u === '/scene.js' ? path.join(__dirname, process.env.SCENE || 'scene.js') : u === '/players.js' ? path.join(__dirname, 'players.js')
     : u.startsWith('/clips/') ? path.join(__dirname, 'clips', path.basename(u)) : u.startsWith('/work/') ? path.join(work, path.basename(u))
     : u.startsWith('/three/') ? path.join(nm, path.normalize(u)) : u.startsWith('/fonts/') ? path.join(nm, FONTS[path.basename(u)] || 'x') : null;
   if (!file || !fs.existsSync(file)) return r.writeHead(404).end();
