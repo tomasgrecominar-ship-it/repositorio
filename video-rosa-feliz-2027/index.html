@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Rosa · Feliz 2027</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Great+Vibes&display=block">
+<style>
+  :root { --gold:#f1cf86; --wine:#9b1c33; --ink:#fff7e8; --lav:#e6d8ff; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:1080px; height:1920px; overflow:hidden; background:#07040f; }
+  #stage { position:relative; width:1080px; height:1920px; overflow:hidden;
+    background: radial-gradient(ellipse at 50% 28%, #3b1d52 0%, #1d0e2e 45%, #0b0614 80%, #060309 100%); }
+  canvas { position:absolute; inset:0; }
+  .scene { position:absolute; inset:0; opacity:0; }
+  .center { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+  .cinzel { font-family:'Cinzel', serif; letter-spacing:.05em; color:var(--ink); }
+  .script { font-family:'Great Vibes', cursive; color:var(--gold); text-shadow:0 0 30px rgba(241,207,134,.5); }
+  .serif { font-family:'Cormorant Garamond', serif; color:var(--ink); }
+  .gold-text { background:linear-gradient(180deg,#fff3cf 0%,#f1cf86 45%,#b9832f 100%); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 4px 18px rgba(241,207,134,.35)); }
+  .kicker { font-family:'Cinzel', serif; font-size:32px; letter-spacing:.4em; color:var(--gold); }
+  .rule { width:440px; height:2px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:32px auto; }
+  .line { display:block; }
+
+  .year { font-family:'Cinzel',serif; font-weight:900; font-size:310px; line-height:1; position:relative; height:320px; width:1080px; }
+  .year span { position:absolute; left:0; right:0; }
+  #strike { position:absolute; left:200px; top:150px; height:12px; width:680px; background:linear-gradient(90deg,#c48c34,#fff3cf,#c48c34); border-radius:6px; transform-origin:0 50%; box-shadow:0 0 20px rgba(241,207,134,.8); }
+
+  /* testimonios */
+  .t-head { position:absolute; top:110px; left:0; right:0; text-align:center; }
+  .t-title { font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:600; font-size:74px; color:var(--ink); margin-top:14px; line-height:1.05; }
+  .phone { position:absolute; left:50%; top:330px; width:720px; height:1110px; margin-left:-360px; border-radius:60px; padding:22px;
+    background:linear-gradient(145deg,#2c2335,#0f0b16);
+    box-shadow:0 0 0 3px rgba(241,207,134,.6), 0 40px 120px rgba(0,0,0,.7), 0 0 120px rgba(241,207,134,.16); }
+  .screen { position:relative; width:100%; height:100%; border-radius:40px; overflow:hidden; background:#efe7dc; }
+  .screen img { position:absolute; left:0; top:0; width:676px; transform-origin:0 0; }
+  .hl { position:absolute; border:5px solid var(--gold); border-radius:20px; opacity:0; }
+  .quote { position:absolute; left:60px; right:60px; top:1490px; text-align:center; font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:600;
+    font-size:60px; line-height:1.12; color:#fff; text-shadow:0 4px 24px rgba(0,0,0,.9); }
+  .quote b { font-weight:600; color:var(--gold); }
+  .dots { position:absolute; top:1800px; left:0; right:0; display:flex; justify-content:center; gap:22px; }
+  .dot { width:16px; height:16px; border-radius:50%; background:rgba(241,207,134,.28); }
+  .dot.on { background:var(--gold); box-shadow:0 0 16px var(--gold); }
+
+  #logoWrap { position:relative; width:480px; height:480px; }
+  #logo { position:absolute; inset:0; width:480px; height:480px; border-radius:50%; }
+  #ring { position:absolute; inset:-22px; border-radius:50%;
+    background: conic-gradient(from 0deg, transparent 0 10%, #fff3cf 18%, #f1cf86 30%, transparent 45%, transparent 60%, #f1cf86 75%, #fff3cf 82%, transparent 92%);
+    -webkit-mask: radial-gradient(circle, transparent 0 254px, #000 256px 264px, transparent 266px); mask: radial-gradient(circle, transparent 0 254px, #000 256px 264px, transparent 266px);
+    filter: drop-shadow(0 0 14px rgba(241,207,134,.9)); }
+  #halo { position:absolute; inset:-70px; border-radius:50%; background:radial-gradient(circle, rgba(241,207,134,.35) 0%, rgba(160,100,220,.18) 45%, transparent 70%); }
+  .cta { display:inline-block; margin-top:40px; font-family:'Cinzel',serif; font-weight:700; font-size:54px; letter-spacing:.1em; color:#1a0b1f;
+    padding:30px 70px; border-radius:999px; background:linear-gradient(180deg,#fff3cf,#e7b65c 60%,#c48c34); box-shadow:0 0 0 4px rgba(255,255,255,.15), 0 20px 70px rgba(241,207,134,.55); }
+  #vignette { position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.65) 100%); }
+  #flash { position:absolute; inset:0; background:#fff6dc; opacity:0; pointer-events:none; mix-blend-mode:screen; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="bg" width="1080" height="1920"></canvas>
+
+  <!-- 1 · Chao 2026, hola 2027 -->
+  <div class="scene center" id="s1">
+    <div class="script line" id="s1a" style="font-size:140px;">Chao</div>
+    <div class="year line" id="year"><span class="gold-text" id="y26">2026</span><div id="strike"></div><span class="gold-text" id="y27">2027</span></div>
+    <div class="script line" id="s1b" style="font-size:150px; margin-top:30px;">Feliz 2027</div>
+  </div>
+
+  <!-- 2 · Mensaje de Rosa -->
+  <div class="scene center" id="s2">
+    <div class="kicker line" id="s2k">UN MENSAJE DE ROSA</div>
+    <div class="rule"></div>
+    <div class="serif line" id="s2a" style="font-size:72px; font-style:italic; line-height:1.12;">Que todos vuestros<br>deseos se cumplan ✨</div>
+    <div class="serif line" id="s2b" style="font-size:56px; color:var(--lav); margin-top:90px; line-height:1.2;">A todos los que confiasteis<br>en mí este 2026…</div>
+    <div class="cinzel gold-text line" id="s2c" style="font-size:170px; font-weight:900; margin-top:20px;">GRACIAS</div>
+  </div>
+
+  <div id="tests"></div>
+
+  <!-- 7 · Cierre -->
+  <div class="scene center" id="s7">
+    <div id="logoWrap"><div id="halo"></div><div id="ring"></div><img id="logo" src="assets/logo.png"></div>
+    <div class="serif line" id="s7a" style="font-size:56px; font-style:italic; margin-top:70px; line-height:1.15;">Gracias a todos los que siguen<br>apostando por mi método</div>
+    <div class="cinzel gold-text line" id="s7b" style="font-size:70px; font-weight:700; margin-top:30px; line-height:1.1;">SEGUIMOS MÁS Y MEJOR<br>ESTE 2027</div>
+    <div class="line" id="s7c"><span class="cta">RESERVA CON ROSA</span></div>
+    <div class="serif line" id="s7d" style="font-size:48px; margin-top:34px; color:var(--lav);">@oraculo_de_tora · Escríbeme por privado ✨</div>
+  </div>
+
+  <div id="vignette"></div>
+  <div id="flash"></div>
+</div>
+
+<script>
+const W=1080,H=1920, DURATION=41;
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const outBack=x=>{x=clamp(x);const c1=1.5,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const prog=(t,a,b)=>clamp((t-a)/(b-a));
+const env=(t,a,b,f=.45)=>Math.min(ease(prog(t,a,a+f)),1-ease(prog(t,b-f,b)));
+const $=id=>document.getElementById(id);
+function rise(el,t,start,dur=.7,dist=60){const p=ease(prog(t,start,start+dur));el.style.opacity=p;el.style.transform=`translateY(${(1-p)*dist}px)`;el.style.filter=`blur(${(1-p)*10}px)`;}
+function pop(el,t,start,dur=.7){const p=outBack(prog(t,start,start+dur));el.style.opacity=clamp(p*1.4);el.style.transform=`scale(${.55+.45*p})`;}
+
+// ---- testimonios ----
+const TS=10.4, TL=4.8;
+const T=[
+  {n:'t1_sanjuan',  box:[36,338,646,322], title:'«Viene a cenar»',               q:'«Me ha dicho que viene a cenar y pasar <b>la noche de San Juan</b> con nosotras»'},
+  {n:'t2_elisabeth',box:[36,748,686,388], title:'«Ya no está tan frío conmigo»', q:'«Ya me dice de nuevo<br><b>cariño, mi vida, mi amor</b>»'},
+  {n:'t3_goretti',  box:[36,348,700,552], title:'«¡Ha confesado por fin!»',      q:'«<b>Se cumple</b> lo que no me dejas de decir»'},
+  {n:'t4_iria',     box:[36,180,660,240], title:'«Quiere quedar conmigo»',       q:'«Me ha dicho de <b>quedar el próximo miércoles</b>»'},
+  {n:'t5_cancion',  box:[36,300,700,522], title:'«Me envió una canción»',        q:'«<b>Me acabo de quedar loca</b>, Rosa»'},
+];
+T.forEach((d,i)=>{ d.a=TS+i*TL; d.b=d.a+TL;
+  const s=document.createElement('div'); s.className='scene'; s.id='t'+i;
+  s.innerHTML=`<div class="t-head"><div class="kicker" style="font-size:28px">VUESTRAS HISTORIAS DE 2026 · 0${i+1}</div><div class="t-title">${d.title}</div></div>
+    <div class="phone"><div class="screen"><img src="assets/${d.n}.jpg"><div class="hl"></div></div></div>
+    <div class="quote">${d.q}</div>
+    <div class="dots">${T.map((_,j)=>`<div class="dot${j===i?' on':''}"></div>`).join('')}</div>`;
+  $('tests').appendChild(s); d.el=s; });
+
+// ---- partículas ----
+let seed=27;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+const stars=[...Array(230)].map(()=>({x:rnd()*W,y:rnd()*H,r:rnd()*1.8+.4,ph:rnd()*6.28,sp:rnd()*2+1}));
+const fog=[...Array(9)].map(()=>({x:rnd()*W,y:rnd()*H,r:rnd()*400+300,vx:(rnd()-.5)*18,ph:rnd()*6.28}));
+const dust=[...Array(80)].map(()=>({x:rnd()*W,y:rnd()*H,r:rnd()*2.4+1,v:rnd()*30+10,ph:rnd()*6.28}));
+const BURSTS=[[2.3,280,360],[2.6,800,300],[3.0,540,1560],[3.3,220,1450],[3.6,860,1500],[8.6,250,300],[8.9,830,330],[35.0,200,250],[35.4,880,220],[36.0,540,1800],[38.5,250,260],[38.9,830,300]];
+const bursts=BURSTS.map(([t0,x,y])=>({t0,x,y,hue:rnd(),p:[...Array(90)].map(()=>({a:rnd()*6.28,v:rnd()*380+180,s:rnd()*2.5+1.5}))}));
+const ctx=$('bg').getContext('2d');
+function drawBG(t){
+  ctx.clearRect(0,0,W,H);
+  for(const f of fog){const x=(f.x+t*f.vx+W*3)%(W+800)-400;const g=ctx.createRadialGradient(x,f.y,0,x,f.y,f.r);const a=.07+.03*Math.sin(t*.6+f.ph);
+    g.addColorStop(0,`rgba(185,150,220,${a})`);g.addColorStop(1,'rgba(185,150,220,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,f.y,f.r,0,7);ctx.fill();}
+  for(const s of stars){const a=.3+.7*Math.abs(Math.sin(t*s.sp+s.ph));ctx.fillStyle=`rgba(255,246,220,${a})`;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,7);ctx.fill();
+    if(s.r>2){ctx.strokeStyle=`rgba(255,240,200,${a*.5})`;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(s.x-8,s.y);ctx.lineTo(s.x+8,s.y);ctx.moveTo(s.x,s.y-8);ctx.lineTo(s.x,s.y+8);ctx.stroke();}}
+  for(const d of dust){const y=(d.y-t*d.v+H*10)%H;ctx.fillStyle=`rgba(241,207,134,${.22+.22*Math.sin(t*2+d.ph)})`;ctx.beginPath();ctx.arc(d.x+Math.sin(t*.7+d.ph)*12,y,d.r,0,7);ctx.fill();}
+  for(const b of bursts){const dt=t-b.t0; if(dt<0||dt>2.2) continue;
+    if(dt<.35){const yy=b.y+(1-dt/.35)*500; ctx.fillStyle='rgba(255,236,190,.9)';ctx.beginPath();ctx.arc(b.x,yy,4,0,7);ctx.fill(); continue;}
+    const u=dt-.35, life=1-u/1.85;
+    for(const p of b.p){const d=p.v*(1-Math.exp(-u*2.2));const x=b.x+Math.cos(p.a)*d, y=b.y+Math.sin(p.a)*d+60*u*u;
+      const col=b.hue<.7?`255,${210+Math.round(30*b.hue)},${140+Math.round(60*b.hue)}`:'255,170,190';
+      ctx.fillStyle=`rgba(${col},${clamp(life)})`;ctx.beginPath();ctx.arc(x,y,p.s*(.6+life*.6),0,7);ctx.fill();
+      ctx.strokeStyle=`rgba(${col},${clamp(life)*.35})`;ctx.lineWidth=p.s*.8;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(b.x+Math.cos(p.a)*d*.82,b.y+Math.sin(p.a)*d*.82+60*u*u);ctx.stroke();}}
+}
+
+const SCREEN_H=1066, IMG_W=676;
+function render(t){
+  drawBG(t);
+  // 1
+  $('s1').style.opacity = t<5.0 ? Math.min(ease(prog(t,0,.35)),1-ease(prog(t,4.6,5.0))) : 0;
+  const ca=ease(prog(t,.1,.6)); $('s1a').style.opacity=ca*(1-ease(prog(t,1.7,2.0))); $('s1a').style.transform=`translateY(${(1-ca)*40}px)`;
+  const y1=ease(prog(t,.3,.9)), st=ease(prog(t,1.0,1.4)), yf=ease(prog(t,1.8,2.4));
+  $('y26').style.opacity=y1*(1-yf); $('y26').style.transform=`translateY(${-yf*120}px) scale(${1-.2*yf})`;
+  $('strike').style.transform=`scaleX(${st})`; $('strike').style.opacity=1-yf;
+  $('y27').style.opacity=yf; $('y27').style.transform=`translateY(${(1-yf)*120}px) scale(${.8+.2*outBack(prog(t,1.8,2.5))})`; $('y27').style.filter=`drop-shadow(0 4px 24px rgba(241,207,134,${.3+.4*yf}))`;
+  rise($('s1b'),t,2.5,.9);
+  // 2
+  $('s2').style.opacity=(t>=5.0&&t<=10.4)?env(t,5.0,10.4):0;
+  rise($('s2k'),t,5.2,.5); rise($('s2a'),t,5.4,.8); rise($('s2b'),t,7.0,.8); pop($('s2c'),t,7.9,.8);
+
+  // testimonios con mensaje clave destacado
+  for(const [i,d] of T.entries()){
+    const s=d.el; const on=t>=d.a-.3&&t<=d.b+.3; s.style.opacity=on?1:0; if(!on) continue;
+    const pin=ease(prog(t,d.a-.3,d.a+.35)), pout=ease(prog(t,d.b-.3,d.b+.3));
+    const hin=ease(prog(t,d.a,d.a+.35)), hout=ease(prog(t,d.b-.3,d.b));
+    const head=s.querySelector('.t-head'), phone=s.querySelector('.phone'), dots=s.querySelector('.dots'), im=s.querySelector('img'), hl=s.querySelector('.hl'), q=s.querySelector('.quote');
+    head.style.opacity=hin*(1-hout); head.style.transform=`translateY(${(1-pin)*-40}px)`; dots.style.opacity=hin*(1-hout);
+    phone.style.transform=`translateX(${(1-pin)*1100 - pout*1100}px) rotate(${(1-pin)*6 - pout*6}deg)`;
+    const k0=IMG_W/im.naturalWidth, ih=im.naturalHeight*k0, box=d.box;
+    const stt=(z)=>{const cx=(box[0]+box[2]/2)*k0*z, cy=(box[1]+box[3]/2)*k0*z;
+      return {z, tx:clamp(IMG_W/2-cx, IMG_W-IMG_W*z, 0), ty:clamp(SCREEN_H*.5-cy, SCREEN_H-ih*z, 0)};};
+    const S1=stt(1), S2=stt(clamp(600/(box[2]*k0),1,1.55));
+    const pz=ease(prog(t,d.a+.9,d.a+1.8));
+    const S={z:S1.z+(S2.z-S1.z)*pz, tx:S1.tx+(S2.tx-S1.tx)*pz, ty:S1.ty+(S2.ty-S1.ty)*pz};
+    im.style.transform=`translate(${S.tx}px,${S.ty}px) scale(${S.z})`;
+    const op=ease(prog(t,d.a+1.4,d.a+1.9)); const pad=10;
+    hl.style.left=(S.tx+box[0]*k0*S.z-pad)+'px'; hl.style.top=(S.ty+box[1]*k0*S.z-pad)+'px';
+    hl.style.width=(box[2]*k0*S.z+2*pad)+'px'; hl.style.height=(box[3]*k0*S.z+2*pad)+'px';
+    hl.style.opacity=op>0?1:0; hl.style.borderColor=`rgba(241,207,134,${op})`;
+    hl.style.boxShadow=`0 0 0 3000px rgba(10,5,22,${.55*op}), 0 0 ${30+10*Math.sin(t*5)}px rgba(241,207,134,${.9*op}), inset 0 0 24px rgba(241,207,134,${.3*op})`;
+    const qi=ease(prog(t,d.a+1.6,d.a+2.2)); q.style.opacity=qi*(1-hout); q.style.transform=`translateY(${(1-qi)*40}px)`; q.style.filter=`blur(${(1-qi)*8}px)`;
+  }
+
+  // 7 · cierre
+  const c0=TS+T.length*TL; // 34.4
+  $('s7').style.opacity = t>=c0 ? ease(prog(t,c0,c0+.45)) : 0;
+  const lp=outBack(prog(t,c0+.2,c0+1.1)); $('logoWrap').style.opacity=clamp(lp*1.4); $('logoWrap').style.transform=`scale(${.6+.4*lp})`;
+  $('ring').style.transform=`rotate(${t*60}deg)`; $('halo').style.opacity=.7+.3*Math.sin(t*2.5);
+  rise($('s7a'),t,c0+1.0); rise($('s7b'),t,c0+2.0,.8);
+  const bp=outBack(prog(t,c0+3.0,c0+3.7)); $('s7c').style.opacity=clamp(bp*1.5); $('s7c').style.transform=`scale(${(.5+.5*bp)*(1+.035*Math.sin((t-c0-3.7)*6)*(t>c0+3.7))})`;
+  rise($('s7d'),t,c0+3.8);
+
+  const fl=Math.max(0,.5*(1-Math.abs(t-1.85)/.22),.35*(1-Math.abs(t-TS)/.22),.45*(1-Math.abs(t-c0)/.25));
+  $('flash').style.opacity=fl;
+  $('stage').style.opacity=1-ease(prog(t,40.4,41));
+}
+window.render=render; window.DURATION=DURATION;
+window.ready=(async()=>{await document.fonts.ready; await Promise.all([...document.images].map(i=>i.decode().catch(()=>{}))); return true;})();
+if(!/\?render/.test(location.search)){const t0=performance.now();(function loop(){render(((performance.now()-t0)/1000)%DURATION);requestAnimationFrame(loop)})();}
+</script>
+</body>
+</html>
